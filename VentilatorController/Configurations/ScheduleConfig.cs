@@ -1,4 +1,6 @@
-﻿using System;
+﻿using nanoFramework.Json;
+using System;
+using System.Text;
 
 
 namespace VentilatorController.Configurations
@@ -23,5 +25,19 @@ namespace VentilatorController.Configurations
 
         // each hour, minute etc
         public TimeSpan WaitingTime { get; set; }
+
+        public string SaveToJson()
+        {
+            //StringBuilder sb = new StringBuilder();
+            //sb.AppendLine($"MainSwitchOnOff:{BoolToString(MainSwitchOnOff)}");
+            
+            //return sb.ToString();
+            return JsonConvert.SerializeObject(this);
+        }
+
+        public static ScheduleConfig GetFromJson(string json)
+        {
+            return (ScheduleConfig)JsonConvert.DeserializeObject(json, typeof(ScheduleConfig));
+        }
     }
 }
