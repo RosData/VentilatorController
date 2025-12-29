@@ -19,6 +19,7 @@
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
     <Compile Include="Business\Providers\WifiConnector.cs" />
+    <Compile Include="Business\Services\AppConfigurationService.cs" />
     <Compile Include="Business\Services\IAppConfigurationService.cs" />
     <Compile Include="Business\Services\INetworkTimeService.cs" />
     <Compile Include="Business\Services\IVentilatorRunner.cs" />

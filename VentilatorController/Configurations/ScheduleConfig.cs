@@ -5,6 +5,16 @@ namespace VentilatorController.Configurations
 {
     public class ScheduleConfig
     {
+        /// <summary>
+        /// When true -> run according conditions, false -> Off
+        /// </summary>
+        public bool MainSwitchOnOff { get; set; } = false;
+
+        /// <summary>
+        /// When trrue ignore the scheduling and run
+        /// </summary>
+        public bool AlwaysRunning { get; set; } = false;
+
         public DateTime RunFrom { get; set; }
 
         public DateTime RunTo { get; set; }

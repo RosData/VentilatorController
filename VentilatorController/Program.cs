@@ -35,13 +35,7 @@ namespace VentilatorController
             catch (Exception)
             {                
                 ErrorBlink(ERROR_PIN);                
-            }
-
-            // Thread.Sleep(Timeout.Infinite);
-
-            // Browse our samples repository: https://github.com/nanoframework/samples
-            // Check our documentation online: https://docs.nanoframework.net/
-            // Join our lively Discord community: https://discord.gg/gCyBu8T
+            }            
         }
 
         public static IHostBuilder CreateHostBuilder() =>
@@ -56,7 +50,8 @@ namespace VentilatorController
                 
                 services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
-                
+                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));             
+
                 //main service infinite running
                 services.AddHostedService(typeof(AppWorker));
             });
