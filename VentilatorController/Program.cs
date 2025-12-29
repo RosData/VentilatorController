@@ -43,17 +43,18 @@ namespace VentilatorController
             .ConfigureServices(services =>
             {
                 // configurations
-                services.AddSingleton(typeof(VentilatorRunnerConfig), implementationFactory: provider =>
-                {
-                    return appConfiguration.VentilatorConfig;
-                });
+                //services.AddSingleton(typeof(VentilatorRunnerConfig), implementationFactory: provider =>
+                //{
+                //    return appConfiguration.VentilatorConfig;
+                //});
                 
                 services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));             
 
                 //main service infinite running
-                services.AddHostedService(typeof(AppWorker));
+                services.AddHostedService(typeof(AppWorker)); 
+                services.AddHostedService(typeof(LiveIndicatorAppWorker));
             });
 
         private static AppConfiguration GetAppConfiguration()
