@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{02EA681E
 EndProject
 Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "VentilatorControllerTests", "Tests\VentilatorControllerTests\VentilatorControllerTests.nfproj", "{A3169498-9362-4356-A2B5-A3F204D196B4}"
 EndProject
+Project("{11A8DD76-328B-46DF-9F39-F559912D0360}") = "NFUnitTest1", "NFUnitTest1\NFUnitTest1.nfproj", "{4802C7AC-5343-4924-A262-96CF06C2E894}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,12 +29,19 @@ Global
 		{A3169498-9362-4356-A2B5-A3F204D196B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A3169498-9362-4356-A2B5-A3F204D196B4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A3169498-9362-4356-A2B5-A3F204D196B4}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4802C7AC-5343-4924-A262-96CF06C2E894}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{A3169498-9362-4356-A2B5-A3F204D196B4} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{4802C7AC-5343-4924-A262-96CF06C2E894} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {01B47176-A4FF-4F34-9A65-07E994FEC3E2}

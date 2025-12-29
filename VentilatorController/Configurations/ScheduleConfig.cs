@@ -27,11 +27,7 @@ namespace VentilatorController.Configurations
         public TimeSpan WaitingTime { get; set; }
 
         public string SaveToJson()
-        {
-            //StringBuilder sb = new StringBuilder();
-            //sb.AppendLine($"MainSwitchOnOff:{BoolToString(MainSwitchOnOff)}");
-            
-            //return sb.ToString();
+        {            
             return JsonConvert.SerializeObject(this);
         }
 
