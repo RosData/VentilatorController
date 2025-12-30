@@ -13,10 +13,12 @@ namespace VentilatorController.Business.Services
         private GpioController s_GpioController;
         private GpioPin ledPin;
 
-        public VentilatorRunner(INetworkTimeService timeService, VentilatorRunnerConfig ventilatorRunnerConfig)
+        public VentilatorRunner(INetworkTimeService timeService, IAppConfigurationService appConfigurationService)
         {
+            VentilatorRunnerConfig ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();
+
             this.timeService = timeService;
-            this.scheduleConfig = ventilatorRunnerConfig.Scheduling;           
+            this.scheduleConfig = ventilatorRunnerConfig.Scheduling;
 
             s_GpioController = new GpioController();
 
@@ -26,6 +28,8 @@ namespace VentilatorController.Business.Services
         
         public void RunWhenScheduled()
         {
+            if (scheduleConfig == null || scheduleConfig.MainSwitchOnOff == false) return;
+
             var now = timeService.GetNetworkLocalTime();
 
             DateTime startTime = new DateTime(now.Year, now.Month, now.Day,
