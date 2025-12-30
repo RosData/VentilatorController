@@ -7,6 +7,8 @@ namespace VentilatorController.Business.Services
     public interface IAppConfigurationService
     {
         VentilatorRunnerConfig GetVentilatorRunnerConfig();
-        void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config);
+        ScheduleConfig GetScheduleConfig();
+        void SaveScheduleConfig(ScheduleConfig config);
+        //void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config);
     }
 }

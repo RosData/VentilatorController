@@ -54,7 +54,7 @@ namespace VentilatorController
                 //main service infinite running
                 services.AddHostedService(typeof(AppWorker));
                 services.AddHostedService(typeof(WebServerAppWorker));
-                services.AddHostedService(typeof(LiveIndicatorAppWorker));
+                //services.AddHostedService(typeof(LiveIndicatorAppWorker));
             });
 
         private static WifiConfiguration GetWifiConfiguration()

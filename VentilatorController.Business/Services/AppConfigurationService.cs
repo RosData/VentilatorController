@@ -19,12 +19,12 @@ namespace VentilatorController.Business.Services
             };
         }
 
-        public void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config)
-        {
-            SaveScheduleConfig(config.Scheduling);
-        }
+        //public void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config)
+        //{
+        //    SaveScheduleConfig(config.Scheduling);
+        //}
 
-        private ScheduleConfig GetScheduleConfig()
+        public ScheduleConfig GetScheduleConfig()
         {
             if (File.Exists(ScheduleFileInternalPath)) { 
                 string json = File.ReadAllText(ScheduleFileInternalPath);
@@ -34,7 +34,7 @@ namespace VentilatorController.Business.Services
             return null;
         }
 
-        private void SaveScheduleConfig(ScheduleConfig config)
+        public void SaveScheduleConfig(ScheduleConfig config)
         {
             string json = config.SaveToJson();
             File.WriteAllText(ScheduleFileInternalPath, json);

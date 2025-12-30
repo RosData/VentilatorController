@@ -32,6 +32,7 @@ namespace VentilatorController.Web
         [System.SerializableAttribute()]
         internal enum StringResources : short
         {
+            msgSuccess = -5040,
             main = 4691,
         }
     }

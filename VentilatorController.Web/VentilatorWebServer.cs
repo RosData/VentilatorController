@@ -1,20 +1,26 @@
 ﻿using nanoFramework.WebServer;
 using System;
+using System.Collections;
 using System.Diagnostics;
 using System.Net;
+using VentilatorController.Business.Configurations;
+using VentilatorController.Business.Services;
+using VentilatorController.Web.Helpers;
 
 namespace VentilatorController.Web
 {
     public class VentilatorWebServer : IDisposable
     {
-        private WebServer server;
+        private readonly WebServer server;
+        private readonly IAppConfigurationService appConfigurationService;
 
-        public VentilatorWebServer()
+        public VentilatorWebServer(IAppConfigurationService appConfigurationService)
         {
             this.server = new WebServer(80, HttpProtocol.Http);
+            this.appConfigurationService = appConfigurationService;
 
             // Add a handler for commands that are received by the server.
-            server.CommandReceived += ServerCommandReceived;
+            server.CommandReceived += ServerCommandReceived;            
         }
 
         public bool Start() { return this.server.Start(); }
@@ -38,42 +44,58 @@ namespace VentilatorController.Web
             var response = e.Context.Response;
 
             response.ContentType = "text/html";
+            responseString = GetMainHtml();
 
             switch (request.HttpMethod)
             {
                 case "GET":
                     
-                    //response.ContentType = "text/html";
-                    
-                    responseString = GetMainHtml();
+                    var config = LoadScheduleConfigOrDefault();
+                   
+                    responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");                    
+                    responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
 
                     OutPutResponse(response, responseString);
                     break;
 
                 case "POST":
+                    
                     try
-                    {
+                    {                        
                         if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "restart")
                         {
                             OutPutResponse(response, "RESTART");
                         }
+                        else
+                        {
+                            int contentLength = (int)request.ContentLength64;
+                            Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
 
-                        Debug.WriteLine($"request.InputStream: {request.InputStream.Length}");
-                        Debug.WriteLine($"request.ContentLength64: {request.ContentLength64}");
-                                              
+                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(form);
+                            // save
+                            appConfigurationService.SaveScheduleConfig(scheduleConfig);
+                            
+                            responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
+                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
 
-                        OutPutResponse(response, $"url:{url}");
+                            OutPutResponse(response, responseString);
+                        }                            
                     }
                     catch (Exception ex)
                     {
-                        
-                        
-                        OutPutResponse(response, "ERROR");
+                        string errorMsg = $"Chyba:{ex}";
+                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);
+                        OutPutResponse(response, responseString);
                     }
                     break;
 
-            }
-           
+            }           
+        }
+
+        private ScheduleConfig LoadScheduleConfigOrDefault()
+        {
+            var config = appConfigurationService.GetScheduleConfig();
+            return config?? new ScheduleConfig();
         }
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
@@ -85,12 +107,16 @@ namespace VentilatorController.Web
         {
             response.ContentLength64 = responseBytes.Length;
             response.OutputStream.Write(responseBytes, 0, responseBytes.Length);
-
         }
 
         private string GetMainHtml()
         {
             return Resources.GetString(Resources.StringResources.main);
+        }
+
+        private string GetSuccessMsg()
+        {
+            return Resources.GetString(Resources.StringResources.msgSuccess);
         }
 
         public void Dispose()
