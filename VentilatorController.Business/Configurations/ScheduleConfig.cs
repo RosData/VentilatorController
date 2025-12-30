@@ -1,9 +1,7 @@
 ﻿using nanoFramework.Json;
 using System;
-using System.Text;
 
-
-namespace VentilatorController.Configurations
+namespace VentilatorController.Business.Configurations
 {
     public class ScheduleConfig
     {
@@ -27,7 +25,7 @@ namespace VentilatorController.Configurations
         public TimeSpan WaitingTime { get; set; }
 
         public string SaveToJson()
-        {            
+        {
             return JsonConvert.SerializeObject(this);
         }
 

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Text;
-using VentilatorController.Configurations;
+using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
 {

@@ -39,8 +39,7 @@ namespace VentilatorController.Business.Services
         {
             const int ntpPort = 123;
             const int ntpDataLength = 48; // Velikost zprávy
-            const int timeOffset = 40; // Ofset času v odpovědi
-            const ulong unixEpoch = 2208988800UL; // Posun mezi 1.1.1900 a 1.1.1970
+            const int timeOffset = 40; // Ofset času v odpovědi            
 
             byte[] ntpData = new byte[ntpDataLength];
 

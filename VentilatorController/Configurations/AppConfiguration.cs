@@ -1,4 +1,6 @@
-﻿namespace VentilatorController.Configurations
+﻿using VentilatorController.Business.Configurations;
+
+namespace VentilatorController.Configurations
 {
     public class AppConfiguration
     {        

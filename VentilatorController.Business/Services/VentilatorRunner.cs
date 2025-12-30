@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Device.Gpio;
 using System.Threading;
-using VentilatorController.Configurations;
+using VentilatorController.Business.Configurations;
+
 
 namespace VentilatorController.Business.Services
 {

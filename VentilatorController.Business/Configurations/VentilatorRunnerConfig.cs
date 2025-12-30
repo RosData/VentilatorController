@@ -1,7 +1,4 @@
-﻿using System;
-using System.Text;
-
-namespace VentilatorController.Configurations
+﻿namespace VentilatorController.Business.Configurations
 {
     public class VentilatorRunnerConfig
     {
