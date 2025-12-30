@@ -49,7 +49,9 @@ namespace VentilatorController
                 
                 services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
-                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));             
+                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));
+                services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
+           
 
                 //main service infinite running
                 services.AddHostedService(typeof(AppWorker));
