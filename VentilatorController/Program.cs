@@ -53,7 +53,8 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));             
 
                 //main service infinite running
-                services.AddHostedService(typeof(AppWorker)); 
+                services.AddHostedService(typeof(AppWorker));
+                services.AddHostedService(typeof(WebServerAppWorker));
                 services.AddHostedService(typeof(LiveIndicatorAppWorker));
             });
 
