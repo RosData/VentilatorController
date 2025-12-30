@@ -28,8 +28,25 @@ namespace VentilatorController.Business.Services
         }
         
         public void RunWhenScheduled()
-        {
-            if (scheduleConfig == null || scheduleConfig.MainSwitchOnOff == false) return;
+        {            
+            if (scheduleConfig == null)
+            {
+                SetPinLow();
+                return;
+            }
+
+            //ON/OFF
+            if (!scheduleConfig.MainSwitchOnOff)
+            {
+                SetPinLow();
+                return;
+            }
+
+            //run always
+            if (scheduleConfig.AlwaysRunning) {
+                SetPinHigh();
+                return;
+            }
 
             var now = timeService.GetNetworkLocalTime();
 
@@ -43,19 +60,31 @@ namespace VentilatorController.Business.Services
 
             if (now >= startTime && now <= endTime)
             {
-                ledPin.Write(PinValue.High);
+                SetPinHigh();
                 Thread.Sleep(scheduleConfig.RunningTime);
 
-                ledPin.Write(PinValue.Low);
+                SetPinLow();
 
                 //do dalsiho intervalu
                 Thread.Sleep(scheduleConfig.WaitingTime);
             }
         }
+
         public void CleanUp()
         {
+            SetPinLow();
             s_GpioController.Dispose();
             ledPin.Dispose();
+        }
+
+        private void SetPinHigh()
+        {
+            ledPin.Write(PinValue.High);
+        }
+
+        private void SetPinLow()
+        {
+            ledPin.Write(PinValue.Low);
         }
     }
 }

@@ -183,8 +183,8 @@ namespace VentilatorController.Web.Helpers
         }
 
         private static string FormatTime(DateTime dt)
-        {            
-            string timeString = dt.ToString("hh:mm");
+        {
+            string timeString = dt.ToString("HH:mm");
             string[] timeParts = timeString.Split(':');
 
             return timeParts[0] + ":" + timeParts[1];

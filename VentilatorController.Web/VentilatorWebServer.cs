@@ -71,7 +71,12 @@ namespace VentilatorController.Web
                             int contentLength = (int)request.ContentLength64;
                             Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
 
+                            //Debug.WriteLine($"form[\"RunTo\"]: {(string)form["RunTo"]}");                         
+
                             var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(form);
+
+                            //Debug.WriteLine($"RunTo: {scheduleConfig.RunTo.ToString("HH:mm")}");
+
                             // save
                             appConfigurationService.SaveScheduleConfig(scheduleConfig);
                             
