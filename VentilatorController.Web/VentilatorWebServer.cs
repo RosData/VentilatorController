@@ -13,14 +13,16 @@ namespace VentilatorController.Web
     {
         private readonly WebServer server;
         private readonly IAppConfigurationService appConfigurationService;
+        private readonly IDeviceService deviceService;
 
-        public VentilatorWebServer(IAppConfigurationService appConfigurationService)
+        public VentilatorWebServer(IAppConfigurationService appConfigurationService, IDeviceService deviceService)
         {
             this.server = new WebServer(80, HttpProtocol.Http);
             this.appConfigurationService = appConfigurationService;
 
             // Add a handler for commands that are received by the server.
-            server.CommandReceived += ServerCommandReceived;            
+            server.CommandReceived += ServerCommandReceived;
+            this.deviceService = deviceService;
         }
 
         public bool Start() { return this.server.Start(); }
@@ -64,18 +66,14 @@ namespace VentilatorController.Web
                     {                        
                         if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "restart")
                         {
-                            OutPutResponse(response, "RESTART");
+                            deviceService.RebootDevice();                            
                         }
                         else
                         {
                             int contentLength = (int)request.ContentLength64;
-                            Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
+                            Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);                                               
 
-                            //Debug.WriteLine($"form[\"RunTo\"]: {(string)form["RunTo"]}");                         
-
-                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(form);
-
-                            //Debug.WriteLine($"RunTo: {scheduleConfig.RunTo.ToString("HH:mm")}");
+                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(form);                            
 
                             // save
                             appConfigurationService.SaveScheduleConfig(scheduleConfig);
