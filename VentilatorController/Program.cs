@@ -13,23 +13,22 @@ namespace VentilatorController
 {
     public class Program
     {
-        private static int ERROR_PIN = 14; 
-        private static AppConfiguration appConfiguration;      
+        private static int ERROR_PIN = 14;             
 
         public static void Main()
         {
             Debug.WriteLine("Hello from nanoFramework!");
+            
+            var wifiConfig = GetWifiConfiguration();
 
-            appConfiguration = GetAppConfiguration();
-           
             try
             {
-                var pripojeno = new WifiConnector(appConfiguration.WifiConfig).ConnectWifi();
+                var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
                 if (pripojeno == false) throw new Exception("WIFI Error");               
 
                 //DI
                 var host = CreateHostBuilder().Build();
-                // runs hosted service
+                // runs hosted services
                 host.Run();
             }
             catch (Exception)
@@ -58,26 +57,13 @@ namespace VentilatorController
                 services.AddHostedService(typeof(LiveIndicatorAppWorker));
             });
 
-        private static AppConfiguration GetAppConfiguration()
+        private static WifiConfiguration GetWifiConfiguration()
         {
-            var appConfiguration = new AppConfiguration();
-            appConfiguration.WifiConfig.Password = "36214327";
-            appConfiguration.WifiConfig.Ssid = "Strynclova";
-
-            //intervals
-            // pobezi kazdou hodinu
-            appConfiguration.VentilatorConfig.Scheduling.WaitingTime = TimeSpan.FromMinutes(50);
-            //appConfiguration.VentilatorConfig.Scheduling.WaitingTime = TimeSpan.FromSeconds(5);
-            //delka behu
-            appConfiguration.VentilatorConfig.Scheduling.RunningTime = TimeSpan.FromMinutes(10);
-            //appConfiguration.VentilatorConfig.Scheduling.RunningTime = TimeSpan.FromSeconds(2);
-            // from 9:00
-            appConfiguration.VentilatorConfig.Scheduling.RunFrom = new DateTime(2000, 1, 1, 9, 0, 0);
-            // to 22:00
-            appConfiguration.VentilatorConfig.Scheduling.RunTo = new DateTime(2000, 1, 1, 22, 0, 0);
-            appConfiguration.VentilatorConfig.PowerPin = 12;
-
-            return appConfiguration;
+            return new WifiConfiguration
+            {
+                Ssid = "Strynclova",
+                Password = "36214327"
+            };
         }
 
         private static void ErrorBlink(int errorPin) {

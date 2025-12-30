@@ -1,6 +1,5 @@
 ﻿using nanoFramework.WebServer;
 using System;
-using System.Collections;
 using System.Diagnostics;
 using System.Net;
 
