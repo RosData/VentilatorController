@@ -73,7 +73,7 @@ namespace VentilatorController.Web.Helpers
             return cfg;
         }
 
-        private static Hashtable ParseFormUrlEncodedString(string rawParams)
+        public static Hashtable ParseFormUrlEncodedString(string rawParams)
         {
             Hashtable hash = new Hashtable();
 
