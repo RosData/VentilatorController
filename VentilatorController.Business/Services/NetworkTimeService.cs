@@ -5,7 +5,7 @@ using System.Net.Sockets;
 
 namespace VentilatorController.Business.Services
 {
-    public class NetworkTimeService : INetworkTimeService
+    public class NetworkTimeService : ITimeService
     {
         private const int WINTER_TIME_OFFSET_HOURS = 1;
         private const int SUMMER_TIME_OFFSET_HOURS = 2;
@@ -22,7 +22,7 @@ namespace VentilatorController.Business.Services
         /// </summary>
         string ntpServer = "tik.cesnet.cz"; // NTP server
 
-        public DateTime GetNetworkLocalTime()
+        public DateTime GetLocalTime()
         {            
             if (!systemTimeSet) {
                 var current = GetNetworkTimeInternal(ntpServer);

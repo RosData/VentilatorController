@@ -8,13 +8,13 @@ namespace VentilatorController.Business.Services
 {
     public class VentilatorRunner : IVentilatorRunner
     {
-        private readonly INetworkTimeService timeService;
+        private readonly ITimeService timeService;
      
         private ScheduleConfig scheduleConfig;
         private GpioController s_GpioController;
         private GpioPin ledPin;
 
-        public VentilatorRunner(INetworkTimeService timeService, IAppConfigurationService appConfigurationService)
+        public VentilatorRunner(ITimeService timeService, IAppConfigurationService appConfigurationService)
         {
             VentilatorRunnerConfig ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();
 
@@ -48,7 +48,7 @@ namespace VentilatorController.Business.Services
                 return;
             }
 
-            var now = timeService.GetNetworkLocalTime();
+            var now = timeService.GetLocalTime();
 
             DateTime startTime = new DateTime(now.Year, now.Month, now.Day,
                 this.scheduleConfig.RunFrom.Hour,
