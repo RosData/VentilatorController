@@ -9,7 +9,7 @@ namespace VentilatorControllerTests.Web.Helpers
     public class CustomHtmlHelperTests
     {
         [TestMethod]
-        public void FormatTimeTest()
+        public void FormatTime_Test()
         {
             // Arrange
             DateTime dt_08 = new DateTime(2025, 4, 1, 8, 20, 0);
@@ -24,6 +24,25 @@ namespace VentilatorControllerTests.Web.Helpers
 
             Assert.AreEqual(expected_08, actual_08);
             Assert.AreEqual(expected_18, actual_18);
+        }
+
+        [TestMethod]
+        public void FormatChecked_Test()
+        {
+            // Arrange
+            bool checkedTrue = true;
+            string expectedCheckedTrue = "checked";
+
+            bool checkedFalse = false;
+            string expectedCheckedFalse = "";
+
+
+            // Act
+            string actual_true = CustomHtmlHelper.FormatChecked(checkedTrue);
+            string actual_false = CustomHtmlHelper.FormatChecked(checkedFalse);
+
+            Assert.AreEqual(expectedCheckedTrue, actual_true);
+            Assert.AreEqual(expectedCheckedFalse, actual_false);
         }
     }
 }

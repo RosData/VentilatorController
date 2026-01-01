@@ -190,7 +190,7 @@ namespace VentilatorController.Web.Helpers
             return timeParts[0] + ":" + timeParts[1];
         }
 
-        private static string FormatChecked(bool isChecked)
+        public static string FormatChecked(bool isChecked)
         {
             return isChecked ? "checked" : "";
         }
