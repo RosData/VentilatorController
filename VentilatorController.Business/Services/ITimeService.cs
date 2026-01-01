@@ -2,8 +2,8 @@
 
 namespace VentilatorController.Business.Services
 {
-    public interface INetworkTimeService
+    public interface ITimeService
     {
-        DateTime GetNetworkLocalTime();
+        DateTime GetLocalTime();
     }
 }
