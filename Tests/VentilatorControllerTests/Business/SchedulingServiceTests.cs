@@ -26,7 +26,7 @@ namespace VentilatorControllerTests.Business
         public void RunSetup()
         {
             Debug.WriteLine("Setup");
-            scheduleConfig = new ScheduleConfig()
+            SchedulingServiceTests.scheduleConfig = new ScheduleConfig()
             {
                 AlwaysRunning = false,
                 MainSwitchOnOff = true,
@@ -40,6 +40,26 @@ namespace VentilatorControllerTests.Business
             timerServiceMock = new TimerServiceMock();
 
             testee = new SchedulingService(appConfigurationServiceMock, timerServiceMock);
+        }
+
+        [TestMethod]
+        public void ParseNowButTimeFromSource_test()
+        {
+            DateTime now = new DateTime(2025, 4, 10, 13, 25, 0);
+            DateTime timeSource = new DateTime(2000, 1, 1, 15, 35, 0);
+            int expectedHH = 15;
+            int expectedmm = 35;
+
+            //Act
+            DateTime result = testee.ParseNowButTimeFromSource(now, timeSource);
+
+            //Assert
+            Assert.AreEqual(expectedHH, result.Hour);
+            Assert.AreEqual(expectedmm, result.Minute);
+            //preserved date
+            Assert.AreEqual(now.Year, result.Year);
+            Assert.AreEqual(now.Month, result.Month);
+            Assert.AreEqual(now.Day, result.Day);
         }
 
         [TestMethod]
@@ -58,6 +78,35 @@ namespace VentilatorControllerTests.Business
             bool result = testee.IsRunning();
 
             Assert.IsFalse(result);
+        }              
+        
+
+        [TestMethod]
+        [DataRow("10:20",  "9:00", "22:20", true)]
+        [DataRow("8:20",  "9:00", "22:20", false)] //now too early
+        [DataRow("22:20", "9:00", "22:20", false)] //now after timeRunTo
+        public void IsToStart_test(string timeNow, string timeRunFrom, string timeRunTo, bool shouldMatch)
+        {
+            //Arrange
+            scheduleConfig.RunFrom = GetDateTimeForTime(timeRunFrom);
+
+            DateTime currentTime = GetDateTimeForTime(timeNow);
+            timerServiceMock.SetTime(currentTime);
+
+            // Act
+            bool result = testee.IsToStart();
+
+            // Assert
+            Assert.AreEqual(shouldMatch, result, $"timeRunFrom:{timeRunFrom} forNow:{timeNow} should be:{shouldMatch}");
+        }
+
+        private DateTime GetDateTimeForTime(string timestring)
+        {
+            string[] parts = timestring.Split(':');
+            int hours = int.Parse(parts[0]);
+            int minutes = int.Parse(parts[1]);
+
+            return new DateTime(2000, 1, 1, hours, minutes, 0);
         }
 
 
