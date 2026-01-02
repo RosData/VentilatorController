@@ -50,7 +50,16 @@ namespace VentilatorControllerTests.Business
 
             Assert.IsTrue(result);            
         }
-        
+
+        [TestMethod]
+        public void Wait_IsRunning_false_test()
+        {
+            testee.Wait();
+            bool result = testee.IsRunning();
+
+            Assert.IsFalse(result);
+        }
+
 
         class AppConfigurationServiceMock : IAppConfigurationService
         {
