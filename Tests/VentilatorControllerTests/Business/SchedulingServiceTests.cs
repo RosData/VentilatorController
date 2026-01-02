@@ -100,6 +100,30 @@ namespace VentilatorControllerTests.Business
             Assert.AreEqual(shouldMatch, result, $"timeRunFrom:{timeRunFrom} forNow:{timeNow} should be:{shouldMatch}");
         }
 
+        
+        [TestMethod]
+        [DataRow(4, false)] // less running than config time -> should NOT stop
+        [DataRow(6, true)] // running one minute over config time -> should stop
+        public void IsToStop_test(int addMinutes, bool shouldMatch)
+        {
+            // Arrange
+            int runningTimeMinutes = 5;
+            SchedulingServiceTests.scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
+            DateTime now = timerServiceMock.GetLocalTime();
+            // start timer
+            testee.Start();
+
+            //simulate elasped running       
+            DateTime nowNew = now.AddMinutes(addMinutes);
+            timerServiceMock.SetTime(nowNew);
+
+            // Act
+            bool result = testee.IsToStop();
+
+            // Assert
+            Assert.AreEqual(shouldMatch, result, $"For running:{runningTimeMinutes}min and elapsed:{addMinutes}min must match:{shouldMatch}");
+        }
+
         private DateTime GetDateTimeForTime(string timestring)
         {
             string[] parts = timestring.Split(':');
