@@ -17,15 +17,25 @@ namespace VentilatorController.Business.Services
         }
 
         private bool isRunning = false;
+        private DateTime startedTime = DateTime.MinValue;
+        private DateTime startedWaitingTime = DateTime.MinValue;
 
         public bool IsRunning()
         {
             return isRunning;
         }
 
+        /// <summary>
+        /// Running longer or equal to config.RunningTime returns true
+        /// </summary>
+        /// <returns></returns>
         public bool IsToStop()
         {
-            return false;
+            var now = timeService.GetLocalTime();
+
+            TimeSpan elapsedFromStart = now - startedTime;
+            // elapsed time from started?
+            return elapsedFromStart >= scheduleConfig.RunningTime;           
         }
 
         public bool IsToStart() 
@@ -37,7 +47,8 @@ namespace VentilatorController.Business.Services
             return now >= runFrom && now < runTo;
         }
 
-        public void Start() { 
+        public void Start() {
+            startedTime = timeService.GetLocalTime();
             isRunning = true;
         }
 
