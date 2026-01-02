@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
@@ -18,7 +17,7 @@ namespace VentilatorController.Business.Services
 
         private bool isRunning = false;
         private DateTime startedTime = DateTime.MinValue;
-        private DateTime startedWaitingTime = DateTime.MinValue;
+        private DateTime waitingTimeStarted = DateTime.MinValue;
 
         public bool IsRunning()
         {
@@ -26,16 +25,18 @@ namespace VentilatorController.Business.Services
         }
 
         /// <summary>
-        /// Running longer or equal to config.RunningTime returns true
+        /// Running longer or equal to config.RunningTime returns true.
+        /// Or is running but now is after timeRunTo
         /// </summary>
         /// <returns></returns>
         public bool IsToStop()
         {
             var now = timeService.GetLocalTime();
+            DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
 
             TimeSpan elapsedFromStart = now - startedTime;
             // elapsed time from started?
-            return elapsedFromStart >= scheduleConfig.RunningTime;           
+            return elapsedFromStart >= scheduleConfig.RunningTime || now > runTo;           
         }
 
         public bool IsToStart() 
@@ -44,7 +45,11 @@ namespace VentilatorController.Business.Services
             DateTime runFrom = ParseNowButTimeFromSource(now, scheduleConfig.RunFrom);
             DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
             
-            return now >= runFrom && now < runTo;
+            bool nowIsBetweenFromTo = now >= runFrom && now < runTo;
+            TimeSpan elapsedFromWaiting = now - waitingTimeStarted;
+            bool waitingTimeExceeded = elapsedFromWaiting >= scheduleConfig.WaitingTime;
+
+            return nowIsBetweenFromTo && waitingTimeExceeded;
         }
 
         public void Start() {
@@ -54,6 +59,7 @@ namespace VentilatorController.Business.Services
 
         public void Wait()
         {
+            waitingTimeStarted = timeService.GetLocalTime();
             isRunning = false;
         }
 
@@ -68,5 +74,8 @@ namespace VentilatorController.Business.Services
                                                 
             return new DateTime(now.Year, now.Month, now.Day, hh, mm, 0);
         }
+
+        public DateTime GetStartedTime() {  return startedTime; }
+        public DateTime GetWaitingTimeStarted() { return waitingTimeStarted; }
     }
 }
