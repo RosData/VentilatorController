@@ -2,7 +2,7 @@
 {
     public interface IVentilatorRunner
     {
-        void CleanUp();
-        void RunWhenScheduled();
+        void Run();
+        void Stop();
     }
 }
