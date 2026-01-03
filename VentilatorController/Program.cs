@@ -53,6 +53,8 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));
                 services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
+                services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
+
              
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
