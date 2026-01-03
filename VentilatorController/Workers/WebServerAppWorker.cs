@@ -33,9 +33,11 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            ventilatorWebServer.Start();
-            // start blinking to indicate web live
-            indicatorAppWorker.StartAsync(stoppingToken);
+            if(ventilatorWebServer.Start())
+            {
+                // start blinking to indicate web live
+                indicatorAppWorker.StartAsync(stoppingToken);
+            }            
         }
 
         public override void StopAsync(CancellationToken cancellationToken)
