@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
-using VentilatorController.Business.Factories;
-using VentilatorController.Business.Services;
 using VentilatorController.Web;
 
 namespace VentilatorController.Workers
