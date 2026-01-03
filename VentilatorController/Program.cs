@@ -8,6 +8,7 @@ using VentilatorController.Business.Factories;
 using VentilatorController.Business.Providers;
 using VentilatorController.Business.Services;
 using VentilatorController.Configurations;
+using VentilatorController.Web;
 using VentilatorController.Workers;
 
 namespace VentilatorController
@@ -55,7 +56,9 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
 
-             
+                services.AddSingleton(typeof(VentilatorWebServer));
+                services.AddSingleton(typeof(LiveIndicatorAppWorker));                
+
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
                 services.AddHostedService(typeof(WebServerAppWorker));                

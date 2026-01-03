@@ -8,25 +8,17 @@ namespace VentilatorController.Workers
 {
     public class WebServerAppWorker : BackgroundService
     {
-        private VentilatorWebServer ventilatorWebServer;
-        private LiveIndicatorAppWorker indicatorAppWorker;
+        private readonly VentilatorWebServer ventilatorWebServer;
+        private readonly LiveIndicatorAppWorker indicatorAppWorker;
 
-        private readonly IAppConfigurationService appConfigurationService;
-        private readonly IDeviceService deviceService;
-        private readonly IGpioControllerFactory gpioControllerFactory;
-
-        public WebServerAppWorker(IAppConfigurationService appConfigurationService, IDeviceService deviceService, IGpioControllerFactory gpioControllerFactory)
+        public WebServerAppWorker(VentilatorWebServer ventilatorWebServer, LiveIndicatorAppWorker indicatorAppWorker)
         {
-            this.appConfigurationService = appConfigurationService;
-            this.deviceService = deviceService;
-            this.gpioControllerFactory = gpioControllerFactory;
+            this.ventilatorWebServer = ventilatorWebServer;
+            this.indicatorAppWorker = indicatorAppWorker;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
-        {
-            ventilatorWebServer = new VentilatorWebServer(appConfigurationService, deviceService);
-            indicatorAppWorker = new LiveIndicatorAppWorker(this.gpioControllerFactory);
-
+        {            
             // creates thread
             base.StartAsync(cancellationToken);
         }
