@@ -15,12 +15,7 @@ namespace VentilatorController.Workers
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
-        {
-            //s_GpioController = new GpioController();
-
-            //ledPin = s_GpioController.OpenPin(12, PinMode.Output);
-            //ledPin.Write(PinValue.Low);
-
+        {           
             // creates thread
             base.StartAsync(cancellationToken);            
         }

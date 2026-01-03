@@ -4,6 +4,7 @@ using System;
 using System.Device.Gpio;
 using System.Diagnostics;
 using System.Threading;
+using VentilatorController.Business.Factories;
 using VentilatorController.Business.Providers;
 using VentilatorController.Business.Services;
 using VentilatorController.Configurations;
@@ -51,8 +52,8 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));
                 services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
-           
-
+                services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
+             
                 //main service infinite running
                 services.AddHostedService(typeof(AppWorker));
                 services.AddHostedService(typeof(WebServerAppWorker));
