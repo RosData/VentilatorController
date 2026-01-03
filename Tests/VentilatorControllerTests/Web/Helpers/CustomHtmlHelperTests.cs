@@ -1,7 +1,5 @@
 ﻿using nanoFramework.TestFramework;
 using System;
-using System.Collections;
-using System.Text;
 using VentilatorController.Web.Helpers;
 
 namespace VentilatorControllerTests.Web.Helpers
