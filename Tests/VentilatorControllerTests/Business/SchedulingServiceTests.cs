@@ -167,12 +167,28 @@ namespace VentilatorControllerTests.Business
             testee.Wait();
 
             //Wait should set the start time     
-            DateTime startedTime = testee.GetWaitingTimeStarted();
+            DateTime startedTime = testee.GetWaitingStartedTime();
             bool isRunning = testee.IsRunning();
 
             // Assert
             Assert.AreEqual(now, startedTime, $"Now and started time must match.");
             Assert.IsFalse(isRunning);
+        }
+
+        [TestMethod]
+        public void Initialize_test()
+        {
+            // Arrange
+            appConfigurationServiceMock.CallMethodCounter = 0;
+
+            // Act
+            testee.Initialize();
+
+            // Assert
+            Assert.IsFalse(testee.IsRunning());
+            Assert.AreEqual(DateTime.MinValue, testee.GetRunningStartedTime());
+            Assert.AreEqual(DateTime.MinValue, testee.GetWaitingStartedTime());
+            Assert.AreEqual(1, appConfigurationServiceMock.CallMethodCounter);
         }
 
         private DateTime GetDateTimeForTime(string timestring)
@@ -191,6 +207,8 @@ namespace VentilatorControllerTests.Business
 
         class AppConfigurationServiceMock : IAppConfigurationService
         {
+            public int CallMethodCounter { get; set; } = 0;
+
             private ScheduleConfig scheduleConfig;
 
             public AppConfigurationServiceMock(ScheduleConfig scheduleConfig)
@@ -200,6 +218,7 @@ namespace VentilatorControllerTests.Business
 
             public ScheduleConfig GetScheduleConfig()
             {
+                CallMethodCounter++;
                 return scheduleConfig;
             }
 

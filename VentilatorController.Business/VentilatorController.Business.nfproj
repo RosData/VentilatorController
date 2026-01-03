@@ -27,6 +27,7 @@
     <Compile Include="Services\DeviceService.cs" />
     <Compile Include="Services\IAppConfigurationService.cs" />
     <Compile Include="Services\IDeviceService.cs" />
+    <Compile Include="Services\ISchedulingService.cs" />
     <Compile Include="Services\ITimeService.cs" />
     <Compile Include="Services\IVentilatorRunner.cs" />
     <Compile Include="Services\NetworkTimeService.cs" />

@@ -3,21 +3,24 @@ using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
 {
-    public class SchedulingService
-    {        
+    public class SchedulingService : ISchedulingService
+    {
         private readonly ITimeService timeService;
+        private readonly IAppConfigurationService appConfigurationService;
 
-        private readonly ScheduleConfig scheduleConfig;
+        private ScheduleConfig scheduleConfig;
 
         public SchedulingService(IAppConfigurationService appConfigurationService, ITimeService timeService)
         {
-            scheduleConfig = appConfigurationService.GetScheduleConfig();
+            this.appConfigurationService = appConfigurationService;
             this.timeService = timeService;
+
+            Initialize();
         }
 
         private bool isRunning = false;
-        private DateTime startedTime = DateTime.MinValue;
-        private DateTime waitingTimeStarted = DateTime.MinValue;
+        private DateTime runningStartedTime = DateTime.MinValue;
+        private DateTime waitingStartedTime = DateTime.MinValue;
 
         public bool IsRunning()
         {
@@ -34,33 +37,42 @@ namespace VentilatorController.Business.Services
             var now = timeService.GetLocalTime();
             DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
 
-            TimeSpan elapsedFromStart = now - startedTime;
+            TimeSpan elapsedFromStart = now - runningStartedTime;
             // elapsed time from started?
-            return elapsedFromStart >= scheduleConfig.RunningTime || now > runTo;           
+            return elapsedFromStart >= scheduleConfig.RunningTime || now > runTo;
         }
 
-        public bool IsToStart() 
+        public bool IsToStart()
         {
             DateTime now = timeService.GetLocalTime();
             DateTime runFrom = ParseNowButTimeFromSource(now, scheduleConfig.RunFrom);
             DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
-            
+
             bool nowIsBetweenFromTo = now >= runFrom && now < runTo;
-            TimeSpan elapsedFromWaiting = now - waitingTimeStarted;
+            TimeSpan elapsedFromWaiting = now - waitingStartedTime;
             bool waitingTimeExceeded = elapsedFromWaiting >= scheduleConfig.WaitingTime;
 
             return nowIsBetweenFromTo && waitingTimeExceeded;
         }
 
-        public void Start() {
-            startedTime = timeService.GetLocalTime();
+        public void Start()
+        {
+            runningStartedTime = timeService.GetLocalTime();
             isRunning = true;
         }
 
         public void Wait()
         {
-            waitingTimeStarted = timeService.GetLocalTime();
+            waitingStartedTime = timeService.GetLocalTime();
             isRunning = false;
+        }
+
+        public void Initialize()
+        {
+            isRunning = false;
+            runningStartedTime = DateTime.MinValue;
+            waitingStartedTime = DateTime.MinValue;
+            scheduleConfig = appConfigurationService.GetScheduleConfig();
         }
 
         public DateTime ParseNowButTimeFromSource(DateTime now, DateTime timeSource)
@@ -71,11 +83,11 @@ namespace VentilatorController.Business.Services
 
             int hh = int.Parse(timeParts[0]);
             int mm = int.Parse(timeParts[1]);
-                                                
+
             return new DateTime(now.Year, now.Month, now.Day, hh, mm, 0);
         }
 
-        public DateTime GetStartedTime() {  return startedTime; }
-        public DateTime GetWaitingTimeStarted() { return waitingTimeStarted; }
+        public DateTime GetRunningStartedTime() { return runningStartedTime; }
+        public DateTime GetWaitingStartedTime() { return waitingStartedTime; }
     }
 }
