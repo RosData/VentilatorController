@@ -1,5 +1,4 @@
 ﻿using nanoFramework.Networking;
-using System;
 using System.Diagnostics;
 using System.Threading;
 using VentilatorController.Configurations;
@@ -25,9 +24,7 @@ namespace VentilatorController.Business.Providers
         }
 
         private bool TryConnectSeveralTimes(int maxAttampts)
-        {
-            int attampts = 0;
-
+        {            
             bool keepTrying = true;
             bool success = false;
 

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace VentilatorController.Configurations
+﻿namespace VentilatorController.Configurations
 {
     public class WifiConfiguration
     {

@@ -1,12 +1,11 @@
-﻿using System;
-using System.IO;
-using System.Text;
+﻿using System.IO;
 using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
 {
     public class AppConfigurationService : IAppConfigurationService
     {
+        // local disk on ESP32
         private const string ScheduleFileInternalPath = "I:\\schedulefileinternal.txt";
 
         public VentilatorRunnerConfig GetVentilatorRunnerConfig()
@@ -17,12 +16,7 @@ namespace VentilatorController.Business.Services
                 PowerPin = 12,
                 Scheduling = schedule
             };
-        }
-
-        //public void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config)
-        //{
-        //    SaveScheduleConfig(config.Scheduling);
-        //}
+        }       
 
         public ScheduleConfig GetScheduleConfig()
         {

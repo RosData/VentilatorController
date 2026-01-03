@@ -1,6 +1,4 @@
-﻿using System;
-using System.Text;
-using VentilatorController.Business.Configurations;
+﻿using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
 {
@@ -8,7 +6,6 @@ namespace VentilatorController.Business.Services
     {
         VentilatorRunnerConfig GetVentilatorRunnerConfig();
         ScheduleConfig GetScheduleConfig();
-        void SaveScheduleConfig(ScheduleConfig config);
-        //void SaveVentilatorRunnerConfig(VentilatorRunnerConfig config);
+        void SaveScheduleConfig(ScheduleConfig config);        
     }
 }

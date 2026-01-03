@@ -54,10 +54,9 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
              
-                //main service infinite running
+                // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
-                services.AddHostedService(typeof(WebServerAppWorker));
-                //services.AddHostedService(typeof(LiveIndicatorAppWorker));
+                services.AddHostedService(typeof(WebServerAppWorker));                
             });
 
         private static WifiConfiguration GetWifiConfiguration()
