@@ -2,31 +2,29 @@
 using System.Device.Gpio;
 using System.Threading;
 using VentilatorController.Business.Configurations;
+using VentilatorController.Business.Factories;
 
 
 namespace VentilatorController.Business.Services
 {
     public class VentilatorRunner : IVentilatorRunner
     {
-        private readonly ITimeService timeService;
-     
-        private ScheduleConfig scheduleConfig;
-        private GpioController s_GpioController;
+        private readonly ITimeService timeService;        
+
+        private ScheduleConfig scheduleConfig;        
         private GpioPin ledPin;
 
-        public VentilatorRunner(ITimeService timeService, IAppConfigurationService appConfigurationService)
+        public VentilatorRunner(ITimeService timeService, IAppConfigurationService appConfigurationService, IGpioControllerFactory gpioControllerFactory)
         {
             VentilatorRunnerConfig ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();
 
             this.timeService = timeService;
-            this.scheduleConfig = ventilatorRunnerConfig.Scheduling;
+            this.scheduleConfig = ventilatorRunnerConfig.Scheduling;                       
 
-            s_GpioController = new GpioController();
-
-            ledPin = s_GpioController.OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
-            ledPin.Write(PinValue.Low);
+            ledPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
+            ledPin.Write(PinValue.Low);            
         }
-        
+
         public void RunWhenScheduled()
         {            
             if (scheduleConfig == null)
@@ -72,8 +70,7 @@ namespace VentilatorController.Business.Services
 
         public void CleanUp()
         {
-            SetPinLow();
-            s_GpioController.Dispose();
+            SetPinLow();            
             ledPin.Dispose();
         }
 

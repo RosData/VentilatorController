@@ -1,8 +1,6 @@
 ﻿using Microsoft.Extensions.Hosting;
-using System;
-using System.Device.Gpio;
-using System.Text;
 using System.Threading;
+using VentilatorController.Business.Factories;
 using VentilatorController.Business.Services;
 using VentilatorController.Web;
 
@@ -15,17 +13,19 @@ namespace VentilatorController.Workers
 
         private readonly IAppConfigurationService appConfigurationService;
         private readonly IDeviceService deviceService;
+        private readonly IGpioControllerFactory gpioControllerFactory;
 
-        public WebServerAppWorker(IAppConfigurationService appConfigurationService, IDeviceService deviceService)
+        public WebServerAppWorker(IAppConfigurationService appConfigurationService, IDeviceService deviceService, IGpioControllerFactory gpioControllerFactory)
         {
             this.appConfigurationService = appConfigurationService;
             this.deviceService = deviceService;
+            this.gpioControllerFactory = gpioControllerFactory;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
         {
             ventilatorWebServer = new VentilatorWebServer(appConfigurationService, deviceService);
-            indicatorAppWorker = new LiveIndicatorAppWorker();
+            indicatorAppWorker = new LiveIndicatorAppWorker(this.gpioControllerFactory);
 
             // creates thread
             base.StartAsync(cancellationToken);

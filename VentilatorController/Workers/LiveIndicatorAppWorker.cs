@@ -1,21 +1,26 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System;
 using System.Device.Gpio;
-using System.Text;
 using System.Threading;
+using VentilatorController.Business.Factories;
 
 namespace VentilatorController.Workers
 {
     public class LiveIndicatorAppWorker : BackgroundService
     {
-        private GpioController s_GpioController;
+        private readonly IGpioControllerFactory gpioControllerFactory;
+
+        public LiveIndicatorAppWorker(IGpioControllerFactory gpioControllerFactory)
+        {
+            this.gpioControllerFactory = gpioControllerFactory;
+        }
+                
         private GpioPin ledPin;
 
         public override void StartAsync(CancellationToken cancellationToken)
-        {
-            s_GpioController = new GpioController();
+        {            
 
-            ledPin = s_GpioController.OpenPin(13, PinMode.Output);
+            ledPin = gpioControllerFactory.GetGpioController().OpenPin(13, PinMode.Output);
             ledPin.Write(PinValue.Low);
 
             // creates thread
@@ -35,8 +40,7 @@ namespace VentilatorController.Workers
         public override void StopAsync(CancellationToken cancellationToken)
         {
             ledPin.Write(PinValue.Low);
-            ledPin.Dispose();
-            s_GpioController.Dispose();
+            ledPin.Dispose();            
         }
     }
 }
