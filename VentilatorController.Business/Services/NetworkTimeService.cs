@@ -20,10 +20,11 @@ namespace VentilatorController.Business.Services
         /// <summary>
         /// Seznam: //https://www.cesnet.cz/sluzby/casove-sluzby/
         /// </summary>
-        string ntpServer = "tik.cesnet.cz"; // NTP server
+        //string ntpServer = "tik.cesnet.cz"; // NTP server
+        string ntpServer = "ntp.nic.cz";
 
         public DateTime GetLocalTime()
-        {            
+        {                        
             if (!systemTimeSet) {
                 var current = GetNetworkTimeInternal(ntpServer);
                 Rtc.SetSystemTime(current);
@@ -35,11 +36,12 @@ namespace VentilatorController.Business.Services
             return DateTime.UtcNow;
         }
 
-        private DateTime GetNetworkTimeInternal(string ntpServer)
+        static DateTime GetNetworkTimeInternal(string ntpServer)
         {
             const int ntpPort = 123;
             const int ntpDataLength = 48; // Velikost zprávy
-            const int timeOffset = 40; // Ofset času v odpovědi            
+            const int timeOffset = 40; // Ofset času v odpovědi
+            const ulong unixEpoch = 2208988800UL; // Posun mezi 1.1.1900 a 1.1.1970
 
             byte[] ntpData = new byte[ntpDataLength];
 
@@ -54,7 +56,6 @@ namespace VentilatorController.Business.Services
 
                 // Přijetí odpovědi
                 IPEndPoint remoteEndPoint = new IPEndPoint(IPAddress.Any, ntpPort);
-                byte[] buffer = new byte[2048];
                 udpClient.Receive(ntpData, ref remoteEndPoint);
             }
 
@@ -73,8 +74,9 @@ namespace VentilatorController.Business.Services
             ulong milliseconds = (intPart * 1000) + ((fracPart * 1000) / 0x100000000);
             DateTime networkDateTime = new DateTime(1900, 1, 1).AddMilliseconds((long)milliseconds);
 
+            //return networkDateTime.ToLocalTime();
             return ToLocalTime(networkDateTime);
-        }
+        }        
 
         private static DateTime ToLocalTime(DateTime utcTime)
         {

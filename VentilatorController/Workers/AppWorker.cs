@@ -8,10 +8,12 @@ namespace VentilatorController.Workers
     public class AppWorker : BackgroundService
     {       
         private readonly IVentilatorRunner ventilatorRunner;
+        private readonly ISchedulingService schedulingService;
 
-        public AppWorker(IVentilatorRunner ventilatorRunner)
-        {            
+        public AppWorker(IVentilatorRunner ventilatorRunner, ISchedulingService schedulingService)
+        {
             this.ventilatorRunner = ventilatorRunner;
+            this.schedulingService = schedulingService;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -24,15 +26,27 @@ namespace VentilatorController.Workers
         {
             while (true)
             {
-                ventilatorRunner.RunWhenScheduled();
+                if (schedulingService.IsRunning())
+                {
+                    if (schedulingService.IsToStop())
+                    {
+                        ventilatorRunner.Stop();
+                        schedulingService.Wait();
+                    }
+                }
+                else if (schedulingService.IsToStart())
+                {
+                    ventilatorRunner.Run();
+                    schedulingService.Start();
+                }               
 
-                Thread.Sleep(TimeSpan.FromSeconds(10));               
+                Thread.Sleep(2000);
             }
         }
 
         public override void StopAsync(CancellationToken cancellationToken)
         {            
-            ventilatorRunner.CleanUp();
+            ventilatorRunner.Stop();
         }
     }
 }
