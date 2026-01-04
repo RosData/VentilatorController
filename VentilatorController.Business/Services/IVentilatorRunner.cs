@@ -4,5 +4,7 @@
     {
         void Run();
         void Stop();
+
+        bool IsRunning();
     }
 }

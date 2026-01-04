@@ -2,11 +2,13 @@
 {
     public interface ISchedulingService
     {
-        void Initialize();
+        void Refresh();
         bool IsRunning();
         bool IsToStart();
         bool IsToStop();
         void Start();
         void Wait();
+
+        bool IsMainOnOff();
     }
 }

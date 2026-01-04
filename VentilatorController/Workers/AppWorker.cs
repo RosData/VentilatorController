@@ -25,6 +25,14 @@ namespace VentilatorController.Workers
         {            
             while (true)
             {
+                if (!schedulingService.IsMainOnOff()) { 
+                    if (ventilatorRunner.IsRunning())
+                    {
+                        ventilatorRunner.Stop();
+                        schedulingService.Wait();
+                    }
+                }
+
                 if (schedulingService.IsRunning())
                 {
                     if (schedulingService.IsToStop())
