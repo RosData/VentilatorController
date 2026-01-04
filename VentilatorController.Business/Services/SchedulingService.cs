@@ -15,7 +15,7 @@ namespace VentilatorController.Business.Services
             this.appConfigurationService = appConfigurationService;
             this.timeService = timeService;
 
-            Initialize();
+            Refresh();
         }
 
         private bool isRunning = false;
@@ -67,7 +67,7 @@ namespace VentilatorController.Business.Services
             isRunning = false;
         }
 
-        public void Initialize()
+        public void Refresh()
         {
             isRunning = false;
             runningStartedTime = DateTime.MinValue;
