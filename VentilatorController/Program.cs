@@ -48,8 +48,11 @@ namespace VentilatorController
                 //{
                 //    return appConfiguration.VentilatorConfig;
                 //});
-                
-                services.AddSingleton(typeof(ITimeService), typeof(NetworkTimeService));
+
+                //services.AddSingleton(typeof(ITimeService), typeof(NetworkTimeService));
+                services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
+            
+
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));
                 services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
