@@ -2,7 +2,7 @@
 {
     public interface ISchedulingService
     {
-        void Initialize();
+        void Refresh();
         bool IsRunning();
         bool IsToStart();
         bool IsToStop();
