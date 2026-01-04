@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Hosting;
-using System;
 using System.Threading;
 using VentilatorController.Business.Services;
 
@@ -23,7 +22,7 @@ namespace VentilatorController.Workers
         }
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
-        {
+        {            
             while (true)
             {
                 if (schedulingService.IsRunning())
@@ -40,7 +39,7 @@ namespace VentilatorController.Workers
                     schedulingService.Start();
                 }               
 
-                Thread.Sleep(2000);
+                Thread.Sleep(1000);
             }
         }
 
