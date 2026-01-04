@@ -7,6 +7,7 @@ using System.Threading;
 using VentilatorController.Business.Factories;
 using VentilatorController.Business.Providers;
 using VentilatorController.Business.Services;
+using VentilatorController.Business.Utils;
 using VentilatorController.Configurations;
 using VentilatorController.Web;
 using VentilatorController.Workers;
@@ -43,15 +44,16 @@ namespace VentilatorController
             Host.CreateDefaultBuilder()
             .ConfigureServices(services =>
             {
-                // configurations
-                //services.AddSingleton(typeof(VentilatorRunnerConfig), implementationFactory: provider =>
-                //{
-                //    return appConfiguration.VentilatorConfig;
-                //});
-
-                //services.AddSingleton(typeof(ITimeService), typeof(NetworkTimeService));
-                services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
+            // configurations
+            //services.AddSingleton(typeof(VentilatorRunnerConfig), implementationFactory: provider =>
+            //{
+            //    return appConfiguration.VentilatorConfig;
+            //});
             
+                services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
+                services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
+                services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
+             
 
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));

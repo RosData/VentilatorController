@@ -4,7 +4,7 @@ using System.Diagnostics;
 using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Services;
 
-namespace VentilatorControllerTests.Business
+namespace VentilatorControllerTests.Business.Services
 {
     [TestClass]
     public class SchedulingServiceTests
@@ -21,7 +21,7 @@ namespace VentilatorControllerTests.Business
         public void RunSetup()
         {
             Debug.WriteLine("Setup");
-            SchedulingServiceTests.scheduleConfig = new ScheduleConfig()
+            scheduleConfig = new ScheduleConfig()
             {
                 AlwaysRunning = false,
                 MainSwitchOnOff = true,
@@ -34,7 +34,7 @@ namespace VentilatorControllerTests.Business
             appConfigurationServiceMock = new AppConfigurationServiceMock(scheduleConfig);
             timerServiceMock = new TimerServiceMock();
 
-            DateTime now = SchedulingServiceTests.scheduleConfig.RunFrom.AddMinutes(10);
+            DateTime now = scheduleConfig.RunFrom.AddMinutes(10);
             timerServiceMock.SetTime(now);
 
             testee = new SchedulingService(appConfigurationServiceMock, timerServiceMock);
@@ -109,11 +109,11 @@ namespace VentilatorControllerTests.Business
         [DataRow(6, true)] // running one minute over config time -> should stop
         public void IsToStop_test(int addMinutes, bool shouldMatch)
         {
-            MockTimerServiceTime(SchedulingServiceTests.scheduleConfig.RunTo.AddMinutes(-20));            
+            MockTimerServiceTime(scheduleConfig.RunTo.AddMinutes(-20));            
 
             // Arrange
             int runningTimeMinutes = 5;
-            SchedulingServiceTests.scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
+            scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
             DateTime now = timerServiceMock.GetLocalTime();
             
             // start timer
@@ -134,10 +134,10 @@ namespace VentilatorControllerTests.Business
         {
             // Arrange            
             int runningTimeMinutes = 5;
-            SchedulingServiceTests.scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
+            scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
 
             //set now
-            DateTime now = SchedulingServiceTests.scheduleConfig.RunTo.AddMinutes(-2);
+            DateTime now = scheduleConfig.RunTo.AddMinutes(-2);
             MockTimerServiceTime(now);
 
             // start timer
@@ -150,7 +150,7 @@ namespace VentilatorControllerTests.Business
             bool result = testee.IsToStop();
 
             // Assert
-            Assert.IsTrue(result, $"For running one minute after time:{SchedulingServiceTests.scheduleConfig.RunTo} must be true.");
+            Assert.IsTrue(result, $"For running one minute after time:{scheduleConfig.RunTo} must be true.");
         }
        
 
@@ -160,7 +160,7 @@ namespace VentilatorControllerTests.Business
         public void Wait_test(int addMinutes)
         {            
             //set now
-            DateTime now = SchedulingServiceTests.scheduleConfig.RunFrom.AddMinutes(addMinutes);
+            DateTime now = scheduleConfig.RunFrom.AddMinutes(addMinutes);
             MockTimerServiceTime(now);
 
             // Act            
@@ -244,7 +244,7 @@ namespace VentilatorControllerTests.Business
 
             public void SetTime(DateTime time)
             {
-                this.dateTime = time;
+                dateTime = time;
             }
         }
     }
