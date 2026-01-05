@@ -82,20 +82,17 @@ namespace VentilatorControllerTests.Business.Services
         
 
         [TestMethod]
-        [DataRow("10:20", true, true)]
-        [DataRow("8:20", true, false)] //now is too early
-        [DataRow("22:20", true, false)] //now is after timeRunTo
-
-        [DataRow("10:20", false, false)] //ad1 but mainSwitchOnOff false -> NOT to start
-        public void IsToStart_test(string timeNow, bool mainSwitchOnOff, bool shouldMatch)
+        [DataRow("10:20", true)]
+        [DataRow("8:20", false)] //now is too early
+        [DataRow("22:20", false)] //now is after timeRunTo      
+        public void IsToStart_test(string timeNow, bool shouldMatch)
         {
             //Arrange
             string timeRunFrom = "9:00";
             string timeRunTo = "22:20";
             scheduleConfigMock.RunFrom = GetDateTimeForTime(timeRunFrom);
             scheduleConfigMock.RunTo = GetDateTimeForTime(timeRunTo);
-
-            scheduleConfigMock.MainSwitchOnOff = mainSwitchOnOff;
+            
             scheduleConfigMock.AlwaysRunning = false;
 
             // mock timer
@@ -110,11 +107,9 @@ namespace VentilatorControllerTests.Business.Services
 
         
         [TestMethod]
-        [DataRow(4, true, false)] // less running than config time -> should NOT stop
-        [DataRow(6, true, true)] // running one minute over config time -> should stop
-
-        [DataRow(4, false, true)] // ad1 but mainSwitchOnOff false -> should stop        
-        public void IsToStop_test(int addMinutes, bool mainSwitchOnOff, bool shouldMatch)
+        [DataRow(4, false)] // less running than config time -> should NOT stop
+        [DataRow(6, true)] // running one minute over config time -> should stop              
+        public void IsToStop_test(int addMinutes, bool shouldMatch)
         {            
             MockTimerServiceTime(scheduleConfigMock.RunTo.AddMinutes(-20));            
 
@@ -122,8 +117,7 @@ namespace VentilatorControllerTests.Business.Services
             int runningTimeMinutes = 5;
             scheduleConfigMock.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
             DateTime now = timerServiceMock.GetLocalTime();
-
-            scheduleConfigMock.MainSwitchOnOff = mainSwitchOnOff;
+           
 
             // start timer
             testee.Start();
