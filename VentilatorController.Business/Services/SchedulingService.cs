@@ -34,6 +34,9 @@ namespace VentilatorController.Business.Services
         /// <returns></returns>
         public bool IsToStop()
         {
+            // want run always            
+            if (scheduleConfig.AlwaysRunning == true) return false;
+
             var now = timeService.GetLocalTime();
             DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
 
@@ -44,6 +47,11 @@ namespace VentilatorController.Business.Services
 
         public bool IsToStart()
         {
+            // never start
+            if (scheduleConfig.MainSwitchOnOff == false) return false;
+
+            if (scheduleConfig.AlwaysRunning == true) return true;
+
             DateTime now = timeService.GetLocalTime();
             DateTime runFrom = ParseNowButTimeFromSource(now, scheduleConfig.RunFrom);
             DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
@@ -73,6 +81,11 @@ namespace VentilatorController.Business.Services
             runningStartedTime = DateTime.MinValue;
             waitingStartedTime = DateTime.MinValue;
             scheduleConfig = appConfigurationService.GetScheduleConfig();
+        }
+
+        public bool IsMainOnOff()
+        {
+            return scheduleConfig.MainSwitchOnOff;
         }
 
         public DateTime ParseNowButTimeFromSource(DateTime now, DateTime timeSource)

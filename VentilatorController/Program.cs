@@ -43,21 +43,14 @@ namespace VentilatorController
         public static IHostBuilder CreateHostBuilder() =>
             Host.CreateDefaultBuilder()
             .ConfigureServices(services =>
-            {
-            // configurations
-            //services.AddSingleton(typeof(VentilatorRunnerConfig), implementationFactory: provider =>
-            //{
-            //    return appConfiguration.VentilatorConfig;
-            //});
-            
+            {                       
                 services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
                 services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
              
 
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
-                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));
-                services.AddSingleton(typeof(IDeviceService), typeof(DeviceService));
+                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));                
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
 

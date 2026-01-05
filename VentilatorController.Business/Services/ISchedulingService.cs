@@ -8,5 +8,7 @@
         bool IsToStop();
         void Start();
         void Wait();
+
+        bool IsMainOnOff();
     }
 }

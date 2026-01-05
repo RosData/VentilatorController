@@ -12,7 +12,7 @@ namespace VentilatorControllerTests.Business.Services
         // must be all static, otherwise null exception
         private static TimerServiceMock timerServiceMock;
         private static AppConfigurationServiceMock appConfigurationServiceMock;
-        private static ScheduleConfig scheduleConfig;
+        private static ScheduleConfig scheduleConfigMock;
 
         private static SchedulingService testee;
         
@@ -21,7 +21,7 @@ namespace VentilatorControllerTests.Business.Services
         public void RunSetup()
         {
             Debug.WriteLine("Setup");
-            scheduleConfig = new ScheduleConfig()
+            scheduleConfigMock = new ScheduleConfig()
             {
                 AlwaysRunning = false,
                 MainSwitchOnOff = true,
@@ -31,10 +31,10 @@ namespace VentilatorControllerTests.Business.Services
                 WaitingTime = TimeSpan.FromMinutes(30),
             };
 
-            appConfigurationServiceMock = new AppConfigurationServiceMock(scheduleConfig);
+            appConfigurationServiceMock = new AppConfigurationServiceMock(scheduleConfigMock);
             timerServiceMock = new TimerServiceMock();
 
-            DateTime now = scheduleConfig.RunFrom.AddMinutes(10);
+            DateTime now = scheduleConfigMock.RunFrom.AddMinutes(10);
             timerServiceMock.SetTime(now);
 
             testee = new SchedulingService(appConfigurationServiceMock, timerServiceMock);
@@ -84,14 +84,16 @@ namespace VentilatorControllerTests.Business.Services
         [TestMethod]
         [DataRow("10:20", true)]
         [DataRow("8:20", false)] //now is too early
-        [DataRow("22:20", false)] //now is after timeRunTo
+        [DataRow("22:20", false)] //now is after timeRunTo      
         public void IsToStart_test(string timeNow, bool shouldMatch)
         {
             //Arrange
             string timeRunFrom = "9:00";
             string timeRunTo = "22:20";
-            scheduleConfig.RunFrom = GetDateTimeForTime(timeRunFrom);
-            scheduleConfig.RunTo = GetDateTimeForTime(timeRunTo);
+            scheduleConfigMock.RunFrom = GetDateTimeForTime(timeRunFrom);
+            scheduleConfigMock.RunTo = GetDateTimeForTime(timeRunTo);
+            
+            scheduleConfigMock.AlwaysRunning = false;
 
             // mock timer
             MockTimerServiceTime(GetDateTimeForTime(timeNow));
@@ -106,16 +108,17 @@ namespace VentilatorControllerTests.Business.Services
         
         [TestMethod]
         [DataRow(4, false)] // less running than config time -> should NOT stop
-        [DataRow(6, true)] // running one minute over config time -> should stop
+        [DataRow(6, true)] // running one minute over config time -> should stop              
         public void IsToStop_test(int addMinutes, bool shouldMatch)
-        {
-            MockTimerServiceTime(scheduleConfig.RunTo.AddMinutes(-20));            
+        {            
+            MockTimerServiceTime(scheduleConfigMock.RunTo.AddMinutes(-20));            
 
             // Arrange
             int runningTimeMinutes = 5;
-            scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
+            scheduleConfigMock.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
             DateTime now = timerServiceMock.GetLocalTime();
-            
+           
+
             // start timer
             testee.Start();
 
@@ -134,10 +137,10 @@ namespace VentilatorControllerTests.Business.Services
         {
             // Arrange            
             int runningTimeMinutes = 5;
-            scheduleConfig.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
+            scheduleConfigMock.RunningTime = TimeSpan.FromMinutes(runningTimeMinutes);
 
             //set now
-            DateTime now = scheduleConfig.RunTo.AddMinutes(-2);
+            DateTime now = scheduleConfigMock.RunTo.AddMinutes(-2);
             MockTimerServiceTime(now);
 
             // start timer
@@ -150,7 +153,7 @@ namespace VentilatorControllerTests.Business.Services
             bool result = testee.IsToStop();
 
             // Assert
-            Assert.IsTrue(result, $"For running one minute after time:{scheduleConfig.RunTo} must be true.");
+            Assert.IsTrue(result, $"For running one minute after time:{scheduleConfigMock.RunTo} must be true.");
         }
        
 
@@ -160,7 +163,7 @@ namespace VentilatorControllerTests.Business.Services
         public void Wait_test(int addMinutes)
         {            
             //set now
-            DateTime now = scheduleConfig.RunFrom.AddMinutes(addMinutes);
+            DateTime now = scheduleConfigMock.RunFrom.AddMinutes(addMinutes);
             MockTimerServiceTime(now);
 
             // Act            
@@ -176,19 +179,34 @@ namespace VentilatorControllerTests.Business.Services
         }
 
         [TestMethod]
-        public void Initialize_test()
+        public void Refresh_test()
         {
             // Arrange
             appConfigurationServiceMock.CallMethodCounter = 0;
 
             // Act
-            testee.Initialize();
+            testee.Refresh();
 
             // Assert
             Assert.IsFalse(testee.IsRunning());
             Assert.AreEqual(DateTime.MinValue, testee.GetRunningStartedTime());
             Assert.AreEqual(DateTime.MinValue, testee.GetWaitingStartedTime());
             Assert.AreEqual(1, appConfigurationServiceMock.CallMethodCounter);
+        }
+
+        [TestMethod]
+        public void AlwaysRunning_true_never_stop_test()
+        {
+            scheduleConfigMock.MainSwitchOnOff = true;
+            scheduleConfigMock.AlwaysRunning = true;
+
+            // Act
+            bool resultStop = testee.IsToStop();
+            bool resultStart = testee.IsToStart();
+
+            // Assert
+            Assert.IsFalse(resultStop);
+            Assert.IsTrue(resultStart);
         }
 
         private DateTime GetDateTimeForTime(string timestring)

@@ -13,16 +13,16 @@ namespace VentilatorController.Web
     {
         private readonly WebServer server;
         private readonly IAppConfigurationService appConfigurationService;
-        private readonly IDeviceService deviceService;
+        private readonly ISchedulingService schedulingService;
 
-        public VentilatorWebServer(IAppConfigurationService appConfigurationService, IDeviceService deviceService)
+        public VentilatorWebServer(IAppConfigurationService appConfigurationService, ISchedulingService deviceService)
         {
             this.server = new WebServer(80, HttpProtocol.Http);
             this.appConfigurationService = appConfigurationService;
 
             // Add a handler for commands that are received by the server.
             server.CommandReceived += ServerCommandReceived;
-            this.deviceService = deviceService;
+            this.schedulingService = deviceService;
         }
 
         public bool Start() { return this.server.Start(); }
@@ -66,7 +66,7 @@ namespace VentilatorController.Web
                     {                        
                         if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "restart")
                         {
-                            deviceService.RebootDevice();                            
+                            schedulingService.Refresh();                            
                         }
                         else
                         {
@@ -78,6 +78,9 @@ namespace VentilatorController.Web
                             // save
                             appConfigurationService.SaveScheduleConfig(scheduleConfig);
                             
+                            // to apply
+                            schedulingService.Refresh();
+
                             responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
                             responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
 
