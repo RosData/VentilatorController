@@ -34,9 +34,7 @@ namespace VentilatorController.Business.Services
         /// <returns></returns>
         public bool IsToStop()
         {
-            // want to stop always
-            if (scheduleConfig.MainSwitchOnOff == false) return true;
-
+            // want run always            
             if (scheduleConfig.AlwaysRunning == true) return false;
 
             var now = timeService.GetLocalTime();
