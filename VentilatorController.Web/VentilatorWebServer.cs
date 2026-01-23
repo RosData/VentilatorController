@@ -51,7 +51,13 @@ namespace VentilatorController.Web
             switch (request.HttpMethod)
             {
                 case "GET":
-                    
+
+                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "health")
+                    {
+                        response.StatusCode = 204;
+                        break;
+                    }
+
                     var config = LoadScheduleConfigOrDefault();
                    
                     responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");                    
