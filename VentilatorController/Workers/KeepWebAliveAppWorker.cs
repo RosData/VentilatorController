@@ -6,6 +6,9 @@ using System.Threading;
 
 namespace VentilatorController.Workers
 {
+    /// <summary>
+    /// Tohle nepouziju, web server pobeyi jen kdyz bude WiFiAPMode.
+    /// </summary>
     public class KeepWebAliveAppWorker : BackgroundService
     {        
         private IPAddress serverAddress;
