@@ -73,23 +73,33 @@ namespace VentilatorController
         }
 
         private static void ErrorBlink(int errorPin) {
-            //blink thriee times quickly
+            //blink three times quickly
+            int blinkCount = 3;
+
             using (GpioController s_GpioController = new GpioController())
             {
                 using (GpioPin led = s_GpioController.OpenPin(errorPin, PinMode.Output))
                 {
                     led.Write(PinValue.Low);
 
-                    led.Write(PinValue.High);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    for (int i = 0; i < blinkCount; i++)
+                    {
+                        led.Toggle();
+                        Thread.Sleep(TimeSpan.FromMilliseconds(500));                        
+                    }
+
                     led.Write(PinValue.Low);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    led.Write(PinValue.High);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    led.Write(PinValue.Low);
-                    Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    led.Write(PinValue.High);
-                    led.Write(PinValue.Low);
+
+                    //led.Write(PinValue.High);
+                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    //led.Write(PinValue.Low);
+                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    //led.Write(PinValue.High);
+                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    //led.Write(PinValue.Low);
+                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
+                    //led.Write(PinValue.High);
+                    //led.Write(PinValue.Low);
                 }                               
             }
         }
