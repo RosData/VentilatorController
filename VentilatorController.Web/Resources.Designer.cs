@@ -16,7 +16,7 @@ namespace VentilatorController.Web
         private static System.Resources.ResourceManager manager;
         internal static System.Resources.ResourceManager ResourceManager
         {
-            get
+            get 
             {
                 if ((Resources.manager == null))
                 {
