@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using nanoFramework.Json;
+using System.IO;
 using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
@@ -10,16 +11,12 @@ namespace VentilatorController.Business.Services
 
         public AppConfig GetAppConfig()
         {
-            return new AppConfig
-            {
-                VentilatorRunner = GetVentilatorRunnerConfig(),
-                LiveIndicatorConfig = new LiveIndicatorConfiguration
-                {
-                    Pin = 2,
-                    BlinkDelay = 100
-                }
-            };
-        }
+            string json = Resources.GetString(Resources.StringResources.appsettings);
+
+            AppConfig config = (AppConfig)JsonConvert.DeserializeObject(json, typeof(AppConfig));
+
+            return config;
+        }       
 
         public VentilatorRunnerConfig GetVentilatorRunnerConfig()
         {
