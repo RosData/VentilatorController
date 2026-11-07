@@ -9,21 +9,19 @@ namespace VentilatorController.Business.Services
         // local disk on ESP32
         private const string ScheduleFileInternalPath = "I:\\schedulefileinternal.txt";
 
+        private AppConfig appConfig;
+
         public AppConfig GetAppConfig()
-        {
-            string json = Resources.GetString(Resources.StringResources.appsettings);
-
-            AppConfig config = (AppConfig)JsonConvert.DeserializeObject(json, typeof(AppConfig));
-
-            return config;
+        {            
+            return appConfig ?? GetAppConfigInternal();
         }       
 
-        public VentilatorRunnerConfig GetVentilatorRunnerConfig()
+        public VentilatorRunnerConfiguration GetVentilatorRunnerConfig()
         {
             ScheduleConfig schedule = GetScheduleConfig();
-            return new VentilatorRunnerConfig
+            return new VentilatorRunnerConfiguration
             {
-                PowerPin = 12,
+                PowerPin = GetAppConfig().VentilatorRunnerConfig.PowerPin,
                 Scheduling = schedule
             };
         }       
@@ -42,6 +40,15 @@ namespace VentilatorController.Business.Services
         {
             string json = config.SaveToJson();
             File.WriteAllText(ScheduleFileInternalPath, json);
+        }
+
+        private AppConfig GetAppConfigInternal()
+        {
+            string json = Resources.GetString(Resources.StringResources.appsettings);
+
+            AppConfig config = (AppConfig)JsonConvert.DeserializeObject(json, typeof(AppConfig));
+
+            return config;
         }
     }
 }

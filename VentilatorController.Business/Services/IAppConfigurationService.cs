@@ -6,7 +6,7 @@ namespace VentilatorController.Business.Services
     {
         AppConfig GetAppConfig();
 
-        VentilatorRunnerConfig GetVentilatorRunnerConfig();
+        VentilatorRunnerConfiguration GetVentilatorRunnerConfig();
         ScheduleConfig GetScheduleConfig();
         void SaveScheduleConfig(ScheduleConfig config);        
     }
