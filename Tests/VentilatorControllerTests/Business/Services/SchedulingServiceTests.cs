@@ -234,6 +234,11 @@ namespace VentilatorControllerTests.Business.Services
                 this.scheduleConfig = scheduleConfig;
             }
 
+            public AppConfig GetAppConfig()
+            {
+                throw new NotImplementedException();
+            }
+
             public ScheduleConfig GetScheduleConfig()
             {
                 CallMethodCounter++;
