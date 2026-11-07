@@ -12,7 +12,7 @@ namespace VentilatorController.Business.Services
 
         public VentilatorRunner(IAppConfigurationService appConfigurationService, IGpioControllerFactory gpioControllerFactory)
         {
-            VentilatorRunnerConfig ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();                            
+            VentilatorRunnerConfiguration ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();                            
 
             ledPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
             ledPin.Write(PinValue.Low);            

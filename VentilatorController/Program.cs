@@ -16,16 +16,19 @@ namespace VentilatorController
 {
     public class Program
     {
+        //not in appsettings.json, when error reading the resource we need to blink the error pin
         private static int ERROR_PIN = 14;             
 
         public static void Main()
         {
-            Debug.WriteLine("Hello from nanoFramework!");
-            
+            Debug.WriteLine("Hello from nanoFramework!");            
+
             var wifiConfig = GetWifiConfiguration();
 
             try
             {
+                //var appConfig = new AppConfigurationService().GetAppConfig(); // load appsettings.json from resources
+
                 var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
                 if (pripojeno == false) throw new Exception("WIFI Error");               
 
