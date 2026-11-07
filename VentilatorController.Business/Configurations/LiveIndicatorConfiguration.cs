@@ -3,7 +3,7 @@
 
 namespace VentilatorController.Business.Configurations
 {
-    public class LiveIndicatorConfig
+    public class LiveIndicatorConfiguration
     {
         public int Pin { get; set; } = 2;
 

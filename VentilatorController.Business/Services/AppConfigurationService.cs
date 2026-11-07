@@ -8,6 +8,19 @@ namespace VentilatorController.Business.Services
         // local disk on ESP32
         private const string ScheduleFileInternalPath = "I:\\schedulefileinternal.txt";
 
+        public AppConfig GetAppConfig()
+        {
+            return new AppConfig
+            {
+                VentilatorRunner = GetVentilatorRunnerConfig(),
+                LiveIndicatorConfig = new LiveIndicatorConfiguration
+                {
+                    Pin = 2,
+                    BlinkDelay = 100
+                }
+            };
+        }
+
         public VentilatorRunnerConfig GetVentilatorRunnerConfig()
         {
             ScheduleConfig schedule = GetScheduleConfig();
