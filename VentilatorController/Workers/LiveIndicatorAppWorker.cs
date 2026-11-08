@@ -1,11 +1,9 @@
 ﻿using Microsoft.Extensions.Hosting;
-using nanoFramework.Networking;
 using System;
 using System.Device.Gpio;
 using System.Threading;
 using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
-using VentilatorController.Business.Services;
 
 namespace VentilatorController.Workers
 {
@@ -14,10 +12,12 @@ namespace VentilatorController.Workers
         private readonly IGpioControllerFactory gpioControllerFactory;        
         private readonly LiveIndicatorConfiguration liveIndicatorConfig;
 
-        public LiveIndicatorAppWorker(IGpioControllerFactory gpioControllerFactory, IAppConfigurationService configurationService)
+        public LiveIndicatorAppWorker(
+            IGpioControllerFactory gpioControllerFactory,
+            LiveIndicatorConfiguration liveIndicatorConfig)
         {
             this.gpioControllerFactory = gpioControllerFactory;
-            liveIndicatorConfig = configurationService.GetAppConfig().LiveIndicatorConfig;
+            this.liveIndicatorConfig = liveIndicatorConfig;
         }
                 
         private GpioPin ledPin;

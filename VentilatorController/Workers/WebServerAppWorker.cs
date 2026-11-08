@@ -8,16 +8,16 @@ namespace VentilatorController.Workers
     {
         private readonly VentilatorWebServer ventilatorWebServer;
         private readonly LiveIndicatorAppWorker indicatorAppWorker;
-        private readonly KeepWebAliveAppWorker keepWebAliveAppWorker;
+        //private readonly KeepWebAliveAppWorker keepWebAliveAppWorker;
 
         public WebServerAppWorker(
             VentilatorWebServer ventilatorWebServer, 
-            LiveIndicatorAppWorker indicatorAppWorker,
-            KeepWebAliveAppWorker keepWebAliveAppWorker)
+            LiveIndicatorAppWorker indicatorAppWorker
+            /*KeepWebAliveAppWorker keepWebAliveAppWorker*/)
         {
             this.ventilatorWebServer = ventilatorWebServer;
             this.indicatorAppWorker = indicatorAppWorker;
-            this.keepWebAliveAppWorker = keepWebAliveAppWorker;
+            //this.keepWebAliveAppWorker = keepWebAliveAppWorker;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -32,8 +32,8 @@ namespace VentilatorController.Workers
             {
                 // start blinking to indicate web live
                 indicatorAppWorker.StartAsync(stoppingToken);
-                // ping regulary
-                keepWebAliveAppWorker.StartAsync(stoppingToken);
+                //// ping regulary
+                //keepWebAliveAppWorker.StartAsync(stoppingToken);
             }            
         }
 

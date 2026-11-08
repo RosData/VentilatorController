@@ -2,8 +2,6 @@
 {
     public class VentilatorRunnerConfiguration
     {
-        public int PowerPin { get; set; }
-
-        public ScheduleConfig Scheduling { get; set; } = new ScheduleConfig();
+        public int PowerPin { get; set; }        
     }
 }

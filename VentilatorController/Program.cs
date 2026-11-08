@@ -1,9 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using nanoFramework.Json;
 using System;
 using System.Device.Gpio;
 using System.Diagnostics;
 using System.Threading;
+using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
 using VentilatorController.Business.Providers;
 using VentilatorController.Business.Services;
@@ -27,8 +29,8 @@ namespace VentilatorController
 
             try
             {
-                //var appConfig = new AppConfigurationService().GetAppConfig(); // load appsettings.json from resources
-
+                ErrorPinLow();
+                
                 var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
                 if (pripojeno == false) throw new Exception("WIFI Error");               
 
@@ -39,14 +41,25 @@ namespace VentilatorController
             }
             catch (Exception)
             {                
-                ErrorBlink(ERROR_PIN);                
+                ErrorBlink();                
             }            
         }
 
         public static IHostBuilder CreateHostBuilder() =>
             Host.CreateDefaultBuilder()
             .ConfigureServices(services =>
-            {                       
+            {
+                //configurations
+                services.AddSingleton(typeof(LiveIndicatorConfiguration), implementationFactory: provider =>
+                {
+                    return GetAppConfig().LiveIndicatorConfig;
+                });
+                services.AddSingleton(typeof(VentilatorRunnerConfiguration), implementationFactory: provider =>
+                {
+                    return GetAppConfig().VentilatorRunnerConfig;
+                });
+               
+
                 services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
                 services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
@@ -59,7 +72,7 @@ namespace VentilatorController
 
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(LiveIndicatorAppWorker));
-                services.AddSingleton(typeof(KeepWebAliveAppWorker));
+                //services.AddSingleton(typeof(KeepWebAliveAppWorker));
                 
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
@@ -75,13 +88,13 @@ namespace VentilatorController
             };
         }
 
-        private static void ErrorBlink(int errorPin) {
+        private static void ErrorBlink() {
             //blink three times quickly
             int blinkCount = 3;
 
             using (GpioController s_GpioController = new GpioController())
             {
-                using (GpioPin led = s_GpioController.OpenPin(errorPin, PinMode.Output))
+                using (GpioPin led = s_GpioController.OpenPin(ERROR_PIN, PinMode.Output))
                 {
                     led.Write(PinValue.Low);
 
@@ -106,5 +119,35 @@ namespace VentilatorController
                 }                               
             }
         }
+
+        private static void ErrorPinLow()
+        {
+            //blink three times quickly            
+
+            using (GpioController s_GpioController = new GpioController())
+            {
+                using (GpioPin led = s_GpioController.OpenPin(ERROR_PIN, PinMode.Output))
+                {
+                    led.Write(PinValue.Low);                    
+                }
+            }
+        }
+
+
+        private static AppConfig appConfig;
+        private static AppConfig GetAppConfig()
+        {
+            return appConfig ?? (appConfig = loadAppConfigFromResources());
+
+            // local function
+            AppConfig loadAppConfigFromResources()
+            {
+                string json = Resources.GetString(Resources.StringResources.appsettings);
+
+                AppConfig config = (AppConfig)JsonConvert.DeserializeObject(json, typeof(AppConfig));
+
+                return config;
+            }
+        }        
     }
 }
