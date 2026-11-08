@@ -11,7 +11,7 @@ namespace VentilatorController.Business.Services
         private bool isRunning = false;
 
         public VentilatorRunner(
-            VentilatorRunnerConfiguration ventilatorRunnerConfig, 
+            VentilatorGpioConfig ventilatorRunnerConfig, 
             IGpioControllerFactory gpioControllerFactory)
         {            
             ledPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);

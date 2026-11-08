@@ -245,7 +245,7 @@ namespace VentilatorControllerTests.Business.Services
                 return scheduleConfig;
             }
 
-            public VentilatorRunnerConfiguration GetVentilatorRunnerConfig()
+            public VentilatorGpioConfig GetVentilatorRunnerConfig()
             {
                 throw new NotImplementedException();
             }

@@ -5,7 +5,7 @@ namespace VentilatorController.Business.Configurations
 {
     public class AppConfig
     {
-        public VentilatorRunnerConfiguration VentilatorRunnerConfig { get; set; } = new VentilatorRunnerConfiguration();
+        public VentilatorGpioConfig VentilatorRunnerConfig { get; set; } = new VentilatorGpioConfig();
         public LiveIndicatorConfiguration LiveIndicatorConfig { get; set; } = new LiveIndicatorConfiguration();
     }
 }

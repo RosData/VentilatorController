@@ -1,6 +1,6 @@
 ﻿namespace VentilatorController.Business.Configurations
 {
-    public class VentilatorRunnerConfiguration
+    public class VentilatorGpioConfig
     {
         public int PowerPin { get; set; }        
     }
