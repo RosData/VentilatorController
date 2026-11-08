@@ -8,7 +8,7 @@ namespace VentilatorController.Business.Services
         private readonly ITimeService timeService;
         private readonly IAppConfigurationService appConfigurationService;
 
-        private ScheduleConfig scheduleConfig;
+        private ScheduleConfiguration scheduleConfig;
 
         public SchedulingService(IAppConfigurationService appConfigurationService, ITimeService timeService)
         {
@@ -80,7 +80,7 @@ namespace VentilatorController.Business.Services
             isRunning = false;
             runningStartedTime = DateTime.MinValue;
             waitingStartedTime = DateTime.MinValue;
-            scheduleConfig = appConfigurationService.GetScheduleConfig();
+            scheduleConfig = appConfigurationService.GetScheduleConfigOrDefault();
         }
 
         public bool IsMainOnOff()
