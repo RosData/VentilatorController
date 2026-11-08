@@ -21,7 +21,7 @@
     <Compile Include="Configurations\AppConfig.cs" />
     <Compile Include="Configurations\LiveIndicatorConfiguration.cs" />
     <Compile Include="Configurations\ScheduleConfig.cs" />
-    <Compile Include="Configurations\VentilatorRunnerConfiguration.cs" />
+    <Compile Include="Configurations\VentilatorGpioConfig.cs" />
     <Compile Include="Factories\GpioControllerFactory.cs" />
     <Compile Include="Factories\IGpioControllerFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

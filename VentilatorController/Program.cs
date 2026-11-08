@@ -54,7 +54,7 @@ namespace VentilatorController
                 {
                     return GetAppConfig().LiveIndicatorConfig;
                 });
-                services.AddSingleton(typeof(VentilatorRunnerConfiguration), implementationFactory: provider =>
+                services.AddSingleton(typeof(VentilatorGpioConfig), implementationFactory: provider =>
                 {
                     return GetAppConfig().VentilatorRunnerConfig;
                 });
