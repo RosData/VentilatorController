@@ -18,14 +18,14 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
-    <Compile Include="Configurations\AppConfig.cs" />
-    <Compile Include="Configurations\LiveIndicatorConfiguration.cs" />
-    <Compile Include="Configurations\ScheduleConfig.cs" />
-    <Compile Include="Configurations\VentilatorGpioConfig.cs" />
+    <Compile Include="Configurations\AppConfiguration.cs" />
+    <Compile Include="Configurations\LiveIndicatorGpioConfiguration.cs" />
+    <Compile Include="Configurations\ScheduleConfiguration.cs" />
+    <Compile Include="Configurations\VentilatorGpioConfiguration.cs" />
     <Compile Include="Factories\GpioControllerFactory.cs" />
     <Compile Include="Factories\IGpioControllerFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\AppConfigurationService.cs" />
+    <Compile Include="Services\AppConfigurationFileService.cs" />
     <Compile Include="Services\IAppConfigurationService.cs" />
     <Compile Include="Services\INetworkTimeService.cs" />
     <Compile Include="Services\ISchedulingService.cs" />

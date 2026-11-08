@@ -3,22 +3,23 @@ using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Business.Services
 {
-    public class AppConfigurationService : IAppConfigurationService
+    // ESP32 has a local disk, so we can use a file to store the schedule configuration
+    public class AppConfigurationFileService : IAppConfigurationService
     {
         // local disk on ESP32
         private const string ScheduleFileInternalPath = "I:\\schedulefileinternal.txt";                               
 
-        public ScheduleConfig GetScheduleConfig()
+        public ScheduleConfiguration GetScheduleConfigOrDefault()
         {
             if (File.Exists(ScheduleFileInternalPath)) { 
                 string json = File.ReadAllText(ScheduleFileInternalPath);
-                return ScheduleConfig.GetFromJson(json);
+                return ScheduleConfiguration.GetFromJson(json);
             }
 
-            return null;
+            return new ScheduleConfiguration();
         }
 
-        public void SaveScheduleConfig(ScheduleConfig config)
+        public void SaveScheduleConfig(ScheduleConfiguration config)
         {
             string json = config.SaveToJson();
             File.WriteAllText(ScheduleFileInternalPath, json);

@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.Diagnostics;
 using System.Net;
-using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Services;
 using VentilatorController.Web.Helpers;
 
@@ -58,8 +57,8 @@ namespace VentilatorController.Web
                         break;
                     }
 
-                    var config = LoadScheduleConfigOrDefault();
-                   
+                    var config = appConfigurationService.GetScheduleConfigOrDefault();
+
                     responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");                    
                     responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
 
@@ -102,13 +101,7 @@ namespace VentilatorController.Web
                     break;
 
             }           
-        }
-
-        private ScheduleConfig LoadScheduleConfigOrDefault()
-        {
-            var config = appConfigurationService.GetScheduleConfig();
-            return config?? new ScheduleConfig();
-        }
+        }        
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
         {

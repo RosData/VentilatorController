@@ -10,11 +10,11 @@ namespace VentilatorController.Workers
     public class LiveIndicatorAppWorker : BackgroundService
     {
         private readonly IGpioControllerFactory gpioControllerFactory;        
-        private readonly LiveIndicatorConfiguration liveIndicatorConfig;
+        private readonly LiveIndicatorGpioConfiguration liveIndicatorConfig;
 
         public LiveIndicatorAppWorker(
             IGpioControllerFactory gpioControllerFactory,
-            LiveIndicatorConfiguration liveIndicatorConfig)
+            LiveIndicatorGpioConfiguration liveIndicatorConfig)
         {
             this.gpioControllerFactory = gpioControllerFactory;
             this.liveIndicatorConfig = liveIndicatorConfig;

@@ -9,7 +9,7 @@ namespace VentilatorController.Web.Helpers
 {
     public static class CustomHtmlHelper
     {
-        public static string ReplaceParameters(string html, ScheduleConfig cfg)
+        public static string ReplaceParameters(string html, ScheduleConfiguration cfg)
         {
             html = ReplacePlaceholder(html, "{RunFrom}", FormatTime(cfg.RunFrom));
             html = ReplacePlaceholder(html, "{RunTo}", FormatTime(cfg.RunTo));
@@ -49,9 +49,9 @@ namespace VentilatorController.Web.Helpers
             return ParseFormUrlEncodedString(raw);
         }
 
-        public static ScheduleConfig ToScheduleConfig(Hashtable form)
+        public static ScheduleConfiguration ToScheduleConfig(Hashtable form)
         {
-            var cfg = new ScheduleConfig();
+            var cfg = new ScheduleConfiguration();
 
             // Checkbox note:
             // if you add <input type="checkbox" name="AlwaysRunning" ...>

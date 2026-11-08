@@ -50,13 +50,13 @@ namespace VentilatorController
             .ConfigureServices(services =>
             {
                 //configurations
-                services.AddSingleton(typeof(LiveIndicatorConfiguration), implementationFactory: provider =>
+                services.AddSingleton(typeof(LiveIndicatorGpioConfiguration), implementationFactory: provider =>
                 {
-                    return GetAppConfig().LiveIndicatorConfig;
+                    return GetAppConfig().LiveIndicatorGpioConfig;
                 });
-                services.AddSingleton(typeof(VentilatorGpioConfig), implementationFactory: provider =>
+                services.AddSingleton(typeof(VentilatorGpioConfiguration), implementationFactory: provider =>
                 {
-                    return GetAppConfig().VentilatorRunnerConfig;
+                    return GetAppConfig().VentilatorGpioConfig;
                 });
                
 
@@ -66,7 +66,7 @@ namespace VentilatorController
              
 
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
-                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationService));                
+                services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationFileService));                
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
 
@@ -134,17 +134,17 @@ namespace VentilatorController
         }
 
 
-        private static AppConfig appConfig;
-        private static AppConfig GetAppConfig()
+        private static AppConfiguration appConfig;
+        private static AppConfiguration GetAppConfig()
         {
             return appConfig ?? (appConfig = loadAppConfigFromResources());
 
             // local function
-            AppConfig loadAppConfigFromResources()
+            AppConfiguration loadAppConfigFromResources()
             {
                 string json = Resources.GetString(Resources.StringResources.appsettings);
 
-                AppConfig config = (AppConfig)JsonConvert.DeserializeObject(json, typeof(AppConfig));
+                AppConfiguration config = (AppConfiguration)JsonConvert.DeserializeObject(json, typeof(AppConfiguration));
 
                 return config;
             }

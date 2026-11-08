@@ -12,7 +12,7 @@ namespace VentilatorControllerTests.Business.Services
         // must be all static, otherwise null exception
         private static TimerServiceMock timerServiceMock;
         private static AppConfigurationServiceMock appConfigurationServiceMock;
-        private static ScheduleConfig scheduleConfigMock;
+        private static ScheduleConfiguration scheduleConfigMock;
 
         private static SchedulingService testee;
         
@@ -21,7 +21,7 @@ namespace VentilatorControllerTests.Business.Services
         public void RunSetup()
         {
             Debug.WriteLine("Setup");
-            scheduleConfigMock = new ScheduleConfig()
+            scheduleConfigMock = new ScheduleConfiguration()
             {
                 AlwaysRunning = false,
                 MainSwitchOnOff = true,
@@ -227,30 +227,30 @@ namespace VentilatorControllerTests.Business.Services
         {
             public int CallMethodCounter { get; set; } = 0;
 
-            private ScheduleConfig scheduleConfig;
+            private ScheduleConfiguration scheduleConfig;
 
-            public AppConfigurationServiceMock(ScheduleConfig scheduleConfig)
+            public AppConfigurationServiceMock(ScheduleConfiguration scheduleConfig)
             {
                 this.scheduleConfig = scheduleConfig;
             }
 
-            public AppConfig GetAppConfig()
+            public AppConfiguration GetAppConfig()
             {
                 throw new NotImplementedException();
             }
 
-            public ScheduleConfig GetScheduleConfig()
+            public ScheduleConfiguration GetScheduleConfigOrDefault()
             {
                 CallMethodCounter++;
                 return scheduleConfig;
             }
 
-            public VentilatorGpioConfig GetVentilatorRunnerConfig()
+            public VentilatorGpioConfiguration GetVentilatorRunnerConfig()
             {
                 throw new NotImplementedException();
             }
 
-            public void SaveScheduleConfig(ScheduleConfig config)
+            public void SaveScheduleConfig(ScheduleConfiguration config)
             {
                 throw new NotImplementedException();
             }

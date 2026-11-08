@@ -3,7 +3,7 @@ using System;
 
 namespace VentilatorController.Business.Configurations
 {
-    public class ScheduleConfig
+    public class ScheduleConfiguration
     {
         /// <summary>
         /// When true -> run according conditions, false -> Off
@@ -29,9 +29,9 @@ namespace VentilatorController.Business.Configurations
             return JsonConvert.SerializeObject(this);
         }
 
-        public static ScheduleConfig GetFromJson(string json)
+        public static ScheduleConfiguration GetFromJson(string json)
         {
-            return (ScheduleConfig)JsonConvert.DeserializeObject(json, typeof(ScheduleConfig));
+            return (ScheduleConfiguration)JsonConvert.DeserializeObject(json, typeof(ScheduleConfiguration));
         }
     }
 }
