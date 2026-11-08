@@ -10,10 +10,10 @@ namespace VentilatorController.Business.Services
         private GpioPin ledPin;
         private bool isRunning = false;
 
-        public VentilatorRunner(IAppConfigurationService appConfigurationService, IGpioControllerFactory gpioControllerFactory)
-        {
-            VentilatorRunnerConfiguration ventilatorRunnerConfig = appConfigurationService.GetVentilatorRunnerConfig();                            
-
+        public VentilatorRunner(
+            VentilatorRunnerConfiguration ventilatorRunnerConfig, 
+            IGpioControllerFactory gpioControllerFactory)
+        {            
             ledPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
             ledPin.Write(PinValue.Low);            
         }

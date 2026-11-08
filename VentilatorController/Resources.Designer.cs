@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace VentilatorController.Business
+namespace VentilatorController
 {
     
     internal partial class Resources
@@ -20,7 +20,7 @@ namespace VentilatorController.Business
             {
                 if ((Resources.manager == null))
                 {
-                    Resources.manager = new System.Resources.ResourceManager("VentilatorController.Business.Resources", typeof(Resources).Assembly);
+                    Resources.manager = new System.Resources.ResourceManager("VentilatorController.Resources", typeof(Resources).Assembly);
                 }
                 return Resources.manager;
             }
@@ -41,7 +41,7 @@ namespace VentilatorController.Business
         [System.SerializableAttribute()]
         internal enum StringResources : short
         {
-            appsettings = unchecked((short)0x9448),
+            appsettings = unchecked((short)0xBC86),
         }
     }
 }
