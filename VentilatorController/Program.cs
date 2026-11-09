@@ -31,8 +31,8 @@ namespace VentilatorController
             {
                 ErrorPinLow();
                 
-                var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
-                if (pripojeno == false) throw new Exception("WIFI Error");               
+               // var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
+               // if (pripojeno == false) throw new Exception("WIFI Error");               
 
                 //DI
                 var host = CreateHostBuilder().Build();
@@ -76,7 +76,7 @@ namespace VentilatorController
                 
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
-                services.AddHostedService(typeof(WebServerAppWorker));                
+                services.AddHostedService(typeof(WebServerAppWorker));             
             });
 
         private static WifiConfiguration GetWifiConfiguration()

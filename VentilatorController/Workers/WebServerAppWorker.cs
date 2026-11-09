@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
 using VentilatorController.Web;
+using VentilatorController.Web.Wireless;
 
 namespace VentilatorController.Workers
 {
@@ -28,7 +29,10 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            if(ventilatorWebServer.Start())
+            // set up AP
+            //WirelessAP.SetWifiAp();
+
+            if (ventilatorWebServer.Start())
             {
                 // start blinking to indicate web live
                 indicatorAppWorker.StartAsync(stoppingToken);

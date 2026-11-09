@@ -19,12 +19,12 @@ namespace VentilatorController.Web.Wireless
         /// <summary>
         /// Gets or sets the IP address of the Soft AP.
         /// </summary>
-        public static string SoftApIP { get; set; } = "192.192.1.1";//"192.168.4.2"
+        public static string SoftApIP { get; set; } = "192.192.1.1";
 
         /// <summary>
         /// Gets or sets the SSID of the Soft AP.
         /// </summary>
-        public static string SoftApSsid { get; set; } = "MySuperSSID";
+        public static string SoftApSsid { get; set; } = "Rosdata-Ventilator-02";
 
         /// <summary>
         /// Sets the configuration for the wireless access point.
