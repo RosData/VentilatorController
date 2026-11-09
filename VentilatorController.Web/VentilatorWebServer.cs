@@ -28,10 +28,7 @@ namespace VentilatorController.Web
 
         public void Stop() {  this.server.Stop(); }
 
-        // Browse our samples repository: https://github.com/nanoframework/samples
-        // Check our documentation online: https://docs.nanoframework.net/
-        // Join our lively Discord community: https://discord.gg/gCyBu8T
-
+        
         private void ServerCommandReceived(object source, WebServerEventArgs e)
         {
             var url = e.Context.Request.RawUrl;

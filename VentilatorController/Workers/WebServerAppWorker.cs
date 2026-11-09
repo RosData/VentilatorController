@@ -30,8 +30,9 @@ namespace VentilatorController.Workers
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
             // set up AP
-            //WirelessAP.SetWifiAp();
-            bool _wifiApMode = Wireless80211.ConnectOrSetAp();
+            WirelessAP.SetWifiAp();
+            // temp solution
+            bool _wifiApMode = true;// Wireless80211.ConnectOrSetAp();
 
             if (_wifiApMode)
             {
