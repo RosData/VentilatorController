@@ -19,7 +19,11 @@ namespace VentilatorController
     public class Program
     {
         //not in appsettings.json, when error reading the resource we need to blink the error pin
-        private static int ERROR_PIN = 14;             
+        private static int ERROR_PIN = 14;
+
+        // Browse our samples repository: https://github.com/nanoframework/samples
+        // Check our documentation online: https://docs.nanoframework.net/
+        // Join our lively Discord community: https://discord.gg/gCyBu8T
 
         public static void Main()
         {
@@ -76,7 +80,7 @@ namespace VentilatorController
                 
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
-                services.AddHostedService(typeof(WebServerAppWorker));             
+                //services.AddHostedService(typeof(WebServerAppWorker));             
             });
 
         private static WifiConfiguration GetWifiConfiguration()
