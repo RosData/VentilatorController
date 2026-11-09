@@ -13,6 +13,7 @@ namespace VentilatorController.Web.Wireless
 {
     /// <summary>
     /// Provides methods and properties to manage a wireless access point.
+    /// Not my code, From nanoFramework samples.
     /// </summary>
     public static class WirelessAP
     {
