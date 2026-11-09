@@ -12,7 +12,10 @@ using nanoFramework.Networking;
 
 namespace VentilatorController.Web.Wireless
 {
-    class Wireless80211
+    /// <summary>
+    /// Not my code, From nanoFramework samples.
+    /// </summary>
+    public class Wireless80211
     {
         /// <summary>
         /// Checks if the wireless 802.11 interface is enabled.

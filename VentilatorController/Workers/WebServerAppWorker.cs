@@ -31,14 +31,22 @@ namespace VentilatorController.Workers
         {
             // set up AP
             //WirelessAP.SetWifiAp();
+            bool _wifiApMode = Wireless80211.ConnectOrSetAp();
 
-            if (ventilatorWebServer.Start())
+            if (_wifiApMode)
             {
-                // start blinking to indicate web live
-                indicatorAppWorker.StartAsync(stoppingToken);
-                //// ping regulary
-                //keepWebAliveAppWorker.StartAsync(stoppingToken);
-            }            
+                if (ventilatorWebServer.Start())
+                {
+                    // start blinking to indicate web live
+                    indicatorAppWorker.StartAsync(stoppingToken);
+                    //// ping regulary
+                    //keepWebAliveAppWorker.StartAsync(stoppingToken);
+                }
+            }
+            else
+            {
+                this.StopAsync(stoppingToken);
+            }                        
         }
 
         public override void StopAsync(CancellationToken cancellationToken)
