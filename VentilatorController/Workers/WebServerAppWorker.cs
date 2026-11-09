@@ -29,25 +29,13 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            // set up AP
-            WirelessAP.SetWifiAp();
-            // temp solution
-            bool _wifiApMode = true;// Wireless80211.ConnectOrSetAp();
-
-            if (_wifiApMode)
+            if (ventilatorWebServer.Start())
             {
-                if (ventilatorWebServer.Start())
-                {
-                    // start blinking to indicate web live
-                    indicatorAppWorker.StartAsync(stoppingToken);
-                    //// ping regulary
-                    //keepWebAliveAppWorker.StartAsync(stoppingToken);
-                }
+                // start blinking to indicate web live
+                indicatorAppWorker.StartAsync(stoppingToken);
+                //// ping regulary
+                //keepWebAliveAppWorker.StartAsync(stoppingToken);
             }
-            else
-            {
-                this.StopAsync(stoppingToken);
-            }                        
         }
 
         public override void StopAsync(CancellationToken cancellationToken)

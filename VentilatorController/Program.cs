@@ -76,8 +76,9 @@ namespace VentilatorController
 
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(LiveIndicatorAppWorker));
+                services.AddSingleton(typeof(WebServerAppWorker));
                 //services.AddSingleton(typeof(KeepWebAliveAppWorker));
-                
+
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));
                 //services.AddHostedService(typeof(WebServerAppWorker));             

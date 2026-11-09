@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
 using VentilatorController.Business.Services;
+using VentilatorController.Web.Wireless;
 
 namespace VentilatorController.Workers
 {
@@ -8,11 +9,16 @@ namespace VentilatorController.Workers
     {       
         private readonly IVentilatorRunner ventilatorRunner;
         private readonly ISchedulingService schedulingService;
+        private readonly WebServerAppWorker webServerAppWorker;
 
-        public AppWorker(IVentilatorRunner ventilatorRunner, ISchedulingService schedulingService)
+        public AppWorker(
+            IVentilatorRunner ventilatorRunner,
+            ISchedulingService schedulingService,
+            WebServerAppWorker webServerAppWorker)
         {
             this.ventilatorRunner = ventilatorRunner;
             this.schedulingService = schedulingService;
+            this.webServerAppWorker = webServerAppWorker;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -23,10 +29,22 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
+            // set up AP
+            WirelessAP.SetWifiAp();
+            // temp solution
+            bool _wifiApMode = true;// Wireless80211.ConnectOrSetAp();
 
+            if (_wifiApMode)
+            {
+                webServerAppWorker.StartAsync(stoppingToken);
+            }
+            else
+            {
+                //cele do Scheduler App workeru, 
+                InfiniteLoop(stoppingToken);
+            }
 
-            //cele do Scheduler App workeru, 
-            InfiniteLoop(stoppingToken);
+            
             //while (true)
             //{
             //    if (!schedulingService.IsMainOnOff()) { 
