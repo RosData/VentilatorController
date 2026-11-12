@@ -27,6 +27,7 @@
     <RunSettingsFilePath>$(MSBuildProjectDirectory)\nano.runsettings</RunSettingsFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Business\Services\SchedulerTests.cs" />
     <Compile Include="Business\Services\SchedulingServiceTests.cs" />
     <Compile Include="Business\Services\RctTimeServiceTests.cs" />
     <Compile Include="Business\Utils\RtcTimerTests.cs" />
