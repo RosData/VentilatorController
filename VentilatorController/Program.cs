@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System.Threading;
 using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
-using VentilatorController.Business.Providers;
 using VentilatorController.Business.Services;
 using VentilatorController.Business.Utils;
 using VentilatorController.Configurations;
@@ -64,7 +63,7 @@ namespace VentilatorController
                 });
                
 
-                services.AddSingleton(typeof(INetworkTimeService), typeof(NetworkTimeService));
+                services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
                 services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
              

@@ -20,7 +20,7 @@ namespace VentilatorController.Web.Wireless
         /// <summary>
         /// Gets or sets the IP address of the Soft AP.
         /// </summary>
-        public static string SoftApIP { get; set; } = "192.192.1.1";
+        public static string SoftApIP { get; set; } = "192.168.4.1";
 
         /// <summary>
         /// Gets or sets the SSID of the Soft AP.
