@@ -29,11 +29,13 @@
     <Compile Include="Services\AppConfigurationFileService.cs" />
     <Compile Include="Services\IAppConfigurationService.cs" />
     <Compile Include="Services\INetworkTimeService.cs" />
+    <Compile Include="Services\IScheduler.cs" />
     <Compile Include="Services\ISchedulingService.cs" />
     <Compile Include="Services\ITimeService.cs" />
     <Compile Include="Services\IVentilatorRunner.cs" />
     <Compile Include="Services\NetworkTimeService.cs" />
     <Compile Include="Services\RctTimeService.cs" />
+    <Compile Include="Services\Scheduler.cs" />
     <Compile Include="Services\SchedulingService.cs" />
     <Compile Include="Services\VentilatorRunner.cs" />
     <Compile Include="Utils\IRtcTimeTicker.cs" />
