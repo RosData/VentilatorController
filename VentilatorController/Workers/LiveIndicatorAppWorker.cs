@@ -35,7 +35,6 @@ namespace VentilatorController.Workers
         {            
             while (!stoppingToken.IsCancellationRequested)
             {
-
                 ledPin.Toggle();
                 Thread.Sleep(TimeSpan.FromMilliseconds(liveIndicatorConfig.BlinkDelay));
             }

@@ -1,6 +1,4 @@
 ﻿using Microsoft.Extensions.Hosting;
-using System;
-using System.Text;
 using System.Threading;
 using VentilatorController.Business.Services;
 
@@ -22,7 +20,7 @@ namespace VentilatorController.Workers
         {
             while (!stoppingToken.IsCancellationRequested)
             {
-                //schedulingService.Run();
+                schedulingService.Run();
                 Thread.Sleep(1000);
             }
         }    

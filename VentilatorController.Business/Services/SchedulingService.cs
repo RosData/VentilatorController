@@ -1,106 +1,45 @@
-﻿using System;
-using VentilatorController.Business.Configurations;
-
-namespace VentilatorController.Business.Services
+﻿namespace VentilatorController.Business.Services
 {
     public class SchedulingService : ISchedulingService
-    {
-        private readonly ITimeService timeService;
-        private readonly IAppConfigurationService appConfigurationService;
+    {        
+        private readonly IScheduler scheduler;
+        private readonly IVentilatorRunner ventilatorRunner;
 
-        private ScheduleConfiguration scheduleConfig;
-
-        public SchedulingService(IAppConfigurationService appConfigurationService, ITimeService timeService)
+        public SchedulingService(IScheduler scheduler, IVentilatorRunner ventilatorRunner)
         {
-            this.appConfigurationService = appConfigurationService;
-            this.timeService = timeService;
+            this.scheduler = scheduler;
+            this.ventilatorRunner = ventilatorRunner;
+        }        
 
-            Refresh();
-        }
-
-        private bool isRunning = false;
-        private DateTime runningStartedTime = DateTime.MinValue;
-        private DateTime waitingStartedTime = DateTime.MinValue;
-
-        public bool IsRunning()
+        public void Run()
         {
-            return isRunning;
-        }
+            if (!scheduler.IsMainOnOff())
+            {
+                if (ventilatorRunner.IsRunning())
+                {
+                    ventilatorRunner.Stop();
+                    scheduler.Wait();
+                }
+            }
 
-        /// <summary>
-        /// Running longer or equal to config.RunningTime returns true.
-        /// Or is running but now is after timeRunTo
-        /// </summary>
-        /// <returns></returns>
-        public bool IsToStop()
-        {
-            // want run always            
-            if (scheduleConfig.AlwaysRunning == true) return false;
-
-            var now = timeService.GetLocalTime();
-            DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
-
-            TimeSpan elapsedFromStart = now - runningStartedTime;
-            // elapsed time from started?
-            return elapsedFromStart >= scheduleConfig.RunningTime || now > runTo;
-        }
-
-        public bool IsToStart()
-        {
-            // never start
-            if (scheduleConfig.MainSwitchOnOff == false) return false;
-
-            if (scheduleConfig.AlwaysRunning == true) return true;
-
-            DateTime now = timeService.GetLocalTime();
-            DateTime runFrom = ParseNowButTimeFromSource(now, scheduleConfig.RunFrom);
-            DateTime runTo = ParseNowButTimeFromSource(now, scheduleConfig.RunTo);
-
-            bool nowIsBetweenFromTo = now >= runFrom && now < runTo;
-            TimeSpan elapsedFromWaiting = now - waitingStartedTime;
-            bool waitingTimeExceeded = elapsedFromWaiting >= scheduleConfig.WaitingTime;
-
-            return nowIsBetweenFromTo && waitingTimeExceeded;
-        }
-
-        public void Start()
-        {
-            runningStartedTime = timeService.GetLocalTime();
-            isRunning = true;
-        }
-
-        public void Wait()
-        {
-            waitingStartedTime = timeService.GetLocalTime();
-            isRunning = false;
+            if (scheduler.IsRunning())
+            {
+                if (scheduler.IsToStop())
+                {
+                    ventilatorRunner.Stop();
+                    scheduler.Wait();
+                }
+            }
+            else if (scheduler.IsToStart())
+            {
+                ventilatorRunner.Run();
+                scheduler.Start();
+            }
         }
 
         public void Refresh()
         {
-            isRunning = false;
-            runningStartedTime = DateTime.MinValue;
-            waitingStartedTime = DateTime.MinValue;
-            scheduleConfig = appConfigurationService.GetScheduleConfigOrDefault();
+            scheduler.Refresh();
         }
-
-        public bool IsMainOnOff()
-        {
-            return scheduleConfig.MainSwitchOnOff;
-        }
-
-        public DateTime ParseNowButTimeFromSource(DateTime now, DateTime timeSource)
-        {
-            // now.Hour and now.Minute fails on real device, so must parse
-            string hhmm = timeSource.ToString("HH:mm");
-            string[] timeParts = hhmm.Split(':');
-
-            int hh = int.Parse(timeParts[0]);
-            int mm = int.Parse(timeParts[1]);
-
-            return new DateTime(now.Year, now.Month, now.Day, hh, mm, 0);
-        }
-
-        public DateTime GetRunningStartedTime() { return runningStartedTime; }
-        public DateTime GetWaitingStartedTime() { return waitingStartedTime; }
     }
 }
