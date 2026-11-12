@@ -3,12 +3,13 @@
 // See LICENSE file in the project root for full license information.
 //
 
+using nanoFramework.Networking;
 using System;
 using System.Device.Wifi;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Threading;
-using nanoFramework.Networking;
+using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Web.Wireless
 {
@@ -46,20 +47,20 @@ namespace VentilatorController.Web.Wireless
         /// Coonnects to the Wifi or sets the Access Point mode.
         /// </summary>
         /// <returns>True if access point is setup.</returns>
-        public static bool ConnectOrSetAp()
+        public static bool ConnectOrSetAp(WifiAccesPointConfiguration pointConfiguration)
         {
             if (IsEnabled())
             {
                 Debug.WriteLine("Wireless client activated");
                 if (!WifiNetworkHelper.Reconnect(true, token: new CancellationTokenSource(30_000).Token))
                 {
-                    WirelessAP.SetWifiAp();
+                    WirelessAP.SetWifiAp(pointConfiguration);
                     return true;
                 }
             }
             else
             {
-                WirelessAP.SetWifiAp();
+                WirelessAP.SetWifiAp(pointConfiguration);
                 return true;
             }
 

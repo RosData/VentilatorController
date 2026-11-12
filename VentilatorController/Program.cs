@@ -61,7 +61,11 @@ namespace VentilatorController
                 {
                     return GetAppConfig().VentilatorGpioConfig;
                 });
-               
+                services.AddSingleton(typeof(WifiAccesPointConfiguration), implementationFactory: provider =>
+                {
+                    return GetAppConfig().WifiAccesPointConfig;
+                });
+
 
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));

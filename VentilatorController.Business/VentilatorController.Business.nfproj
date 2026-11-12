@@ -22,6 +22,7 @@
     <Compile Include="Configurations\LiveIndicatorGpioConfiguration.cs" />
     <Compile Include="Configurations\ScheduleConfiguration.cs" />
     <Compile Include="Configurations\VentilatorGpioConfiguration.cs" />
+    <Compile Include="Configurations\WifiAccesPointConfiguration.cs" />
     <Compile Include="Factories\GpioControllerFactory.cs" />
     <Compile Include="Factories\IGpioControllerFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

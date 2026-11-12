@@ -3,11 +3,12 @@
 // See LICENSE file in the project root for full license information.
 //
 
+using Iot.Device.DhcpServer;
+using nanoFramework.Runtime.Native;
 using System;
 using System.Net;
 using System.Net.NetworkInformation;
-using Iot.Device.DhcpServer;
-using nanoFramework.Runtime.Native;
+using VentilatorController.Business.Configurations;
 
 namespace VentilatorController.Web.Wireless
 {
@@ -20,18 +21,21 @@ namespace VentilatorController.Web.Wireless
         /// <summary>
         /// Gets or sets the IP address of the Soft AP.
         /// </summary>
-        public static string SoftApIP { get; set; } = "192.168.4.1";
+        private static string SoftApIP { get; set; }
 
         /// <summary>
         /// Gets or sets the SSID of the Soft AP.
         /// </summary>
-        public static string SoftApSsid { get; set; } = "Rosdata-Ventilator-02";
+        private static string SoftApSsid { get; set; }
 
         /// <summary>
         /// Sets the configuration for the wireless access point.
         /// </summary>
-        public static void SetWifiAp()
+        public static void SetWifiAp(WifiAccesPointConfiguration pointConfiguration)
         {
+            SoftApIP = pointConfiguration.SoftApIP;
+            SoftApSsid = pointConfiguration.SoftApSsid;
+
             Wireless80211.Disable();
             if (Setup() == false)
             {
