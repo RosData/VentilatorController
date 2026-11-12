@@ -25,7 +25,6 @@ namespace VentilatorController.Workers
                 //schedulingService.Run();
                 Thread.Sleep(1000);
             }
-        }  
-    {
+        }    
     }
 }
