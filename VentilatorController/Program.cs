@@ -66,20 +66,20 @@ namespace VentilatorController
                     return GetAppConfig().WifiAccesPointConfig;
                 });
 
-
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
                 services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
-             
-
+               
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationFileService));                
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
+                services.AddSingleton(typeof(IScheduler), typeof(Scheduler));
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
 
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(LiveIndicatorAppWorker));
                 services.AddSingleton(typeof(WebServerAppWorker));
+                services.AddSingleton(typeof(SchedulingWorker));
                 //services.AddSingleton(typeof(KeepWebAliveAppWorker));
 
                 // background services infinite running
