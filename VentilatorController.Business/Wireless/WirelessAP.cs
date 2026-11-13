@@ -2,15 +2,14 @@
 // Copyright (c) .NET Foundation and Contributors
 // See LICENSE file in the project root for full license information.
 //
-
-using Iot.Device.DhcpServer;
 using nanoFramework.Runtime.Native;
 using System;
 using System.Net;
+using Iot.Device.DhcpServer;
 using System.Net.NetworkInformation;
 using VentilatorController.Business.Configurations;
 
-namespace VentilatorController.Web.Wireless
+namespace VentilatorController.Business.Wireless
 {
     /// <summary>
     /// Provides methods and properties to manage a wireless access point.
