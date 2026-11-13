@@ -71,6 +71,7 @@ namespace VentilatorController
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
                 services.AddSingleton(typeof(IScheduler), typeof(Scheduler));
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
+                services.AddTransient(typeof(IPinWatcher), typeof(CustomPinWatcher));
 
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(LiveIndicatorAppWorker));

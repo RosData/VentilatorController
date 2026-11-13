@@ -30,6 +30,7 @@
     <Compile Include="Workers\KeepWebAliveAppWorker.cs" />
     <Compile Include="Workers\LiveIndicatorAppWorker.cs" />
     <Compile Include="Workers\SchedulingWorker.cs" />
+    <Compile Include="Workers\TriggerPinWatcherWorker.cs" />
     <Compile Include="Workers\WebServerAppWorker.cs" />
   </ItemGroup>
   <ItemGroup>
