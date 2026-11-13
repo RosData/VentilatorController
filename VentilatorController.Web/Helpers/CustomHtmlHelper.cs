@@ -171,7 +171,7 @@ namespace VentilatorController.Web.Helpers
             return -1;
         }
 
-        private static string ReplacePlaceholder(string html, string placeholder, string value)
+        public static string ReplacePlaceholder(string html, string placeholder, string value)
         {
             int idx = html.IndexOf(placeholder);
             if (idx < 0)
