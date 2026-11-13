@@ -39,7 +39,7 @@
     <Compile Include="Services\SchedulingService.cs" />
     <Compile Include="Services\VentilatorRunner.cs" />
     <Compile Include="Utils\CustomPinWatcher.cs" />
-    <Compile Include="Utils\IPinWatcher.cs" />
+    <Compile Include="Utils\ITriggerWatcher.cs" />
     <Compile Include="Utils\IRtcTimeTicker.cs" />
     <Compile Include="Utils\RtcTimer.cs" />
     <Compile Include="Utils\RtcTimeTicker.cs" />
