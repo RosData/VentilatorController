@@ -41,6 +41,8 @@ namespace VentilatorController.Workers
                 //cele do Scheduler App workeru, 
                 schedulingWorker.StartAsync(stoppingToken);
             }
+
+            //start trigger watcher
         }
 
         public override void StopAsync(CancellationToken cancellationToken)
