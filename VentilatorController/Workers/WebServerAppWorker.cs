@@ -1,24 +1,20 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
 using VentilatorController.Web;
-using VentilatorController.Web.Wireless;
 
 namespace VentilatorController.Workers
 {
     public class WebServerAppWorker : BackgroundService
     {
         private readonly VentilatorWebServer ventilatorWebServer;
-        private readonly LiveIndicatorAppWorker indicatorAppWorker;
-        //private readonly KeepWebAliveAppWorker keepWebAliveAppWorker;
+        private readonly LiveIndicatorAppWorker indicatorAppWorker;        
 
         public WebServerAppWorker(
             VentilatorWebServer ventilatorWebServer, 
-            LiveIndicatorAppWorker indicatorAppWorker
-            /*KeepWebAliveAppWorker keepWebAliveAppWorker*/)
+            LiveIndicatorAppWorker indicatorAppWorker)
         {
             this.ventilatorWebServer = ventilatorWebServer;
-            this.indicatorAppWorker = indicatorAppWorker;
-            //this.keepWebAliveAppWorker = keepWebAliveAppWorker;
+            this.indicatorAppWorker = indicatorAppWorker;            
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -32,9 +28,7 @@ namespace VentilatorController.Workers
             if (ventilatorWebServer.Start())
             {
                 // start blinking to indicate web live
-                indicatorAppWorker.StartAsync(stoppingToken);
-                //// ping regulary
-                //keepWebAliveAppWorker.StartAsync(stoppingToken);
+                indicatorAppWorker.StartAsync(stoppingToken);               
             }
         }
 
