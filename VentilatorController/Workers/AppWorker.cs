@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
+using VentilatorController.Business.Configurations;
 using VentilatorController.Web.Wireless;
 
 namespace VentilatorController.Workers
@@ -7,11 +8,17 @@ namespace VentilatorController.Workers
     public class AppWorker : BackgroundService
     {       
         private readonly SchedulingWorker schedulingWorker;
+        private readonly WebServerAppWorker webServerAppWorker;
+        private readonly WifiAccesPointConfiguration pointConfiguration;
 
         public AppWorker(
-            SchedulingWorker schedulingWorker)
+            SchedulingWorker schedulingWorker, 
+            WebServerAppWorker webServerAppWorker, 
+            WifiAccesPointConfiguration pointConfiguration)
         {
             this.schedulingWorker = schedulingWorker;
+            this.webServerAppWorker = webServerAppWorker;
+            this.pointConfiguration = pointConfiguration;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -23,21 +30,21 @@ namespace VentilatorController.Workers
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
             // start Wifi AP nebo scheduler worker
-            schedulingWorker.StartAsync(stoppingToken);
+           // schedulingWorker.StartAsync(stoppingToken);
             
             //WirelessAP.SetWifiAp(pointConfiguration);
             //// temp solution
-            //bool _wifiApMode = true;// Wireless80211.ConnectOrSetAp();
+            bool _wifiApMode = Wireless80211.ConnectOrSetAp(pointConfiguration);
 
-            //if (_wifiApMode)
-            //{
-            //    webServerAppWorker.StartAsync(stoppingToken);
-            //}
-            //else
-            //{
-            //    //cele do Scheduler App workeru, 
-            //    schedulingWorker.StartAsync(stoppingToken);
-            //}            
+            if (_wifiApMode)
+            {
+                webServerAppWorker.StartAsync(stoppingToken);
+            }
+            else
+            {
+                //cele do Scheduler App workeru, 
+                schedulingWorker.StartAsync(stoppingToken);
+            }
         }
 
         public override void StopAsync(CancellationToken cancellationToken)

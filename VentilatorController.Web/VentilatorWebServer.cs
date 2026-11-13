@@ -36,29 +36,32 @@ namespace VentilatorController.Web
 
             Debug.WriteLine($"Command received: {url}, Method: {e.Context.Request.HttpMethod}");
 
-            string responseString;
+            string responseString = string.Empty;
             string message;
             var request = e.Context.Request;
             var response = e.Context.Response;
 
             response.ContentType = "text/html";
-            responseString = GetMainHtml();
-
+            
             switch (request.HttpMethod)
             {
                 case "GET":
 
-                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "health")
+                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
                     {
-                        response.StatusCode = 204;
-                        break;
+                        responseString = GetHtml(Resources.StringResources.wifi_set_up);
+                        
+                    }
+                    else
+                    {
+                        responseString = GetHtml(Resources.StringResources.main);
+                        var config = appConfigurationService.GetScheduleConfigOrDefault();
+
+                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");
+                        responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
                     }
 
-                    var config = appConfigurationService.GetScheduleConfigOrDefault();
-
-                    responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");                    
-                    responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
-
+                    
                     OutPutResponse(response, responseString);
                     break;
 
@@ -66,12 +69,16 @@ namespace VentilatorController.Web
                     
                     try
                     {                        
-                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "restart")
+                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
                         {
-                            schedulingService.Refresh();                            
+                            //schedulingService.Refresh();
+                            // wifi html
+                            responseString = GetHtml(Resources.StringResources.wifi_set_up);
                         }
                         else
                         {
+                            responseString = GetHtml(Resources.StringResources.main);
+
                             int contentLength = (int)request.ContentLength64;
                             Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);                                               
 
@@ -86,17 +93,19 @@ namespace VentilatorController.Web
                             responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
                             responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
 
-                            OutPutResponse(response, responseString);
+                            //OutPutResponse(response, responseString);
                         }                            
                     }
                     catch (Exception ex)
                     {
                         string errorMsg = $"Chyba:{ex}";
                         responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);
-                        OutPutResponse(response, responseString);
+                       // OutPutResponse(response, responseString);
                     }
-                    break;
 
+                    OutPutResponse(response, responseString);
+
+                    break;
             }           
         }        
 
@@ -111,9 +120,9 @@ namespace VentilatorController.Web
             response.OutputStream.Write(responseBytes, 0, responseBytes.Length);
         }
 
-        private string GetMainHtml()
+        private string GetHtml(Resources.StringResources id)
         {
-            return Resources.GetString(Resources.StringResources.main);
+            return Resources.GetString(id);
         }
 
         private string GetSuccessMsg()
