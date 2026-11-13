@@ -33,9 +33,7 @@ namespace VentilatorController
             try
             {
                 ErrorPinLow();
-                
-               // var pripojeno = new WifiConnector(wifiConfig).ConnectWifi();
-               // if (pripojeno == false) throw new Exception("WIFI Error");               
+                                           
 
                 //DI
                 var host = CreateHostBuilder().Build();
