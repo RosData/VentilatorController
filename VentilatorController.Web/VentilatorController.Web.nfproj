@@ -81,6 +81,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\html\main.html" />
+    <Content Include="Resources\html\wifi-set-up.html" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\VentilatorController.Business\VentilatorController.Business.nfproj" />

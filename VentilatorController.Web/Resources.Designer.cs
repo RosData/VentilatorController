@@ -34,6 +34,7 @@ namespace VentilatorController.Web
         {
             msgSuccess = -5040,
             main = 4691,
+            wifi_set_up = 9855,
         }
     }
 }
