@@ -26,15 +26,12 @@ namespace VentilatorController
 
         public static void Main()
         {
-            Debug.WriteLine("Hello from nanoFramework!");            
+            Debug.WriteLine("Hello from nanoFramework!");
 
-            var wifiConfig = GetWifiConfiguration();
+            ErrorPinLow();
 
             try
-            {
-                ErrorPinLow();
-                                           
-
+            {                                                           
                 //DI
                 var host = CreateHostBuilder().Build();
                 // runs hosted services
@@ -81,18 +78,8 @@ namespace VentilatorController
                 //services.AddSingleton(typeof(KeepWebAliveAppWorker));
 
                 // background services infinite running
-                services.AddHostedService(typeof(AppWorker));
-                //services.AddHostedService(typeof(WebServerAppWorker));             
-            });
-
-        private static WifiConfiguration GetWifiConfiguration()
-        {
-            return new WifiConfiguration
-            {
-                Ssid = "Strynclova",
-                Password = "36214327"
-            };
-        }
+                services.AddHostedService(typeof(AppWorker));                       
+            });        
 
         private static void ErrorBlink() {
             //blink three times quickly
@@ -110,26 +97,13 @@ namespace VentilatorController
                         Thread.Sleep(TimeSpan.FromMilliseconds(500));                        
                     }
 
-                    led.Write(PinValue.Low);
-
-                    //led.Write(PinValue.High);
-                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    //led.Write(PinValue.Low);
-                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    //led.Write(PinValue.High);
-                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    //led.Write(PinValue.Low);
-                    //Thread.Sleep(TimeSpan.FromMilliseconds(500));
-                    //led.Write(PinValue.High);
-                    //led.Write(PinValue.Low);
+                    led.Write(PinValue.Low);                    
                 }                               
             }
         }
 
         private static void ErrorPinLow()
-        {
-            //blink three times quickly            
-
+        {                    
             using (GpioController s_GpioController = new GpioController())
             {
                 using (GpioPin led = s_GpioController.OpenPin(ERROR_PIN, PinMode.Output))
@@ -139,7 +113,9 @@ namespace VentilatorController
             }
         }
 
-
+        /// <summary>
+        /// Loading from /AppSettingsSource/appsettings.json resource file
+        /// </summary>
         private static AppConfiguration appConfig;
         private static AppConfiguration GetAppConfig()
         {
