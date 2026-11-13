@@ -4,7 +4,7 @@ using System.Text;
 
 namespace VentilatorController.Business.Utils
 {
-    public interface IPinWatcher
+    public interface ITriggerWatcher
     {
         void Start();
         void Stop();

@@ -2,7 +2,7 @@
 
 namespace VentilatorController.Business.Utils
 {
-    public class CustomPinWatcher : IPinWatcher
+    public class CustomPinWatcher : ITriggerWatcher
     {
         public event ThresholdReachedEventHandler ThresholdReached;
 
