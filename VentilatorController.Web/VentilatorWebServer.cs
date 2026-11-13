@@ -1,9 +1,12 @@
-﻿using nanoFramework.WebServer;
+﻿using nanoFramework.Runtime.Native;
+using nanoFramework.WebServer;
 using System;
 using System.Collections;
 using System.Diagnostics;
 using System.Net;
+using System.Threading;
 using VentilatorController.Business.Services;
+using VentilatorController.Business.Wireless;
 using VentilatorController.Web.Helpers;
 
 namespace VentilatorController.Web
@@ -40,6 +43,7 @@ namespace VentilatorController.Web
             string message;
             var request = e.Context.Request;
             var response = e.Context.Response;
+            bool isApSet = false;
 
             response.ContentType = "text/html";
             
@@ -50,7 +54,7 @@ namespace VentilatorController.Web
                     if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
                     {
                         responseString = GetHtml(Resources.StringResources.wifi_set_up);
-                        
+                        responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", string.Empty);
                     }
                     else
                     {
@@ -66,23 +70,40 @@ namespace VentilatorController.Web
                     break;
 
                 case "POST":
-                    
+
+                    int contentLength = (int)request.ContentLength64;
                     try
-                    {                        
-                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
+                    {
+                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "reboot")
                         {
-                            //schedulingService.Refresh();
+                            // Disable the Soft AP
+                            WirelessAP.Disable();
+                            Thread.Sleep(200);
+                            Power.RebootDevice();
+                        }
+
+                        Hashtable formHashPars = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
+
+                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
+                        {                            
                             // wifi html
                             responseString = GetHtml(Resources.StringResources.wifi_set_up);
+                            string ssid = (string)formHashPars["ssid"];
+                            string password = (string)formHashPars["password"];
+                            bool success = Wireless80211.Configure(ssid, password);
+
+                            string msg = success ? Resources.GetString(Resources.StringResources.msgSuccess) : $"Chyba:wifi";
+                            responseString = CustomHtmlHelper.ReplaceMessage(responseString, msg, isError: !success);
+                            if (success)
+                            {
+                                responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssid);
+                            }                            
                         }
                         else
                         {
                             responseString = GetHtml(Resources.StringResources.main);
-
-                            int contentLength = (int)request.ContentLength64;
-                            Hashtable form = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);                                               
-
-                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(form);                            
+                                                        
+                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(formHashPars);                            
 
                             // save
                             appConfigurationService.SaveScheduleConfig(scheduleConfig);
@@ -91,22 +112,21 @@ namespace VentilatorController.Web
                             schedulingService.Refresh();
 
                             responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
-                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
-
-                            //OutPutResponse(response, responseString);
+                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);                            
                         }                            
                     }
                     catch (Exception ex)
                     {
                         string errorMsg = $"Chyba:{ex}";
-                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);
-                       // OutPutResponse(response, responseString);
+                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);                       
                     }
 
                     OutPutResponse(response, responseString);
 
                     break;
-            }           
+            }
+
+            response.Close();
         }        
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)

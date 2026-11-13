@@ -125,13 +125,17 @@
     <form method='POST'>
         <fieldset>
             <legend>Nastavení Wifi</legend>
-            Ssid:<br><input type="text" name="ssid" value=""><br>
+            Ssid:<br><input type="text" name="ssid" value="{ssid}"><br>
             Heslo:<br><input type="password" name="password" value="">
             <br>
             <br>
             <input type="submit" value="Save">
         </fieldset>
-        <b>{message}</b>
+        <b class="message {msgClass}">{message}</b>
+    </form>
+    <!-- Reboot -->
+    <form method="POST" action="/reboot">
+        <input type="submit" value="Restart">
     </form>
 </body>
 </html>
