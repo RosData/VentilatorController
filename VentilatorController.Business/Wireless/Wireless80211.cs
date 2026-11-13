@@ -2,7 +2,6 @@
 // Copyright (c) .NET Foundation and Contributors
 // See LICENSE file in the project root for full license information.
 //
-
 using nanoFramework.Networking;
 using System;
 using System.Device.Wifi;
@@ -11,7 +10,7 @@ using System.Net.NetworkInformation;
 using System.Threading;
 using VentilatorController.Business.Configurations;
 
-namespace VentilatorController.Web.Wireless
+namespace VentilatorController.Business.Wireless
 {
     /// <summary>
     /// Not my code, From nanoFramework samples.

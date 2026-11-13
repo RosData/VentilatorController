@@ -26,13 +26,8 @@
     </Compile>
     <Compile Include="VentilatorWebServer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Wireless\Wireless80211.cs" />
-    <Compile Include="Wireless\WirelessAP.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="Iot.Device.DhcpServer">
-      <HintPath>..\packages\nanoFramework.Iot.Device.DhcpServer.1.2.1016\lib\Iot.Device.DhcpServer.dll</HintPath>
-    </Reference>
     <Reference Include="mscorlib">
       <HintPath>..\packages\nanoFramework.CoreLibrary.1.17.11\lib\mscorlib.dll</HintPath>
     </Reference>

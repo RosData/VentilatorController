@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
 using VentilatorController.Business.Configurations;
-using VentilatorController.Web.Wireless;
+using VentilatorController.Business.Wireless;
 
 namespace VentilatorController.Workers
 {
