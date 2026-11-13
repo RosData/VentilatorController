@@ -29,11 +29,7 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            // start Wifi AP nebo scheduler worker
-           // schedulingWorker.StartAsync(stoppingToken);
-            
-            //WirelessAP.SetWifiAp(pointConfiguration);
-            //// temp solution
+            // start Wifi AP nebo scheduler worker          
             bool _wifiApMode = Wireless80211.ConnectOrSetAp(pointConfiguration);
 
             if (_wifiApMode)
