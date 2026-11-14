@@ -7,14 +7,14 @@ using VentilatorController.Business.Factories;
 
 namespace VentilatorController.Workers
 {
-    public class LiveIndicatorAppWorker : BackgroundService
+    public class WebServerLiveIndicatorWorker : BackgroundService
     {
         private readonly IGpioControllerFactory gpioControllerFactory;        
-        private readonly LiveIndicatorGpioConfiguration liveIndicatorConfig;
+        private readonly WebServerLiveIndicatorGpioConfiguration liveIndicatorConfig;
 
-        public LiveIndicatorAppWorker(
+        public WebServerLiveIndicatorWorker(
             IGpioControllerFactory gpioControllerFactory,
-            LiveIndicatorGpioConfiguration liveIndicatorConfig)
+            WebServerLiveIndicatorGpioConfiguration liveIndicatorConfig)
         {
             this.gpioControllerFactory = gpioControllerFactory;
             this.liveIndicatorConfig = liveIndicatorConfig;

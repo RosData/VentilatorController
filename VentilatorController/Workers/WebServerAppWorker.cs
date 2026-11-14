@@ -7,11 +7,11 @@ namespace VentilatorController.Workers
     public class WebServerAppWorker : BackgroundService
     {
         private readonly VentilatorWebServer ventilatorWebServer;
-        private readonly LiveIndicatorAppWorker indicatorAppWorker;        
+        private readonly WebServerLiveIndicatorWorker indicatorAppWorker;        
 
         public WebServerAppWorker(
             VentilatorWebServer ventilatorWebServer, 
-            LiveIndicatorAppWorker indicatorAppWorker)
+            WebServerLiveIndicatorWorker indicatorAppWorker)
         {
             this.ventilatorWebServer = ventilatorWebServer;
             this.indicatorAppWorker = indicatorAppWorker;            
