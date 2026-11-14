@@ -38,7 +38,7 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            // start Wifi AP nebo scheduler worker          
+            // připojit k wifi a scheduler worker nebo start Wifi AP          
             bool _wifiApMode = Wireless80211.ConnectOrSetAp(pointConfiguration);
 
             if (_wifiApMode)
@@ -49,7 +49,6 @@ namespace VentilatorController.Workers
             {
                 //cele do Scheduler App workeru, 
                 schedulingWorker.StartAsync(stoppingToken);
-
                 triggerWatcher.Start();
             }            
         }
@@ -57,20 +56,21 @@ namespace VentilatorController.Workers
         public override void StopAsync(CancellationToken cancellationToken)
         {
             schedulingWorker.StopAsync(cancellationToken);
-            //triggerWatcher.Stop();
+            triggerWatcher.Stop();
         }
 
         private void treashHoldReached(object sender, PinValueChangedEventArgs e)
         {
             Debug.WriteLine("CustomPinWatcher threshold reached.");
-            // Add any additional logic you want to execute when the threshold is reached
 
+            // Set the Wi-Fi AP and stop the scheduling worker when the threshold is reached
             if (e.ChangeType == PinEventTypes.Rising)
             {
                 schedulingWorker.StopAsync(CancellationToken.None);
                 Wireless80211.Disconnect();
                 WirelessAP.SetWifiAp(pointConfiguration);
                 triggerWatcher.Stop();
+                // start the web server app worker to serve the configuration page
                 webServerAppWorker.StartAsync(CancellationToken.None);                
             }            
         }
