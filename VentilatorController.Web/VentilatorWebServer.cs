@@ -6,7 +6,6 @@ using System.Diagnostics;
 using System.Net;
 using System.Threading;
 using VentilatorController.Business.Services;
-using VentilatorController.Business.Utils;
 using VentilatorController.Business.Wireless;
 using VentilatorController.Web.Helpers;
 
@@ -46,7 +45,9 @@ namespace VentilatorController.Web
         }
 
         private void ServerCommandReceived(object source, WebServerEventArgs e)
-        {            
+        {
+            string wifiPath = "wifi";
+
             var url = e.Context.Request.RawUrl;
             string[] urlParts = url.Split('/');
 
@@ -62,20 +63,30 @@ namespace VentilatorController.Web
             {                
                 case "GET":
 
-                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
+                    string ssidGet = GetWifiSsid();                    
+
+                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == wifiPath)
                     {
                         responseString = GetHtml(Resources.StringResources.wifi_set_up);
-                        responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", string.Empty);
+                        responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
+                        response.StatusCode = (int)HttpStatusCode.OK;
                     }
                     else
                     {
-                        responseString = GetHtml(Resources.StringResources.main);
-                        var config = appConfigurationService.GetScheduleConfigOrDefault();
-
-                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");
-                        responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
+                        if (string.IsNullOrEmpty(ssidGet))
+                        {
+                            response.RedirectLocation = $"/{wifiPath}";
+                            response.StatusCode = (int)HttpStatusCode.Redirect;
+                        }
+                        else
+                        {
+                            responseString = GetHtml(Resources.StringResources.main);
+                            var config = appConfigurationService.GetScheduleConfigOrDefault();
+                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
+                            response.StatusCode = (int)HttpStatusCode.OK;
+                        }
                     }
-                    
+                     
                     OutPutResponse(response, responseString);
                     break;
 
@@ -95,7 +106,7 @@ namespace VentilatorController.Web
                             Thread.Sleep(200);
                             Power.RebootDevice();
                         }
-                        else if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
+                        else if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == wifiPath)
                         {                            
                             // wifi html
                             responseString = GetHtml(Resources.StringResources.wifi_set_up);
@@ -138,18 +149,20 @@ namespace VentilatorController.Web
             }
 
             response.Close();
-        }        
+        }
+        
+        private static string GetWifiSsid()
+        {
+            var config = Wireless80211.GetConfiguration();
+            return config?.Ssid;
+        }
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
         {
             var responseBytes = System.Text.Encoding.UTF8.GetBytes(responseString);
-            OutPutByteResponse(response, System.Text.Encoding.UTF8.GetBytes(responseString));
-        }
-        static void OutPutByteResponse(HttpListenerResponse response, Byte[] responseBytes)
-        {
             response.ContentLength64 = responseBytes.Length;
-            response.OutputStream.Write(responseBytes, 0, responseBytes.Length);
-        }
+            response.OutputStream.Write(responseBytes, 0, responseBytes.Length);            
+        }        
 
         private string GetHtml(Resources.StringResources id)
         {
