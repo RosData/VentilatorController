@@ -63,7 +63,12 @@ namespace VentilatorController
                 services.AddSingleton(typeof(CustomPinWatcherConfiguration), implementationFactory: provider =>
                 {
                     return GetAppConfig().CustomPinWatcherConfig;
-                });                
+                });
+                services.AddSingleton(typeof(SchedulingWorkerConfiguration), implementationFactory: provider =>
+                {
+                    return GetAppConfig().SchedulingWorkerConfig;
+                });
+                
 
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
