@@ -66,6 +66,11 @@ namespace VentilatorController.Business.Wireless
             return false;
         }
 
+        public static void Disconnect()
+        {
+            WifiNetworkHelper.Disconnect();
+        }
+
         /// <summary>
         /// Disable the Wireless station interface.
         /// </summary>

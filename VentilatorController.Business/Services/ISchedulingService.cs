@@ -4,5 +4,6 @@
     {
         void Run();
         void Refresh();
+        void Stop();
     }
 }

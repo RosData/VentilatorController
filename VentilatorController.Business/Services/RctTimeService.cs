@@ -38,20 +38,7 @@ namespace VentilatorController.Business.Services
 
             return rtcTimeTicker.GetSystemTime();
         }
-
-        //private DateTime TryToGetNetworkTime()
-        //{
-        //    DateTime utcTime;
-        //    try
-        //    {
-        //        utcTime = networkTimeService.GetUtcDateTime();
-        //    }
-        //    catch (Exception)
-        //    {
-                
-        //    }
-        //}
-
+        
         private static DateTime ToLocalTime(DateTime utcTime)
         {
             int timeOffset;
