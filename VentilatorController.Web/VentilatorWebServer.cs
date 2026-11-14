@@ -46,22 +46,20 @@ namespace VentilatorController.Web
         }
 
         private void ServerCommandReceived(object source, WebServerEventArgs e)
-        {
+        {            
             var url = e.Context.Request.RawUrl;
             string[] urlParts = url.Split('/');
 
             Debug.WriteLine($"Command received: {url}, Method: {e.Context.Request.HttpMethod}");
 
-            string responseString = string.Empty;
-            string message;
+            string responseString = string.Empty;            
             var request = e.Context.Request;
-            var response = e.Context.Response;
-            bool isApSet = false;
+            var response = e.Context.Response;            
 
             response.ContentType = "text/html";
             
             switch (request.HttpMethod)
-            {
+            {                
                 case "GET":
 
                     if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
@@ -77,7 +75,6 @@ namespace VentilatorController.Web
                         responseString = CustomHtmlHelper.ReplaceMessage(responseString, "");
                         responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
                     }
-
                     
                     OutPutResponse(response, responseString);
                     break;
