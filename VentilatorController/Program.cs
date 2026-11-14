@@ -9,7 +9,6 @@ using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
 using VentilatorController.Business.Services;
 using VentilatorController.Business.Utils;
-using VentilatorController.Configurations;
 using VentilatorController.Web;
 using VentilatorController.Workers;
 
@@ -49,9 +48,9 @@ namespace VentilatorController
             .ConfigureServices(services =>
             {
                 //configurations
-                services.AddSingleton(typeof(LiveIndicatorGpioConfiguration), implementationFactory: provider =>
+                services.AddSingleton(typeof(WebServerLiveIndicatorGpioConfiguration), implementationFactory: provider =>
                 {
-                    return GetAppConfig().LiveIndicatorGpioConfig;
+                    return GetAppConfig().WebServerLiveIndicatorGpioConfig;
                 });
                 services.AddSingleton(typeof(VentilatorGpioConfiguration), implementationFactory: provider =>
                 {
@@ -78,7 +77,7 @@ namespace VentilatorController
                 services.AddTransient(typeof(ITriggerWatcher), typeof(CustomPinWatcher));
 
                 services.AddSingleton(typeof(VentilatorWebServer));
-                services.AddSingleton(typeof(LiveIndicatorAppWorker));
+                services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
                 services.AddSingleton(typeof(WebServerAppWorker));
                 services.AddSingleton(typeof(SchedulingWorker));
                 //services.AddSingleton(typeof(KeepWebAliveAppWorker));
