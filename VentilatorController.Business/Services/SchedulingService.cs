@@ -41,5 +41,10 @@
         {
             scheduler.Refresh();
         }
+
+        public void Stop()
+        {
+            ventilatorRunner.Stop();            
+        }
     }
 }

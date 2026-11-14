@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Hosting;
 using System.Threading;
 using VentilatorController.Business.Services;
+using VentilatorController.Business.Utils;
 
 namespace VentilatorController.Workers
 {
@@ -23,6 +24,11 @@ namespace VentilatorController.Workers
                 schedulingService.Run();
                 Thread.Sleep(1000);
             }
-        }    
+        }
+
+        public override void StopAsync(CancellationToken cancellationToken)
+        {
+            schedulingService.Stop();
+        }
     }
 }

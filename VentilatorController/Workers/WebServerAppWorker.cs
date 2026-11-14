@@ -25,7 +25,7 @@ namespace VentilatorController.Workers
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            if (ventilatorWebServer.Start())
+            if (!ventilatorWebServer.IsRunning() && ventilatorWebServer.Start())
             {
                 // start blinking to indicate web live
                 indicatorAppWorker.StartAsync(stoppingToken);               

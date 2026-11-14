@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Threading;
 using VentilatorController.Business.Services;
+using VentilatorController.Business.Utils;
 using VentilatorController.Business.Wireless;
 using VentilatorController.Web.Helpers;
 
@@ -17,6 +18,8 @@ namespace VentilatorController.Web
         private readonly IAppConfigurationService appConfigurationService;
         private readonly ISchedulingService schedulingService;
 
+        private bool isRunning = false;
+
         public VentilatorWebServer(IAppConfigurationService appConfigurationService, ISchedulingService deviceService)
         {
             this.server = new WebServer(80, HttpProtocol.Http);
@@ -27,11 +30,21 @@ namespace VentilatorController.Web
             this.schedulingService = deviceService;
         }
 
-        public bool Start() { return this.server.Start(); }
+        public bool Start() { 
+            isRunning = true;
+            return this.server.Start(); 
+        }
 
-        public void Stop() {  this.server.Stop(); }
+        public void Stop() { 
+            isRunning = false;
+            this.server.Stop(); 
+        }
 
-        
+        public bool IsRunning()
+        {
+            return isRunning;
+        }
+
         private void ServerCommandReceived(object source, WebServerEventArgs e)
         {
             var url = e.Context.Request.RawUrl;
@@ -72,19 +85,20 @@ namespace VentilatorController.Web
                 case "POST":
 
                     int contentLength = (int)request.ContentLength64;
+                    Hashtable formHashPars = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
+
                     try
                     {
                         if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "reboot")
                         {
+                            responseString = "Rebooting - going offline";                            
+
                             // Disable the Soft AP
                             WirelessAP.Disable();
                             Thread.Sleep(200);
                             Power.RebootDevice();
                         }
-
-                        Hashtable formHashPars = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
-
-                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
+                        else if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "wifi")
                         {                            
                             // wifi html
                             responseString = GetHtml(Resources.StringResources.wifi_set_up);

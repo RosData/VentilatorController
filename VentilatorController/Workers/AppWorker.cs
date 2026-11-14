@@ -57,7 +57,7 @@ namespace VentilatorController.Workers
         public override void StopAsync(CancellationToken cancellationToken)
         {
             schedulingWorker.StopAsync(cancellationToken);
-            triggerWatcher.Stop();
+            //triggerWatcher.Stop();
         }
 
         private void treashHoldReached(object sender, PinValueChangedEventArgs e)
@@ -67,9 +67,11 @@ namespace VentilatorController.Workers
 
             if (e.ChangeType == PinEventTypes.Rising)
             {
+                schedulingWorker.StopAsync(CancellationToken.None);
+                Wireless80211.Disconnect();
                 WirelessAP.SetWifiAp(pointConfiguration);
-                webServerAppWorker.StartAsync(CancellationToken.None);
                 triggerWatcher.Stop();
+                webServerAppWorker.StartAsync(CancellationToken.None);                
             }            
         }
     }
