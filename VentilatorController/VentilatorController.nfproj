@@ -26,7 +26,6 @@
       <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="Workers\AppWorker.cs" />
-    <Compile Include="Workers\KeepWebAliveAppWorker.cs" />
     <Compile Include="Workers\LiveIndicatorAppWorker.cs" />
     <Compile Include="Workers\SchedulingWorker.cs" />
     <Compile Include="Workers\TriggerPinWatcherWorker.cs" />
