@@ -2,6 +2,7 @@
 using System.Device.Gpio;
 using System.Diagnostics;
 using System.Threading;
+using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
 
 namespace VentilatorController.Business.Utils
@@ -20,25 +21,29 @@ namespace VentilatorController.Business.Utils
         // GPIO pin to read the input from outputGpio
         private GpioPin inputGpio;
 
-        private readonly TimeSpan longPressTimeout;
+        
         private readonly IGpioControllerFactory gpioControllerFactory;
+        private readonly CustomPinWatcherConfiguration pinWatcherConfiguration;
+
+        private readonly TimeSpan longPressTimeout;
         private readonly Stopwatch stopWatch;        
         private Timer tickerTimer = null;
 
         public event ThresholdReachedEventHandler ThresholdReached;
 
-        public CustomPinWatcher(IGpioControllerFactory gpioControllerFactory)
-        {                        
+        public CustomPinWatcher(IGpioControllerFactory gpioControllerFactory, CustomPinWatcherConfiguration pinWatcherConfiguration)
+        {
             stopWatch = new Stopwatch();
-            longPressTimeout = TimeSpan.FromSeconds(5);
+            longPressTimeout = TimeSpan.FromMilliseconds(pinWatcherConfiguration.LongPressTimeout);
 
             this.gpioControllerFactory = gpioControllerFactory;
+            this.pinWatcherConfiguration = pinWatcherConfiguration;
         }
 
         public void Start()
         {
-            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(35, PinMode.Input);
-            outputGpio = gpioControllerFactory.GetGpioController().OpenPin(27, PinMode.Output);
+            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.InputGpio, PinMode.Input);
+            outputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.OutputGpio, PinMode.Output);
             outputGpio.Write(PinValue.High); // Set the output pin to HIGH initially            
 
             if (tickerTimer == null)
