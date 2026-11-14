@@ -35,7 +35,16 @@ namespace VentilatorController.Workers
         {            
             while (!stoppingToken.IsCancellationRequested)
             {
-                ledPin.Toggle();
+                ledPin.Write(PinValue.High);
+                Thread.Sleep(TimeSpan.FromMilliseconds(liveIndicatorConfig.LightDelay));
+                ledPin.Write(PinValue.Low);
+
+                Thread.Sleep(TimeSpan.FromMilliseconds(liveIndicatorConfig.BetweenLightDelay));
+
+                ledPin.Write(PinValue.High);
+                Thread.Sleep(TimeSpan.FromMilliseconds(liveIndicatorConfig.LightDelay));
+                ledPin.Write(PinValue.Low);
+
                 Thread.Sleep(TimeSpan.FromMilliseconds(liveIndicatorConfig.BlinkDelay));
             }
         }
