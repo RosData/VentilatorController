@@ -61,6 +61,10 @@ namespace VentilatorController
                 {
                     return GetAppConfig().WifiAccesPointConfig;
                 });
+                services.AddSingleton(typeof(CustomPinWatcherConfiguration), implementationFactory: provider =>
+                {
+                    return GetAppConfig().CustomPinWatcherConfig;
+                });                
 
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));

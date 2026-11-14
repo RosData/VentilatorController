@@ -19,6 +19,7 @@
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
     <Compile Include="Configurations\AppConfiguration.cs" />
+    <Compile Include="Configurations\CustomPinWatcherConfiguration.cs" />
     <Compile Include="Configurations\LiveIndicatorGpioConfiguration.cs" />
     <Compile Include="Configurations\ScheduleConfiguration.cs" />
     <Compile Include="Configurations\VentilatorGpioConfiguration.cs" />
