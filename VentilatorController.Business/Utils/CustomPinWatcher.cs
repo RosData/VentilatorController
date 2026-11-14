@@ -6,41 +6,40 @@ using VentilatorController.Business.Factories;
 
 namespace VentilatorController.Business.Utils
 {
+    /// <summary>
+    /// Watches the inputGpio, when high durates longPressTimeout the event ThresholdReached is reised 
+    /// with Rising pin event type, when low the event is raised with Falling pin event type.
+    /// </summary>
     public class CustomPinWatcher : ITriggerWatcher
     {
         private const int TICK_LENGTH_MILLISECOND = 1000;
 
-        private GpioPin inputGpio;
+        // GPIO pin to set the output to HIGH
         private GpioPin outputGpio;
-        private readonly TimeSpan _longPressTimeout;
+
+        // GPIO pin to read the input from outputGpio
+        private GpioPin inputGpio;
+
+        private readonly TimeSpan longPressTimeout;
         private readonly IGpioControllerFactory gpioControllerFactory;
-        private readonly Stopwatch stopWatch;
-        private Thread _watcherThread;
+        private readonly Stopwatch stopWatch;        
         private Timer tickerTimer = null;
 
         public event ThresholdReachedEventHandler ThresholdReached;
 
         public CustomPinWatcher(IGpioControllerFactory gpioControllerFactory)
-        {            
-            // create and start 2nd thread
-            //var sleepingThread2 = new Thread(RunIndefinitely);
-            //sleepingThread2.Start();
-            //_longPressTimeout = longPressTimeout;
-
+        {                        
             stopWatch = new Stopwatch();
-            _longPressTimeout = TimeSpan.FromSeconds(5);
+            longPressTimeout = TimeSpan.FromSeconds(5);
 
             this.gpioControllerFactory = gpioControllerFactory;
         }
 
         public void Start()
         {
-            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(35, PinMode.Input); // Replace 2 with the actual pin number
-            outputGpio = gpioControllerFactory.GetGpioController().OpenPin(27, PinMode.Output); // Replace 3 with the actual pin number
-            outputGpio.Write(PinValue.High); // Set the output pin to HIGH initially
-
-            //_watcherThread = new Thread(RunIndefinitely);
-            //_watcherThread.Start();
+            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(35, PinMode.Input);
+            outputGpio = gpioControllerFactory.GetGpioController().OpenPin(27, PinMode.Output);
+            outputGpio.Write(PinValue.High); // Set the output pin to HIGH initially            
 
             if (tickerTimer == null)
             {
@@ -53,13 +52,15 @@ namespace VentilatorController.Business.Utils
         public void Stop()
         {
             StopTimer();
-            // _watcherThread.Suspend(); // Wait for the thread to finish
+            
             if (tickerTimer != null)
             {
                 tickerTimer.Dispose();
                 tickerTimer = null;
             }
             inputGpio.Dispose();
+            outputGpio.Write(PinValue.Low);
+            outputGpio.Dispose();
         }
 
         // Protected virtual method for raising the event
@@ -79,16 +80,16 @@ namespace VentilatorController.Business.Utils
             {
                 var elapsed = GetElapsedTime();
 
-                if (elapsed >= _longPressTimeout)
+                if (elapsed >= longPressTimeout)
                 {
                     Console.WriteLine("Long press detected. Doing long press work...");
-                    // Add any additional logic you want to execute on long press
-                    // Simulate doing some work when the pin is high
+
+                    // event reised with Rising pin event type
                     OnThresholdReached(new PinValueChangedEventArgs(PinEventTypes.Rising, inputGpio.PinNumber));
                 }
                 else
                 {
-                    Console.WriteLine("Pin is HIGH. Doing work...");
+                    Console.WriteLine("Pin is HIGH. Start timer ...");
                     StartTimer();
                 }
             }
@@ -100,50 +101,9 @@ namespace VentilatorController.Business.Utils
 
                 StopTimer();
                 ResetTimer();
-            }
-
-            // let us wait a bit before checking the pin value again to avoid busy waiting
-            //System.Threading.Thread.Sleep(1000);
+            }           
         }
         
-
-        private void RunIndefinitely()
-        {
-            while (true)
-            {
-                PinValue pinValue = ReadPinValue();
-
-                if (pinValue == PinValue.High)
-                {
-                    var elapsed = GetElapsedTime();
-
-                    if (elapsed >= _longPressTimeout)
-                    {
-                        Console.WriteLine("Long press detected. Doing long press work...");
-                        // Add any additional logic you want to execute on long press
-                        // Simulate doing some work when the pin is high
-                        OnThresholdReached(new PinValueChangedEventArgs(PinEventTypes.Rising, inputGpio.PinNumber));
-                    }
-                    else
-                    {
-                        Console.WriteLine("Pin is HIGH. Doing work...");
-                        StartTimer();
-                    }
-                }
-                else
-                {
-                    // Simulate doing some work when the pin is low
-                    Console.WriteLine("Pin is LOW. Doing work...");
-                    OnThresholdReached(new PinValueChangedEventArgs(PinEventTypes.Falling, inputGpio.PinNumber));
-
-                    StopTimer();
-                    ResetTimer();
-                }
-
-                // let us wait a bit before checking the pin value again to avoid busy waiting
-                System.Threading.Thread.Sleep(1000);
-            }
-        }
 
         private PinValue ReadPinValue()
         {
