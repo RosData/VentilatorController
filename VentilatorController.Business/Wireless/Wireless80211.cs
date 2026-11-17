@@ -15,38 +15,13 @@ namespace VentilatorController.Business.Wireless
     /// <summary>
     /// Not my code, From nanoFramework samples.
     /// </summary>
-    public class Wireless80211
+    public class Wireless80211 : IWirelessConnector
     {
-        /// <summary>
-        /// Checks if the wireless 802.11 interface is enabled.
-        /// </summary>
-        /// <returns>
-        /// Returns true if the wireless 802.11 interface is enabled (i.e., the SSID is not null or empty), 
-        /// otherwise returns false.
-        /// </returns>
-        public static bool IsEnabled()
-        {
-            Wireless80211Configuration wconf = GetConfiguration();
-            return !string.IsNullOrEmpty(wconf.Ssid);
-        }
-
-        /// <summary>
-        /// Get current IP address. Only valid if successfully provisioned and connected
-        /// </summary>
-        /// <returns>IP address string</returns>
-        public static string GetCurrentIPAddress()
-        {
-            NetworkInterface ni = NetworkInterface.GetAllNetworkInterfaces()[0];
-
-            // get first NI ( Wifi on ESP32 )
-            return ni.IPv4Address.ToString();
-        }
-
         /// <summary>
         /// Coonnects to the Wifi or sets the Access Point mode.
         /// </summary>
         /// <returns>True if access point is setup.</returns>
-        public static bool ConnectOrSetAp(WifiAccesPointConfiguration pointConfiguration)
+        public bool ConnectOrSetAp(WifiAccesPointConfiguration pointConfiguration)
         {
             if (IsEnabled())
             {
@@ -66,15 +41,42 @@ namespace VentilatorController.Business.Wireless
             return false;
         }
 
-        public static void Disconnect()
+        public void Disconnect()
         {
             WifiNetworkHelper.Disconnect();
         }
 
         /// <summary>
+        /// Checks if the wireless 802.11 interface is enabled.
+        /// </summary>
+        /// <returns>
+        /// Returns true if the wireless 802.11 interface is enabled (i.e., the SSID is not null or empty), 
+        /// otherwise returns false.
+        /// </returns>
+        private static bool IsEnabled()
+        {
+            Wireless80211Configuration wconf = GetConfiguration();
+            return !string.IsNullOrEmpty(wconf.Ssid);
+        }
+
+        /// <summary>
+        /// Get current IP address. Only valid if successfully provisioned and connected
+        /// </summary>
+        /// <returns>IP address string</returns>
+        private string GetCurrentIPAddress()
+        {
+            NetworkInterface ni = NetworkInterface.GetAllNetworkInterfaces()[0];
+
+            // get first NI ( Wifi on ESP32 )
+            return ni.IPv4Address.ToString();
+        }
+
+        
+
+        /// <summary>
         /// Disable the Wireless station interface.
         /// </summary>
-        public static void Disable()
+        private static void Disable()
         {
             Wireless80211Configuration wconf = GetConfiguration();
             wconf.Options = Wireless80211Configuration.ConfigurationOptions.None | Wireless80211Configuration.ConfigurationOptions.SmartConfig;
@@ -87,7 +89,7 @@ namespace VentilatorController.Business.Wireless
         /// <param name="ssid"></param>
         /// <param name="password"></param>
         /// <returns></returns>
-        public static bool Configure(string ssid, string password)
+        private static bool Configure(string ssid, string password)
         {
             // Make sure we are disconnected before we start connecting otherwise
             // ConnectDhcp will just return success instead of reconnecting.
@@ -126,13 +128,13 @@ namespace VentilatorController.Business.Wireless
         /// Get the Wireless station configuration.
         /// </summary>
         /// <returns>Wireless80211Configuration object</returns>
-        public static Wireless80211Configuration GetConfiguration()
+        private static Wireless80211Configuration GetConfiguration()
         {
             NetworkInterface ni = GetInterface();
             return Wireless80211Configuration.GetAllWireless80211Configurations()[ni.SpecificConfigId];
         }
 
-        public static NetworkInterface GetInterface()
+        private static NetworkInterface GetInterface()
         {
             NetworkInterface[] Interfaces = NetworkInterface.GetAllNetworkInterfaces();
 

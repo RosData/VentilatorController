@@ -45,6 +45,7 @@
     <Compile Include="Utils\IRtcTimeTicker.cs" />
     <Compile Include="Utils\RtcTimer.cs" />
     <Compile Include="Utils\RtcTimeTicker.cs" />
+    <Compile Include="Wireless\IWirelessConnector.cs" />
     <Compile Include="Wireless\Wireless80211.cs" />
     <Compile Include="Wireless\WirelessAP.cs" />
   </ItemGroup>

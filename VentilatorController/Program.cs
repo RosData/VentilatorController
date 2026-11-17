@@ -9,6 +9,7 @@ using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
 using VentilatorController.Business.Services;
 using VentilatorController.Business.Utils;
+using VentilatorController.Business.Wireless;
 using VentilatorController.Web;
 using VentilatorController.Workers;
 
@@ -85,7 +86,7 @@ namespace VentilatorController
                 services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
                 services.AddSingleton(typeof(WebServerAppWorker));
                 services.AddSingleton(typeof(SchedulingWorker));
-                //services.AddSingleton(typeof(KeepWebAliveAppWorker));
+                services.AddSingleton(typeof(IWirelessConnector),typeof(Wireless80211));
 
                 // background services infinite running
                 services.AddHostedService(typeof(AppWorker));                       

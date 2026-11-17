@@ -14,17 +14,20 @@ namespace VentilatorController.Workers
         private readonly WebServerAppWorker webServerAppWorker;
         private readonly WifiAccesPointConfiguration pointConfiguration;
         private readonly ITriggerWatcher triggerWatcher;
+        private readonly IWirelessConnector wirelessConnector;
 
         public AppWorker(
             SchedulingWorker schedulingWorker,
             WebServerAppWorker webServerAppWorker,
             WifiAccesPointConfiguration pointConfiguration,
-            ITriggerWatcher triggerWatcher)
+            ITriggerWatcher triggerWatcher,
+            IWirelessConnector wirelessConnector)
         {
             this.schedulingWorker = schedulingWorker;
             this.webServerAppWorker = webServerAppWorker;
             this.pointConfiguration = pointConfiguration;
             this.triggerWatcher = triggerWatcher;
+            this.wirelessConnector = wirelessConnector;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -39,7 +42,7 @@ namespace VentilatorController.Workers
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
             // připojit k wifi a scheduler worker nebo start Wifi AP          
-            bool _wifiApMode = Wireless80211.ConnectOrSetAp(pointConfiguration);
+            bool _wifiApMode = wirelessConnector.ConnectOrSetAp(pointConfiguration);
 
             if (_wifiApMode)
             {
@@ -67,7 +70,7 @@ namespace VentilatorController.Workers
             if (e.ChangeType == PinEventTypes.Rising)
             {
                 schedulingWorker.StopAsync(CancellationToken.None);
-                Wireless80211.Disconnect();
+                wirelessConnector.Disconnect();
                 WirelessAP.SetWifiAp(pointConfiguration);
                 triggerWatcher.Stop();
                 // start the web server app worker to serve the configuration page
