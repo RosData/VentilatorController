@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -117,15 +117,39 @@
                 max-width: 100%;
             }
         }
-    </style>
+    * { box-sizing: border-box; }
+body { max-width: 512px; margin: auto; padding: 24px 16px; background: #f3f6f8; color: #172b3a; font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; text-align: left; }
+nav { display: flex; gap: 8px; margin: 20px 0 24px; }
+nav a { flex: 1; padding: 12px 8px; border: 1px solid #b6c8d1; border-radius: 8px; text-align: center; color: #234354; background: white; text-decoration: none; font-weight: 600; }
+nav a[aria-current] { background: #075e70; border-color: #075e70; color: white; }
+form { max-width: 100%; margin: 0; }
+fieldset { min-width: 0; margin: 0; padding: 20px; background: white; border: 1px solid #cbd7df; border-radius: 12px; box-shadow: none; }
+legend { padding: 0 8px; font-weight: 600; }
+input { min-height: 48px; padding: 10px; margin: 6px 0 16px; font: inherit; }
+input[type=submit], button { min-height: 48px; padding: 12px; border: 1px solid #075e70; border-radius: 8px; background: #075e70; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+input[type=submit]:hover { background: #064b59; }
+a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #b05d00; outline-offset: 3px; }
+.switch { width: 52px; height: 48px; vertical-align: middle; margin-left: 8px; }
+.switch input { min-height: 0; }
+.slider { top: 10px; bottom: 10px; background: #647783; }
+.slider:before { width: 20px; height: 20px; }
+input:checked + .slider { background: #075e70; }
+input:checked + .slider:before { transform: translateX(24px); }
+input:focus-visible + .slider { outline: 3px solid #b05d00; outline-offset: 3px; }
+.message { display: block; margin-top: 12px; overflow-wrap: anywhere; }
+.restart { margin-top: 28px; padding-top: 12px; border-top: 1px solid #cbd7df; }
+summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+.restart p { color: #4c606e; }
+.restart button { width: 100%; background: white; color: #a12626; border-color: #a12626; }</style>
     <title>Ventilátor: plán běhu</title>
 </head>
 <body>
-    <h1>Ventilátor: plán běhu</h1>
+    <h1>Ventilátor: plán běhu</h1><nav aria-label="Hlavní navigace"><a href="/scheduler" aria-current="page">Plán běhu</a><a href="/wifi">Wi-Fi</a></nav><main>
     <form method='POST'>
         <fieldset>
             <legend>Nastavení parametrů</legend>
-            <label for="meeting-time">První spuštění:</label>
+            <label for="RunFrom">První spuštění:</label>
             <input type="time"
                    id="RunFrom"
                    name="RunFrom"
@@ -134,7 +158,7 @@
                    max="24:00"
                    step="60"
                    required><br />
-            <label for="meeting-time">Poslední spuštění:</label>
+            <label for="RunTo">Poslední spuštění:</label>
             <input type="time"
                    id="RunTo"
                    name="RunTo"
@@ -176,13 +200,17 @@
             </label>
             <br />
             <br>
-            <input type="submit" value="Save">
+            <input type="submit" value="Uložit nastavení">
         </fieldset>
         <b class="message {msgClass}">{message}</b>
     </form>     
-    <!-- Reboot -->
-    <form method="POST" action="/reboot">
-        <input type="submit" value="Ukončit a restartovat">
-    </form>
+    </main>
+    <details class="restart">
+        <summary>Restart zařízení</summary>
+        <p>Nejprve uložte změny. Během restartu bude zařízení krátce nedostupné.</p>
+        <form method="POST" action="/reboot">
+            <button type="submit">Restartovat zařízení</button>
+        </form>
+    </details>
 </body>
 </html>
