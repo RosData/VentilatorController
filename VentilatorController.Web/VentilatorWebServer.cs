@@ -69,27 +69,7 @@ namespace VentilatorController.Web
             {
                 case "GET":
 
-                    string ssidGet = wirelessManager.GetWifiSsid();
-
-                    if (url.EndsWith(wifiPath))
-                    {
-                        responseString = GetHtml(Resources.StringResources.wifi_set_up);
-                        responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
-                        response.StatusCode = (int)HttpStatusCode.OK;
-                    }
-                    // when wifi not set we redirect to wifi page
-                    else if (string.IsNullOrEmpty(ssidGet))
-                    {
-                        response.RedirectLocation = $"/{wifiPath}";
-                        response.StatusCode = (int)HttpStatusCode.Redirect;
-                    }
-                    else
-                    {
-                        responseString = GetHtml(Resources.StringResources.main);
-                        var config = appConfigurationService.GetScheduleConfigOrDefault();
-                        responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
-                        response.StatusCode = (int)HttpStatusCode.OK;
-                    }
+                    responseString = ProcessGET(wifiPath, url, responseString, response);
 
                     OutPutResponse(response, responseString);
                     break;
@@ -154,6 +134,32 @@ namespace VentilatorController.Web
             response.Close();
         }
 
+        private string ProcessGET(string wifiPath, string url, string responseString, HttpListenerResponse response)
+        {
+            string ssidGet = wirelessManager.GetWifiSsid();
+
+            if (url.EndsWith(wifiPath))
+            {
+                responseString = GetHtml(Resources.StringResources.wifi_set_up);
+                responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
+                response.StatusCode = (int)HttpStatusCode.OK;
+            }
+            // when wifi not set we redirect to wifi page
+            else if (string.IsNullOrEmpty(ssidGet))
+            {
+                response.RedirectLocation = $"/{wifiPath}";
+                response.StatusCode = (int)HttpStatusCode.Redirect;
+            }
+            else
+            {
+                responseString = GetHtml(Resources.StringResources.main);
+                var config = appConfigurationService.GetScheduleConfigOrDefault();
+                responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
+                response.StatusCode = (int)HttpStatusCode.OK;
+            }
+
+            return responseString;
+        }
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
         {
