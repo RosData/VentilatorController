@@ -8,5 +8,10 @@
         /// Miliseconds
         /// </summary>
         public int LongPressTimeout { get; set; }
+
+        /// <summary>
+        /// Timer callBack interval in miliseconds.
+        /// </summary>
+        public int TimePeriod { get; set; }
     }
 }

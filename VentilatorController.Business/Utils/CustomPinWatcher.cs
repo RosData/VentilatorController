@@ -12,10 +12,7 @@ namespace VentilatorController.Business.Utils
     /// with Rising pin event type, when low the event is raised with Falling pin event type.
     /// </summary>
     public class CustomPinWatcher : ITriggerWatcher
-    {
-        // The Timer period in milliseconds
-        private const int TIMER_PERIOD_MILLISECOND = 200;
-
+    {        
         // GPIO pin to set the output to HIGH
         private GpioPin outputGpio;
 
@@ -49,7 +46,7 @@ namespace VentilatorController.Business.Utils
 
             if (tickerTimer == null)
             {
-                tickerTimer = new Timer(TimerCallBack, null, 0, TIMER_PERIOD_MILLISECOND);
+                tickerTimer = new Timer(TimerCallBack, null, 0, pinWatcherConfiguration.TimePeriod);
             }            
 
             StartTimer();            
