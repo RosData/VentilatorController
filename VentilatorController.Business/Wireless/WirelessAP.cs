@@ -80,8 +80,9 @@ namespace VentilatorController.Business.Wireless
 
             // Check if already Enabled and return true
             if (wapconf.Options == (WirelessAPConfiguration.ConfigurationOptions.Enable |
-                                    WirelessAPConfiguration.ConfigurationOptions.AutoStart) &&
-                ni.IPv4Address == SoftApIP )
+                                    WirelessAPConfiguration.ConfigurationOptions.AutoStart)
+                                    && (ni.IPv4Address == SoftApIP && wapconf.Ssid == SoftApSsid)
+                )
             {
                 return true;
             }
