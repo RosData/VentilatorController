@@ -13,6 +13,8 @@ namespace VentilatorController.Workers
         private readonly IGpioControllerFactory gpioControllerFactory;
         private readonly SchedulingWorkerConfiguration schedulingWorkerConfiguration;
 
+        private bool isRunning = false;
+
         private GpioPin ledPin;
 
         public SchedulingWorker(
@@ -26,6 +28,7 @@ namespace VentilatorController.Workers
         }
         public override void StartAsync(CancellationToken cancellationToken)
         {
+            isRunning = true;
             ledPin = gpioControllerFactory.GetGpioController().OpenPin(schedulingWorkerConfiguration.Pin, PinMode.Output);
             ledPin.Write(PinValue.Low);
             // creates thread
@@ -33,7 +36,7 @@ namespace VentilatorController.Workers
         }
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
-            while (!stoppingToken.IsCancellationRequested)
+            while (!stoppingToken.IsCancellationRequested && isRunning)
             {
                 schedulingService.Run();
 
@@ -44,6 +47,7 @@ namespace VentilatorController.Workers
 
         public override void StopAsync(CancellationToken cancellationToken)
         {
+            isRunning = false;
             ledPin.Dispose();
             schedulingService.Stop();
         }
