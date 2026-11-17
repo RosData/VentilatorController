@@ -176,10 +176,10 @@ namespace VentilatorController.Web.Helpers
             int idx = html.IndexOf(placeholder);
             if (idx < 0)
                 return html;
-
-            return html.Substring(0, idx)
-                 + value
-                 + html.Substring(idx + placeholder.Length);
+                        
+            var upToPlaceholder = html.Substring(0, idx);
+            var afterPlaceholder = html.Substring(idx + placeholder.Length);
+            return string.Concat(upToPlaceholder, value, afterPlaceholder);
         }
 
         public static string FormatTime(DateTime dt)

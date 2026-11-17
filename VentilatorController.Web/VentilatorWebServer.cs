@@ -52,6 +52,7 @@ namespace VentilatorController.Web
         private void ServerCommandReceived(object source, WebServerEventArgs e)
         {
             string wifiPath = "wifi";
+            string schedulerPath = "scheduler";
 
             var url = e.Context.Request.RawUrl;
             string[] urlParts = url.Split('/');
@@ -70,7 +71,7 @@ namespace VentilatorController.Web
 
                     string ssidGet = wirelessManager.GetWifiSsid();                    
 
-                    if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == wifiPath)
+                    if (urlParts.Length > 1 && urlParts[urlParts.Length - 1] == wifiPath)
                     {
                         responseString = GetHtml(Resources.StringResources.wifi_set_up);
                         responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
@@ -102,7 +103,7 @@ namespace VentilatorController.Web
 
                     try
                     {
-                        if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == "reboot")
+                        if (urlParts.Length > 1 && urlParts[urlParts.Length - 1] == "reboot")
                         {
                             responseString = "Rebooting - going offline";                            
 
