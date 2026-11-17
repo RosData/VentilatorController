@@ -74,8 +74,8 @@ namespace VentilatorController
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddTransient(typeof(IWirelessManager), typeof(WirelessManager));
 
-                services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
-                services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
+                services.AddTransient(typeof(ITimeService), typeof(RctTimeService));
+                services.AddTransient(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
                
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationFileService));                
