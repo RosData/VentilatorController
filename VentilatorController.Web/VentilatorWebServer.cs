@@ -51,69 +51,68 @@ namespace VentilatorController.Web
 
         private void ServerCommandReceived(object source, WebServerEventArgs e)
         {
-            string wifiPath = "wifi";
-            string schedulerPath = "scheduler";
+            string wifiPath = "/wifi";
+            string schedulerPath = "/scheduler";
+            string rebootPath = "/reboot";
 
             var url = e.Context.Request.RawUrl;
-            string[] urlParts = url.Split('/');
+            //string[] urlParts = url.Split('/');
 
             Debug.WriteLine($"Command received: {url}, Method: {e.Context.Request.HttpMethod}");
 
-            string responseString = string.Empty;            
+            string responseString = string.Empty;
             var request = e.Context.Request;
-            var response = e.Context.Response;            
+            var response = e.Context.Response;
 
             response.ContentType = "text/html";
-            
+
             switch (request.HttpMethod)
-            {                
+            {
                 case "GET":
 
-                    string ssidGet = wirelessManager.GetWifiSsid();                    
+                    string ssidGet = wirelessManager.GetWifiSsid();
 
-                    if (urlParts.Length > 1 && urlParts[urlParts.Length - 1] == wifiPath)
+                    if (url.EndsWith(wifiPath))
                     {
                         responseString = GetHtml(Resources.StringResources.wifi_set_up);
                         responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
                         response.StatusCode = (int)HttpStatusCode.OK;
                     }
+                    // when wifi not set we redirect to wifi page
+                    else if (string.IsNullOrEmpty(ssidGet))
+                    {
+                        response.RedirectLocation = $"/{wifiPath}";
+                        response.StatusCode = (int)HttpStatusCode.Redirect;
+                    }
                     else
                     {
-                        if (string.IsNullOrEmpty(ssidGet))
-                        {
-                            response.RedirectLocation = $"/{wifiPath}";
-                            response.StatusCode = (int)HttpStatusCode.Redirect;
-                        }
-                        else
-                        {
-                            responseString = GetHtml(Resources.StringResources.main);
-                            var config = appConfigurationService.GetScheduleConfigOrDefault();
-                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
-                            response.StatusCode = (int)HttpStatusCode.OK;
-                        }
+                        responseString = GetHtml(Resources.StringResources.main);
+                        var config = appConfigurationService.GetScheduleConfigOrDefault();
+                        responseString = CustomHtmlHelper.ReplaceParameters(responseString, config);
+                        response.StatusCode = (int)HttpStatusCode.OK;
                     }
-                     
+
                     OutPutResponse(response, responseString);
                     break;
 
                 case "POST":
-
                     int contentLength = (int)request.ContentLength64;
                     Hashtable formHashPars = CustomHtmlHelper.ParseFormUrlEncoded(request.InputStream, contentLength);
 
                     try
                     {
-                        if (urlParts.Length > 1 && urlParts[urlParts.Length - 1] == "reboot")
+                        if (url.EndsWith(rebootPath))
                         {
-                            responseString = "Rebooting - going offline";                            
+                            responseString = "Rebooting - going offline";
+                            OutPutResponse(response, responseString);
 
                             // Disable the Soft AP
                             wirelessManager.DisableAp();
                             Thread.Sleep(200);
                             Power.RebootDevice();
                         }
-                        else if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == wifiPath)
-                        {                            
+                        else if (url.EndsWith(wifiPath))
+                        {
                             // wifi html
                             responseString = GetHtml(Resources.StringResources.wifi_set_up);
                             string ssid = (string)formHashPars["ssid"];
@@ -125,28 +124,27 @@ namespace VentilatorController.Web
                             if (success)
                             {
                                 responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssid);
-                            }                            
+                            }
                         }
                         else
                         {
                             responseString = GetHtml(Resources.StringResources.main);
-                                                        
-                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(formHashPars);                            
+                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(formHashPars);
 
                             // save
                             appConfigurationService.SaveScheduleConfig(scheduleConfig);
-                            
+
                             // to apply
                             schedulingService.Refresh();
 
                             responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
-                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);                            
-                        }                            
+                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
+                        }
                     }
                     catch (Exception ex)
                     {
                         string errorMsg = $"Chyba:{ex}";
-                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);                       
+                        responseString = CustomHtmlHelper.ReplaceMessage(responseString, errorMsg, isError: true);
                     }
 
                     OutPutResponse(response, responseString);
@@ -156,7 +154,7 @@ namespace VentilatorController.Web
 
             response.Close();
         }
-                
+
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
         {
