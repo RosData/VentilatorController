@@ -19,6 +19,47 @@ namespace VentilatorController.Web.Helpers
             html = ReplacePlaceholder(html, "{MainSwitchOnOff}", FormatChecked(cfg.MainSwitchOnOff));
 
             return html;
+
+            /*
+            string[] placeholders =
+            {
+                "{RunFrom}",
+                "{RunTo}",
+                "{RunningTime}",
+                "{WaitingTime}",
+                "{AlwaysRunning}",
+                "{MainSwitchOnOff}"
+            };
+
+            string[] values =
+            {
+                FormatTime(cfg.RunFrom),
+                FormatTime(cfg.RunTo),
+                ((int)cfg.RunningTime.TotalMinutes).ToString(),
+                ((int)cfg.WaitingTime.TotalMinutes).ToString(),
+                FormatChecked(cfg.AlwaysRunning),
+                FormatChecked(cfg.MainSwitchOnOff)
+            };
+
+            var sb = new StringBuilder();
+            int idx = html.IndexOf(placeholders[0]);
+            int idx2 = idx + placeholders[0].Length;        
+           
+            for (int i = 0; i < html.Length; i++)
+            {                
+                if (i == idx)
+                {
+                    sb.Append(values[0]);
+                    i = idx2 - 1;
+                }
+                else
+                {
+                    sb.Append(html[i]);
+                }
+            }
+
+            return sb.ToString();
+            */
         }
 
         public static string ReplaceMessage(string page, string message, bool isError = false)
@@ -29,6 +70,18 @@ namespace VentilatorController.Web.Helpers
             page = ReplacePlaceholder(page, "{message}", message);
 
             return page;
+        }
+
+        public static string ReplacePlaceholder(string html, string placeholder, string value)
+        {
+            int idx = html.IndexOf(placeholder);
+            if (idx < 0)
+                return html;
+           
+            return string.Concat(
+                html.Substring(0, idx), 
+                value, 
+                html.Substring(idx + placeholder.Length));
         }
 
         //*****
@@ -169,18 +222,7 @@ namespace VentilatorController.Web.Helpers
             if (c >= 'A' && c <= 'F') return c - 'A' + 10;
             if (c >= 'a' && c <= 'f') return c - 'a' + 10;
             return -1;
-        }
-
-        public static string ReplacePlaceholder(string html, string placeholder, string value)
-        {
-            int idx = html.IndexOf(placeholder);
-            if (idx < 0)
-                return html;
-                        
-            var upToPlaceholder = html.Substring(0, idx);
-            var afterPlaceholder = html.Substring(idx + placeholder.Length);
-            return string.Concat(upToPlaceholder, value, afterPlaceholder);
-        }
+        }        
 
         public static string FormatTime(DateTime dt)
         {
