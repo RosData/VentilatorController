@@ -55,8 +55,7 @@ namespace VentilatorController.Web
             string schedulerPath = "/scheduler";
             string rebootPath = "/reboot";
 
-            var url = e.Context.Request.RawUrl;
-            //string[] urlParts = url.Split('/');
+            var url = e.Context.Request.RawUrl;           
 
             Debug.WriteLine($"Command received: {url}, Method: {e.Context.Request.HttpMethod}");
 
