@@ -13,7 +13,8 @@ namespace VentilatorController.Business.Utils
     /// </summary>
     public class CustomPinWatcher : ITriggerWatcher
     {
-        private const int TICK_LENGTH_MILLISECOND = 1000;
+        // The Timer period in milliseconds
+        private const int TIMER_PERIOD_MILLISECOND = 200;
 
         // GPIO pin to set the output to HIGH
         private GpioPin outputGpio;
@@ -48,7 +49,7 @@ namespace VentilatorController.Business.Utils
 
             if (tickerTimer == null)
             {
-                tickerTimer = new Timer(TimerCallBack, null, 0, TICK_LENGTH_MILLISECOND);
+                tickerTimer = new Timer(TimerCallBack, null, 0, TIMER_PERIOD_MILLISECOND);
             }            
 
             StartTimer();            
