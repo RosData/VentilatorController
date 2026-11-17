@@ -13,6 +13,9 @@ namespace VentilatorController.Web
 {
     public class VentilatorWebServer : IDisposable
     {
+        private const string WIFI_PATH = "/wifi";
+        private const string REBOOT_PATH = "/reboot";
+
         private readonly WebServer server;
         private readonly IAppConfigurationService appConfigurationService;
         private readonly ISchedulingService schedulingService;
@@ -50,11 +53,7 @@ namespace VentilatorController.Web
         }
 
         private void ServerCommandReceived(object source, WebServerEventArgs e)
-        {
-            string wifiPath = "/wifi";
-            string schedulerPath = "/scheduler";
-            string rebootPath = "/reboot";
-
+        {            
             var url = e.Context.Request.RawUrl;           
 
             Debug.WriteLine($"Command received: {url}, Method: {e.Context.Request.HttpMethod}");
@@ -69,7 +68,7 @@ namespace VentilatorController.Web
             {
                 case "GET":
 
-                    responseString = ProcessGET(wifiPath, url, responseString, response);
+                    responseString = ProcessGET(url, responseString, response);
 
                     OutPutResponse(response, responseString);
                     break;
@@ -80,45 +79,7 @@ namespace VentilatorController.Web
 
                     try
                     {
-                        if (url.EndsWith(rebootPath))
-                        {
-                            responseString = GetHtml(Resources.StringResources.rebooting_info);
-                            OutPutResponse(response, responseString);
-
-                            // Disable the Soft AP
-                            wirelessManager.DisableAp();
-                            Thread.Sleep(200);
-                            Power.RebootDevice();
-                        }
-                        else if (url.EndsWith(wifiPath))
-                        {
-                            // wifi html
-                            responseString = GetHtml(Resources.StringResources.wifi_set_up);
-                            string ssid = (string)formHashPars["ssid"];
-                            string password = (string)formHashPars["password"];
-                            bool success = wirelessManager.SaveWifiConfiguration(ssid, password);
-
-                            string msg = success ? Resources.GetString(Resources.StringResources.msgSuccess) : $"Chyba:wifi";
-                            responseString = CustomHtmlHelper.ReplaceMessage(responseString, msg, isError: !success);
-                            if (success)
-                            {
-                                responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssid);
-                            }
-                        }
-                        else
-                        {
-                            responseString = GetHtml(Resources.StringResources.main);
-                            var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(formHashPars);
-
-                            // save
-                            appConfigurationService.SaveScheduleConfig(scheduleConfig);
-
-                            // to apply
-                            schedulingService.Refresh();
-
-                            responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
-                            responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
-                        }
+                        responseString = ProcessPOST(url, response, formHashPars);
                     }
                     catch (Exception ex)
                     {
@@ -134,11 +95,57 @@ namespace VentilatorController.Web
             response.Close();
         }
 
-        private string ProcessGET(string wifiPath, string url, string responseString, HttpListenerResponse response)
+        private string ProcessPOST(string url, HttpListenerResponse response, Hashtable formHashPars)
+        {
+            string responseString;
+            if (url.EndsWith(REBOOT_PATH))
+            {
+                responseString = GetHtml(Resources.StringResources.rebooting_info);
+                OutPutResponse(response, responseString);
+
+                // Disable the Soft AP
+                wirelessManager.DisableAp();
+                Thread.Sleep(200);
+                Power.RebootDevice();
+            }
+            else if (url.EndsWith(WIFI_PATH))
+            {
+                // wifi html
+                responseString = GetHtml(Resources.StringResources.wifi_set_up);
+                string ssid = (string)formHashPars["ssid"];
+                string password = (string)formHashPars["password"];
+                bool success = wirelessManager.SaveWifiConfiguration(ssid, password);
+
+                string msg = success ? Resources.GetString(Resources.StringResources.msgSuccess) : $"Chyba:wifi";
+                responseString = CustomHtmlHelper.ReplaceMessage(responseString, msg, isError: !success);
+                if (success)
+                {
+                    responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssid);
+                }
+            }
+            else
+            {
+                responseString = GetHtml(Resources.StringResources.main);
+                var scheduleConfig = CustomHtmlHelper.ToScheduleConfig(formHashPars);
+
+                // save
+                appConfigurationService.SaveScheduleConfig(scheduleConfig);
+
+                // to apply
+                schedulingService.Refresh();
+
+                responseString = CustomHtmlHelper.ReplaceMessage(responseString, GetSuccessMsg());
+                responseString = CustomHtmlHelper.ReplaceParameters(responseString, scheduleConfig);
+            }
+
+            return responseString;
+        }
+
+        private string ProcessGET(string url, string responseString, HttpListenerResponse response)
         {
             string ssidGet = wirelessManager.GetWifiSsid();
 
-            if (url.EndsWith(wifiPath))
+            if (url.EndsWith(WIFI_PATH))
             {
                 responseString = GetHtml(Resources.StringResources.wifi_set_up);
                 responseString = CustomHtmlHelper.ReplacePlaceholder(responseString, "{ssid}", ssidGet);
@@ -147,7 +154,7 @@ namespace VentilatorController.Web
             // when wifi not set we redirect to wifi page
             else if (string.IsNullOrEmpty(ssidGet))
             {
-                response.RedirectLocation = $"/{wifiPath}";
+                response.RedirectLocation = $"/{WIFI_PATH}";
                 response.StatusCode = (int)HttpStatusCode.Redirect;
             }
             else
