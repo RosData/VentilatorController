@@ -32,7 +32,9 @@ namespace VentilatorController.Workers
         }
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
-        {            
+        {
+            // runs in a loop until the service is stopped
+            // blink pattern: 2x short blink, 1x long pause, repeat
             while (!stoppingToken.IsCancellationRequested)
             {
                 ledPin.Write(PinValue.High);

@@ -34,8 +34,10 @@ namespace VentilatorController.Workers
             // creates thread
             base.StartAsync(cancellationToken);
         }
+
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
+            // runs in a loop until the service is stopped
             while (!stoppingToken.IsCancellationRequested && isRunning)
             {
                 schedulingService.Run();
