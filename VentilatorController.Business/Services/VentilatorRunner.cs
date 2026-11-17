@@ -7,15 +7,15 @@ namespace VentilatorController.Business.Services
 {
     public class VentilatorRunner : IVentilatorRunner
     {                             
-        private GpioPin ledPin;
+        private GpioPin powerPin;
         private bool isRunning = false;
 
         public VentilatorRunner(
             VentilatorGpioConfiguration ventilatorRunnerConfig, 
             IGpioControllerFactory gpioControllerFactory)
         {            
-            ledPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
-            ledPin.Write(PinValue.Low);            
+            powerPin = gpioControllerFactory.GetGpioController().OpenPin(ventilatorRunnerConfig.PowerPin, PinMode.Output);
+            powerPin.Write(PinValue.Low);            
         }
 
         public void Run()
@@ -37,12 +37,12 @@ namespace VentilatorController.Business.Services
 
         private void SetPinHigh()
         {
-            ledPin.Write(PinValue.High);
+            powerPin.Write(PinValue.High);
         }
 
         private void SetPinLow()
         {
-            ledPin.Write(PinValue.Low);
+            powerPin.Write(PinValue.Low);
         }
     }
 }

@@ -12,7 +12,7 @@ namespace VentilatorController.Workers
     {       
         private readonly SchedulingWorker schedulingWorker;
         private readonly WebServerAppWorker webServerAppWorker;
-        private readonly WifiAccesPointConfiguration pointConfiguration;
+        private readonly WifiAccesPointConfiguration configurationAP;
         private readonly ITriggerWatcher triggerWatcher;
         private readonly IWirelessManager wirelessManager;
 
@@ -21,11 +21,11 @@ namespace VentilatorController.Workers
             WebServerAppWorker webServerAppWorker,
             WifiAccesPointConfiguration pointConfiguration,
             ITriggerWatcher triggerWatcher,
-            IWirelessManager wirelessManager = null)
+            IWirelessManager wirelessManager)
         {
             this.schedulingWorker = schedulingWorker;
             this.webServerAppWorker = webServerAppWorker;
-            this.pointConfiguration = pointConfiguration;
+            this.configurationAP = pointConfiguration;
             this.triggerWatcher = triggerWatcher;
             this.wirelessManager = wirelessManager;
         }
@@ -42,7 +42,7 @@ namespace VentilatorController.Workers
         protected override void ExecuteAsync(CancellationToken stoppingToken)
         {
             // připojit k wifi a scheduler worker nebo start Wifi AP          
-            bool _wifiApMode = wirelessManager.ConnectOrSetAp(pointConfiguration);
+            bool _wifiApMode = wirelessManager.ConnectOrSetAp(configurationAP);
 
             if (_wifiApMode)
             {
@@ -69,10 +69,11 @@ namespace VentilatorController.Workers
             // Set the Wi-Fi AP and stop the scheduling worker when the threshold is reached
             if (e.ChangeType == PinEventTypes.Rising)
             {
+                triggerWatcher.Stop();
                 schedulingWorker.StopAsync(CancellationToken.None);
                 wirelessManager.Disconnect();
-                wirelessManager.SetWifiAp(pointConfiguration);
-                triggerWatcher.Stop();
+                wirelessManager.SetWifiAp(configurationAP);
+                
                 // start the web server app worker to serve the configuration page
                 webServerAppWorker.StartAsync(CancellationToken.None);                
             }            

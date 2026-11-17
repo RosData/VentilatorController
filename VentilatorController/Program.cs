@@ -74,9 +74,8 @@ namespace VentilatorController
                 services.AddTransient(typeof(INetworkTimeService), typeof(NetworkTimeService));
                 services.AddTransient(typeof(IWirelessManager), typeof(WirelessManager));
 
-                services.AddTransient(typeof(ITimeService), typeof(RctTimeService));
-                services.AddTransient(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));
-               
+                services.AddSingleton(typeof(ITimeService), typeof(RctTimeService));
+                services.AddSingleton(typeof(IRtcTimeTicker), typeof(RtcTimeTicker));               
                 services.AddSingleton(typeof(IVentilatorRunner), typeof(VentilatorRunner));
                 services.AddSingleton(typeof(IAppConfigurationService), typeof(AppConfigurationFileService));                
                 services.AddSingleton(typeof(IGpioControllerFactory), typeof(GpioControllerFactory));
@@ -87,10 +86,10 @@ namespace VentilatorController
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
                 services.AddSingleton(typeof(WebServerAppWorker));
-                services.AddSingleton(typeof(SchedulingWorker));                
-            
+                services.AddSingleton(typeof(SchedulingWorker));
 
-                // background services infinite running
+
+                // background services starts automatically when the host is run
                 services.AddHostedService(typeof(AppWorker));                       
             });        
 
