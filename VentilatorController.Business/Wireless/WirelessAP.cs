@@ -15,7 +15,7 @@ namespace VentilatorController.Business.Wireless
     /// Provides methods and properties to manage a wireless access point.
     /// Not my code, From nanoFramework samples.
     /// </summary>
-    public static class WirelessAP
+    internal static class WirelessAP
     {
         /// <summary>
         /// Gets or sets the IP address of the Soft AP.
