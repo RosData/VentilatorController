@@ -103,7 +103,7 @@ namespace VentilatorController.Web
                     {
                         if (url.EndsWith(rebootPath))
                         {
-                            responseString = "Rebooting - going offline";
+                            responseString = GetHtml(Resources.StringResources.rebooting_info);
                             OutPutResponse(response, responseString);
 
                             // Disable the Soft AP

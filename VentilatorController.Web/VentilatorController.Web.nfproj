@@ -76,6 +76,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\html\main.html" />
+    <Content Include="Resources\html\rebooting-info.html" />
     <Content Include="Resources\html\wifi-set-up.html" />
   </ItemGroup>
   <ItemGroup>

@@ -124,6 +124,9 @@
   <data name="msgSuccess" xml:space="preserve">
     <value>Změny uloženy. Restartujte systém.</value>
   </data>
+  <data name="rebooting_info" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\html\rebooting-info.html;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
   <data name="wifi_set_up" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\html\wifi-set-up.html;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
