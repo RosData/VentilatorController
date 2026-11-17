@@ -15,7 +15,7 @@ namespace VentilatorController.Business.Wireless
     /// <summary>
     /// Not my code, From nanoFramework samples.
     /// </summary>
-    public class Wireless80211
+    internal class Wireless80211
     {
         /// <summary>
         /// Checks if the wireless 802.11 interface is enabled.

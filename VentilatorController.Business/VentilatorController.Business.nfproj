@@ -45,8 +45,10 @@
     <Compile Include="Utils\IRtcTimeTicker.cs" />
     <Compile Include="Utils\RtcTimer.cs" />
     <Compile Include="Utils\RtcTimeTicker.cs" />
+    <Compile Include="Wireless\IWirelessManager.cs" />
     <Compile Include="Wireless\Wireless80211.cs" />
     <Compile Include="Wireless\WirelessAP.cs" />
+    <Compile Include="Wireless\WirelessManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iot.Device.DhcpServer">

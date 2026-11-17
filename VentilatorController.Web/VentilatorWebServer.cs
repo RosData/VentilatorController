@@ -16,10 +16,14 @@ namespace VentilatorController.Web
         private readonly WebServer server;
         private readonly IAppConfigurationService appConfigurationService;
         private readonly ISchedulingService schedulingService;
+        private readonly IWirelessManager wirelessManager;
 
         private bool isRunning = false;
 
-        public VentilatorWebServer(IAppConfigurationService appConfigurationService, ISchedulingService deviceService)
+        public VentilatorWebServer(
+            IAppConfigurationService appConfigurationService, 
+            ISchedulingService deviceService,
+            IWirelessManager wirelessManager)
         {
             this.server = new WebServer(80, HttpProtocol.Http);
             this.appConfigurationService = appConfigurationService;
@@ -27,6 +31,7 @@ namespace VentilatorController.Web
             // Add a handler for commands that are received by the server.
             server.CommandReceived += ServerCommandReceived;
             this.schedulingService = deviceService;
+            this.wirelessManager = wirelessManager;
         }
 
         public bool Start() { 
@@ -63,7 +68,7 @@ namespace VentilatorController.Web
             {                
                 case "GET":
 
-                    string ssidGet = GetWifiSsid();                    
+                    string ssidGet = wirelessManager.GetWifiSsid();                    
 
                     if (urlParts.Length > 0 && urlParts[urlParts.Length - 1] == wifiPath)
                     {
@@ -102,7 +107,7 @@ namespace VentilatorController.Web
                             responseString = "Rebooting - going offline";                            
 
                             // Disable the Soft AP
-                            WirelessAP.Disable();
+                            wirelessManager.DisableAp();
                             Thread.Sleep(200);
                             Power.RebootDevice();
                         }
@@ -112,7 +117,7 @@ namespace VentilatorController.Web
                             responseString = GetHtml(Resources.StringResources.wifi_set_up);
                             string ssid = (string)formHashPars["ssid"];
                             string password = (string)formHashPars["password"];
-                            bool success = Wireless80211.Configure(ssid, password);
+                            bool success = wirelessManager.SaveWifiConfiguration(ssid, password);
 
                             string msg = success ? Resources.GetString(Resources.StringResources.msgSuccess) : $"Chyba:wifi";
                             responseString = CustomHtmlHelper.ReplaceMessage(responseString, msg, isError: !success);
@@ -150,12 +155,7 @@ namespace VentilatorController.Web
 
             response.Close();
         }
-        
-        private static string GetWifiSsid()
-        {
-            var config = Wireless80211.GetConfiguration();
-            return config?.Ssid;
-        }
+                
 
         static void OutPutResponse(HttpListenerResponse response, string responseString)
         {
