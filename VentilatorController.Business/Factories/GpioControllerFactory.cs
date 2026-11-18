@@ -1,8 +1,9 @@
-﻿using System.Device.Gpio;
+﻿using System;
+using System.Device.Gpio;
 
 namespace VentilatorController.Business.Factories
 {
-    public class GpioControllerFactory : IGpioControllerFactory
+    public class GpioControllerFactory : IGpioControllerFactory, IDisposable
     {
         private static GpioController GpioControllerInstance;
 
@@ -14,6 +15,11 @@ namespace VentilatorController.Business.Factories
             }
 
             return GpioControllerInstance;
+        }
+
+        public void Dispose()
+        {
+            GpioControllerInstance?.Dispose();
         }
     }
 }
