@@ -5,29 +5,30 @@ using System.Threading;
 using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Utils;
 using VentilatorController.Business.Wireless;
+using VentilatorController.Managers;
 
 namespace VentilatorController.Workers
 {
     public class AppWorker : BackgroundService
     {       
-        private readonly SchedulingWorker schedulingWorker;
-        private readonly WebServerAppWorker webServerAppWorker;
+        private readonly SchedulingWorker schedulingWorker;      
+        private readonly IWebServerManager webServerManager;
         private readonly WifiAccesPointConfiguration configurationAP;
         private readonly ITriggerWatcher triggerWatcher;
         private readonly IWirelessManager wirelessManager;
 
         public AppWorker(
-            SchedulingWorker schedulingWorker,
-            WebServerAppWorker webServerAppWorker,
+            SchedulingWorker schedulingWorker,           
             WifiAccesPointConfiguration pointConfiguration,
             ITriggerWatcher triggerWatcher,
-            IWirelessManager wirelessManager)
+            IWirelessManager wirelessManager,
+            IWebServerManager webServerManager)
         {
-            this.schedulingWorker = schedulingWorker;
-            this.webServerAppWorker = webServerAppWorker;
+            this.schedulingWorker = schedulingWorker;            
             this.configurationAP = pointConfiguration;
             this.triggerWatcher = triggerWatcher;
             this.wirelessManager = wirelessManager;
+            this.webServerManager = webServerManager;
         }
 
         public override void StartAsync(CancellationToken cancellationToken)
@@ -46,7 +47,7 @@ namespace VentilatorController.Workers
 
             if (_wifiApMode)
             {
-                webServerAppWorker.StartAsync(stoppingToken);
+                webServerManager.Start();
             }
             else
             {
@@ -75,7 +76,7 @@ namespace VentilatorController.Workers
                 wirelessManager.SetWifiAp(configurationAP);
                 
                 // start the web server app worker to serve the configuration page
-                webServerAppWorker.StartAsync(CancellationToken.None);                
+                webServerManager.Start();
             }            
         }
     }

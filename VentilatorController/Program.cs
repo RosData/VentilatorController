@@ -10,6 +10,7 @@ using VentilatorController.Business.Factories;
 using VentilatorController.Business.Services;
 using VentilatorController.Business.Utils;
 using VentilatorController.Business.Wireless;
+using VentilatorController.Managers;
 using VentilatorController.Web;
 using VentilatorController.Workers;
 
@@ -85,7 +86,8 @@ namespace VentilatorController
 
                 services.AddSingleton(typeof(VentilatorWebServer));
                 services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
-                services.AddSingleton(typeof(WebServerAppWorker));
+                services.AddSingleton(typeof(IWebServerManager), typeof(WebServerManager));
+               
                 services.AddSingleton(typeof(SchedulingWorker));
 
 

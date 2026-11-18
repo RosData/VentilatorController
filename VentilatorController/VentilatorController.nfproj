@@ -18,6 +18,8 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="Managers\IWebServerManager.cs" />
+    <Compile Include="Managers\WebServerManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Resources.Designer.cs">
@@ -28,7 +30,6 @@
     <Compile Include="Workers\AppWorker.cs" />
     <Compile Include="Workers\WebServerLiveIndicatorWorker.cs" />
     <Compile Include="Workers\SchedulingWorker.cs" />
-    <Compile Include="Workers\WebServerAppWorker.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="mscorlib">
