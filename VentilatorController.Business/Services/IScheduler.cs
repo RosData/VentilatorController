@@ -9,6 +9,6 @@
         void Start();
         void Wait();
 
-        bool IsMainOnOff();
+        bool IsMainOn();
     }
 }

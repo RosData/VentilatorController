@@ -24,7 +24,7 @@ namespace VentilatorControllerTests.Business.Services
             scheduleConfigMock = new ScheduleConfiguration()
             {
                 AlwaysRunning = false,
-                MainSwitchOnOff = true,
+                MainSwitchOn = true,
                 RunFrom = new DateTime(2000, 1, 1, 9, 0, 0),
                 RunTo = new DateTime(2000, 1, 1, 20, 0, 0),
                 RunningTime = TimeSpan.FromMinutes(10),
@@ -197,7 +197,7 @@ namespace VentilatorControllerTests.Business.Services
         [TestMethod]
         public void AlwaysRunning_true_never_stop_test()
         {
-            scheduleConfigMock.MainSwitchOnOff = true;
+            scheduleConfigMock.MainSwitchOn = true;
             scheduleConfigMock.AlwaysRunning = true;
 
             // Act

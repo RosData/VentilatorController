@@ -48,7 +48,7 @@ namespace VentilatorController.Business.Services
         public bool IsToStart()
         {
             // never start
-            if (scheduleConfig.MainSwitchOnOff == false) return false;
+            if (scheduleConfig.MainSwitchOn == false) return false;
 
             if (scheduleConfig.AlwaysRunning == true) return true;
 
@@ -83,9 +83,9 @@ namespace VentilatorController.Business.Services
             scheduleConfig = appConfigurationService.GetScheduleConfigOrDefault();
         }
 
-        public bool IsMainOnOff()
+        public bool IsMainOn()
         {
-            return scheduleConfig.MainSwitchOnOff;
+            return scheduleConfig.MainSwitchOn;
         }
 
         public DateTime ParseNowButTimeFromSource(DateTime now, DateTime timeSource)
