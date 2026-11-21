@@ -19,10 +19,12 @@ namespace VentilatorController.Business.Services
         public void Run()
         {
             if (!scheduler.IsMainOn())
-            {
+            {                
                 if (ventilatorRunner.IsRunning())
                 {
+                    OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.MainOff));
                     ventilatorRunner.Stop();
+
                     scheduler.Wait();
                 }
             } 
@@ -30,13 +32,17 @@ namespace VentilatorController.Business.Services
             {
                 if (scheduler.IsToStop())
                 {
+                    OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.IsToStop));
                     ventilatorRunner.Stop();
+
                     scheduler.Wait();
                 }
             }
             else if (scheduler.IsToStart())
             {
+                OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.IsToStart));
                 ventilatorRunner.Run();
+
                 scheduler.Start();
             }
         }
@@ -48,6 +54,7 @@ namespace VentilatorController.Business.Services
 
         public void Stop()
         {
+            OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.IsToStop));
             ventilatorRunner.Stop();            
         }
 
