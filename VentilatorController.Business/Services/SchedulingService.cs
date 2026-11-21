@@ -1,9 +1,14 @@
-﻿namespace VentilatorController.Business.Services
+﻿using System.Device.Gpio;
+using VentilatorController.Business.Domain.Scheduling;
+
+namespace VentilatorController.Business.Services
 {
     public class SchedulingService : ISchedulingService
     {        
         private readonly IScheduler scheduler;
         private readonly IVentilatorRunner ventilatorRunner;
+
+        public event SchedulingEventHandler SchedulingEventOccurred;
 
         public SchedulingService(IScheduler scheduler, IVentilatorRunner ventilatorRunner)
         {
@@ -20,9 +25,8 @@
                     ventilatorRunner.Stop();
                     scheduler.Wait();
                 }
-            }
-
-            if (scheduler.IsRunning())
+            } 
+            else if (scheduler.IsRunning())
             {
                 if (scheduler.IsToStop())
                 {
@@ -45,6 +49,13 @@
         public void Stop()
         {
             ventilatorRunner.Stop();            
+        }
+
+        // Protected virtual method for raising the event
+        protected virtual void OnSchedulingEventOccurred(SchedulingEventArgs e)
+        {
+            // Use ?.Invoke to check if there are any subscribers
+            SchedulingEventOccurred?.Invoke(this, e);
         }
     }
 }
