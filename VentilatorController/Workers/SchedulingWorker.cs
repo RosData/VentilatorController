@@ -11,6 +11,7 @@ namespace VentilatorController.Workers
     {
         private readonly ISchedulingService schedulingService;
         private readonly IGpioControllerFactory gpioControllerFactory;
+        private readonly IVentilatorRunner ventilatorRunner;
         private readonly SchedulingWorkerConfiguration schedulingWorkerConfiguration;
 
         private bool isRunning = false;
@@ -18,21 +19,43 @@ namespace VentilatorController.Workers
         private GpioPin ledPin;
 
         public SchedulingWorker(
-            ISchedulingService schedulingService, 
+            ISchedulingService schedulingService,
             IGpioControllerFactory gpioControllerFactory,
-            SchedulingWorkerConfiguration schedulingWorkerConfiguration)
+            SchedulingWorkerConfiguration schedulingWorkerConfiguration,
+            IVentilatorRunner ventilatorRunner)
         {
             this.schedulingService = schedulingService;
             this.gpioControllerFactory = gpioControllerFactory;
             this.schedulingWorkerConfiguration = schedulingWorkerConfiguration;
+            this.ventilatorRunner = ventilatorRunner;
         }
         public override void StartAsync(CancellationToken cancellationToken)
         {
             isRunning = true;
             ledPin = gpioControllerFactory.GetGpioController().OpenPin(schedulingWorkerConfiguration.Pin, PinMode.Output);
             ledPin.Write(PinValue.Low);
+
+            //subscribe
+            schedulingService.SchedulingEventOccurred += SchedulingService_SchedulingEventOccurred;
+
             // creates thread
             base.StartAsync(cancellationToken);
+        }
+
+        private void SchedulingService_SchedulingEventOccurred(object sender, Business.Domain.Scheduling.SchedulingEventArgs e)
+        {
+            switch (e.EventType)
+            {
+                case Business.Domain.Scheduling.SchedulingEventType.MainOff:
+                    ventilatorRunner.Stop();
+                    break;
+                case Business.Domain.Scheduling.SchedulingEventType.IsToStart:
+                    ventilatorRunner.Run();
+                    break;
+                case Business.Domain.Scheduling.SchedulingEventType.IsToStop:
+                    ventilatorRunner.Stop();
+                    break;
+            }
         }
 
         protected override void ExecuteAsync(CancellationToken stoppingToken)
@@ -51,7 +74,8 @@ namespace VentilatorController.Workers
         {
             isRunning = false;
             ledPin.Dispose();
-            schedulingService.Stop();
+            //schedulingService.Stop();
+            ventilatorRunner.Stop();
         }
     }
 }
