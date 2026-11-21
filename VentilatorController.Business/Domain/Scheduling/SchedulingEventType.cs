@@ -2,8 +2,9 @@
 {
     public enum SchedulingEventType
     {
-        MainOff = 0,
-        IsToStart = 1,
-        IsToStop = 2
+        Idle,
+        MainOff,
+        IsToStart,
+        IsToStop     
     }
 }
