@@ -13,7 +13,7 @@
 
         public void Run()
         {
-            if (!scheduler.IsMainOnOff())
+            if (!scheduler.IsMainOn())
             {
                 if (ventilatorRunner.IsRunning())
                 {

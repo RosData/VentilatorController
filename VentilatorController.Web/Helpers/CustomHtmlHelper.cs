@@ -16,7 +16,7 @@ namespace VentilatorController.Web.Helpers
             html = ReplacePlaceholder(html, "{RunningTime}", ((int)cfg.RunningTime.TotalMinutes).ToString());
             html = ReplacePlaceholder(html, "{WaitingTime}", ((int)cfg.WaitingTime.TotalMinutes).ToString());
             html = ReplacePlaceholder(html, "{AlwaysRunning}", FormatChecked(cfg.AlwaysRunning));
-            html = ReplacePlaceholder(html, "{MainSwitchOnOff}", FormatChecked(cfg.MainSwitchOnOff));
+            html = ReplacePlaceholder(html, "{MainSwitchOnOff}", FormatChecked(cfg.MainSwitchOn));
 
             return html;
 
@@ -28,7 +28,7 @@ namespace VentilatorController.Web.Helpers
                 "{RunningTime}",
                 "{WaitingTime}",
                 "{AlwaysRunning}",
-                "{MainSwitchOnOff}"
+                "{MainSwitchOn}"
             };
 
             string[] values =
@@ -38,7 +38,7 @@ namespace VentilatorController.Web.Helpers
                 ((int)cfg.RunningTime.TotalMinutes).ToString(),
                 ((int)cfg.WaitingTime.TotalMinutes).ToString(),
                 FormatChecked(cfg.AlwaysRunning),
-                FormatChecked(cfg.MainSwitchOnOff)
+                FormatChecked(cfg.MainSwitchOn)
             };
 
             var sb = new StringBuilder();
@@ -110,7 +110,7 @@ namespace VentilatorController.Web.Helpers
             // if you add <input type="checkbox" name="AlwaysRunning" ...>
             // it will be present ONLY when checked (typically value "on")
             cfg.AlwaysRunning = form.Contains("AlwaysRunning");
-            cfg.MainSwitchOnOff = form.Contains("MainSwitchOnOff");
+            cfg.MainSwitchOn = form.Contains("MainSwitchOnOff");
 
             // Parse time "HH:mm"
             cfg.RunFrom = ParseTodayTime((string)form["RunFrom"]);

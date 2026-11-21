@@ -8,7 +8,7 @@ namespace VentilatorController.Business.Configurations
         /// <summary>
         /// When true -> run according conditions, false -> Off
         /// </summary>
-        public bool MainSwitchOnOff { get; set; } = false;
+        public bool MainSwitchOn { get; set; } = false;
 
         /// <summary>
         /// When trrue ignore the scheduling and run
