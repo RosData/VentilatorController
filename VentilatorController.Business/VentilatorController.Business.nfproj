@@ -25,6 +25,7 @@
     <Compile Include="Configurations\ScheduleConfiguration.cs" />
     <Compile Include="Configurations\VentilatorGpioConfiguration.cs" />
     <Compile Include="Configurations\WifiAccesPointConfiguration.cs" />
+    <Compile Include="Domain\Scheduling\SchedulingEventArgs.cs" />
     <Compile Include="Factories\GpioControllerFactory.cs" />
     <Compile Include="Factories\IGpioControllerFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -38,6 +39,7 @@
     <Compile Include="Services\NetworkTimeService.cs" />
     <Compile Include="Services\RctTimeService.cs" />
     <Compile Include="Services\Scheduler.cs" />
+    <Compile Include="Domain\Scheduling\SchedulingEventType.cs" />
     <Compile Include="Services\SchedulingService.cs" />
     <Compile Include="Services\VentilatorRunner.cs" />
     <Compile Include="Utils\CustomPinWatcher.cs" />
