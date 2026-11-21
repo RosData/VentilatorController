@@ -1,62 +1,50 @@
-﻿using System.Device.Gpio;
-using VentilatorController.Business.Domain.Scheduling;
+﻿using VentilatorController.Business.Domain.Scheduling;
 
 namespace VentilatorController.Business.Services
 {
+    /// <summary>
+    /// Just raises event accroding sheduler state.
+    /// </summary>
     public class SchedulingService : ISchedulingService
     {        
-        private readonly IScheduler scheduler;
-        private readonly IVentilatorRunner ventilatorRunner;
-
+        private readonly IScheduler scheduler;        
         public event SchedulingEventHandler SchedulingEventOccurred;
 
-        public SchedulingService(IScheduler scheduler, IVentilatorRunner ventilatorRunner)
+        public SchedulingService(IScheduler scheduler)
         {
-            this.scheduler = scheduler;
-            this.ventilatorRunner = ventilatorRunner;
+            this.scheduler = scheduler;            
         }        
 
         public void Run()
         {
+            SchedulingEventType eventType = SchedulingEventType.Idle;
+
             if (!scheduler.IsMainOn())
             {
-                OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.MainOff));
-                scheduler.Wait();
-                //if (ventilatorRunner.IsRunning())
-                //{                    
-                //    ventilatorRunner.Stop();
-
-                //    scheduler.Wait();
-                //}
+                eventType = SchedulingEventType.MainOff;
+                scheduler.Wait();                
             } 
             else if (scheduler.IsRunning())
             {
                 if (scheduler.IsToStop())
                 {
-                    OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.IsToStop));
-                    //ventilatorRunner.Stop();
-
+                    eventType = SchedulingEventType.IsToStop;                                        
                     scheduler.Wait();
                 }
             }
             else if (scheduler.IsToStart())
             {
-                OnSchedulingEventOccurred(new SchedulingEventArgs(SchedulingEventType.IsToStart));
-                //ventilatorRunner.Run();
-
+                eventType = SchedulingEventType.IsToStart;                
                 scheduler.Start();
             }
+
+            OnSchedulingEventOccurred(new SchedulingEventArgs(eventType));
         }
 
         public void Refresh()
         {
             scheduler.Refresh();
-        }
-
-        public void Stop()
-        {            
-            ventilatorRunner.Stop();            
-        }
+        }        
 
         // Protected virtual method for raising the event
         protected virtual void OnSchedulingEventOccurred(SchedulingEventArgs e)
