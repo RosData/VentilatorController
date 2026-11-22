@@ -2,8 +2,7 @@
 {
     public class CustomPinWatcherConfiguration
     {
-        public int InputGpio { get; set; }
-        public int OutputGpio { get; set; }
+        public int InputGpio { get; set; }        
         /// <summary>
         /// Miliseconds
         /// </summary>
