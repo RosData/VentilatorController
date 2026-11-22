@@ -9,7 +9,7 @@ namespace VentilatorController.Workers
 {
     public class WebServerLiveIndicatorWorker : BackgroundService
     {
-        private readonly IGpioControllerFactory gpioControllerFactory;        
+        private readonly IGpioControllerFactory gpioControllerFactory;
         private readonly WebServerLiveIndicatorGpioConfiguration liveIndicatorConfig;
 
         public WebServerLiveIndicatorWorker(
