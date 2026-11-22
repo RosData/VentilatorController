@@ -40,8 +40,32 @@ namespace VentilatorController.Workers
 
             // creates thread
             base.StartAsync(cancellationToken);
+        }        
+
+        protected override void ExecuteAsync(CancellationToken stoppingToken)
+        {
+            // runs in a loop until the service is stopped
+            while (!stoppingToken.IsCancellationRequested && isRunning)
+            {
+                schedulingService.AskScheduler();
+
+                ledPin.Toggle();
+                Thread.Sleep(schedulingWorkerConfiguration.ScanInterval);
+            }
         }
 
+        public override void StopAsync(CancellationToken cancellationToken)
+        {
+            isRunning = false;
+            ledPin.Dispose();            
+            ventilatorRunner.Stop();
+        }
+
+        /// <summary>
+        /// Scheduling service raises events, we decide what todo.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void SchedulingService_SchedulingEventOccurred(object sender, Business.Domain.Scheduling.SchedulingEventArgs e)
         {
             switch (e.EventType)
@@ -56,26 +80,6 @@ namespace VentilatorController.Workers
                     ventilatorRunner.Stop();
                     break;
             }
-        }
-
-        protected override void ExecuteAsync(CancellationToken stoppingToken)
-        {
-            // runs in a loop until the service is stopped
-            while (!stoppingToken.IsCancellationRequested && isRunning)
-            {
-                schedulingService.Run();
-
-                ledPin.Toggle();
-                Thread.Sleep(schedulingWorkerConfiguration.ScanInterval);
-            }
-        }
-
-        public override void StopAsync(CancellationToken cancellationToken)
-        {
-            isRunning = false;
-            ledPin.Dispose();
-            //schedulingService.Stop();
-            ventilatorRunner.Stop();
         }
     }
 }
