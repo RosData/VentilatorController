@@ -28,6 +28,7 @@
       <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="Workers\AppWorker.cs" />
+    <Compile Include="Workers\SchedulingLiveIndicatorWorker.cs" />
     <Compile Include="Workers\WebServerLiveIndicatorWorker.cs" />
     <Compile Include="Workers\SchedulingWorker.cs" />
   </ItemGroup>

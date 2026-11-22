@@ -90,7 +90,8 @@ namespace VentilatorController
                 //workers - BackgroundService
                 services.AddSingleton(typeof(SchedulingWorker));
                 services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
-
+                services.AddSingleton(typeof(SchedulingLiveIndicatorWorker));
+                
                 // background services starts automatically when the host is run
                 services.AddHostedService(typeof(AppWorker));                       
             });        
