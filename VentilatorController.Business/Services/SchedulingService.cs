@@ -15,7 +15,7 @@ namespace VentilatorController.Business.Services
             this.scheduler = scheduler;            
         }        
 
-        public void Run()
+        public void AskScheduler()
         {
             SchedulingEventType eventType = SchedulingEventType.Idle;
 
