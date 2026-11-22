@@ -1,7 +1,4 @@
-﻿using System;
-using System.Text;
-
-namespace VentilatorController.Business.Domain.Scheduling
+﻿namespace VentilatorController.Business.Domain.Scheduling
 {
     public class SchedulingEventArgs
     {

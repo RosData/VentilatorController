@@ -1,6 +1,4 @@
-﻿using System;
-using System.Device.Gpio;
-using System.Text;
+﻿using System.Device.Gpio;
 
 namespace VentilatorController.Business.Utils
 {

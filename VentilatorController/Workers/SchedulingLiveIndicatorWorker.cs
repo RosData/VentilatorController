@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Hosting;
-using System;
 using System.Device.Gpio;
-using System.Text;
 using System.Threading;
 using VentilatorController.Business.Configurations;
 using VentilatorController.Business.Factories;
