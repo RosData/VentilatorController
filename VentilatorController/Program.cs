@@ -84,12 +84,12 @@ namespace VentilatorController
                 services.AddSingleton(typeof(ISchedulingService), typeof(SchedulingService));
                 services.AddTransient(typeof(ITriggerWatcher), typeof(CustomPinWatcher));
 
-                services.AddSingleton(typeof(VentilatorWebServer));
-                services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
+                services.AddSingleton(typeof(VentilatorWebServer));                
                 services.AddSingleton(typeof(IWebServerManager), typeof(WebServerManager));
-               
-                services.AddSingleton(typeof(SchedulingWorker));
 
+                //workers - BackgroundService
+                services.AddSingleton(typeof(SchedulingWorker));
+                services.AddSingleton(typeof(WebServerLiveIndicatorWorker));
 
                 // background services starts automatically when the host is run
                 services.AddHostedService(typeof(AppWorker));                       
