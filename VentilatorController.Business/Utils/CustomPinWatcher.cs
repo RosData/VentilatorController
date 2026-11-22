@@ -12,10 +12,7 @@ namespace VentilatorController.Business.Utils
     /// with Rising pin event type, when low the event is raised with Falling pin event type.
     /// </summary>
     public class CustomPinWatcher : ITriggerWatcher
-    {        
-        // GPIO pin to set the output to HIGH
-        private GpioPin outputGpio;
-
+    {                
         // GPIO pin to read the input from outputGpio
         private GpioPin inputGpio;
 
@@ -41,9 +38,7 @@ namespace VentilatorController.Business.Utils
         public void Start()
         {
             inputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.InputGpio, PinMode.Input);
-            outputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.OutputGpio, PinMode.Output);
-            outputGpio.Write(PinValue.High); // Set the output pin to HIGH initially            
-
+                       
             if (tickerTimer == null)
             {
                 tickerTimer = new Timer(TimerCallBack, null, 0, pinWatcherConfiguration.TimePeriod);
@@ -61,9 +56,7 @@ namespace VentilatorController.Business.Utils
                 tickerTimer.Dispose();
                 tickerTimer = null;
             }
-            inputGpio.Dispose();
-            outputGpio.Write(PinValue.Low);
-            outputGpio.Dispose();
+            inputGpio.Dispose();            
         }
 
         // Protected virtual method for raising the event
@@ -73,6 +66,10 @@ namespace VentilatorController.Business.Utils
             ThresholdReached?.Invoke(this, e);
         }
 
+        /// <summary>
+        /// Sleduje zda je aktivní vstup čas longPressTimeout
+        /// </summary>
+        /// <param name="state"></param>
         private void TimerCallBack(object state)
         {
             Console.WriteLine("TimerCallBack...");
@@ -81,7 +78,7 @@ namespace VentilatorController.Business.Utils
 
             if (pinValue == PinValue.High)
             {
-                var elapsed = GetElapsedTime();
+                var elapsed = GetElapsedTimeSpan();
 
                 if (elapsed >= longPressTimeout)
                 {
@@ -107,7 +104,6 @@ namespace VentilatorController.Business.Utils
             }           
         }
         
-
         private PinValue ReadPinValue()
         {
             return inputGpio.Read();
@@ -134,7 +130,7 @@ namespace VentilatorController.Business.Utils
             stopWatch.Reset();
         }
 
-        private TimeSpan GetElapsedTime()
+        private TimeSpan GetElapsedTimeSpan()
         {
             return stopWatch.Elapsed;
         }
