@@ -1,6 +1,4 @@
-﻿using System.Device.Gpio;
-using VentilatorController.Business.Domain.Scheduling;
-using VentilatorController.Business.Utils;
+﻿using VentilatorController.Business.Domain.Scheduling;
 
 namespace VentilatorController.Business.Services
 {
