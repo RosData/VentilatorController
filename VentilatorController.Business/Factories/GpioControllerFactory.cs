@@ -9,10 +9,7 @@ namespace VentilatorController.Business.Factories
 
         public GpioController GetGpioController()
         {
-            if (GpioControllerInstance == null)
-            {
-                GpioControllerInstance = new GpioController();
-            }
+            GpioControllerInstance ??= new GpioController();
 
             return GpioControllerInstance;
         }
