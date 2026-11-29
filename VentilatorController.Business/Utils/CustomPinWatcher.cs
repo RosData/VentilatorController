@@ -37,8 +37,9 @@ namespace VentilatorController.Business.Utils
 
         public void Start()
         {
-            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.InputGpio, PinMode.Input);
-                       
+            // InputPullDown very important, just Input read false high
+            inputGpio = gpioControllerFactory.GetGpioController().OpenPin(pinWatcherConfiguration.InputGpio, PinMode.InputPullDown);            
+
             if (tickerTimer == null)
             {
                 tickerTimer = new Timer(TimerCallBack, null, 0, pinWatcherConfiguration.TimePeriod);
