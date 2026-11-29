@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36">
   <diagram name="Stránka-1" id="yxgLuTqK14cWhvo8vmcI">
-    <mxGraphModel dx="1164" dy="609" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1157" dy="612" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -48,10 +48,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="YLlyExkRsRjMsZgOGMGI-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="65 Ohm" vertex="1">
+        <mxCell id="YLlyExkRsRjMsZgOGMGI-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1000 Ohm" vertex="1">
           <mxGeometry height="30" width="60" x="180" y="430" as="geometry" />
         </mxCell>
-        <mxCell id="YLlyExkRsRjMsZgOGMGI-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Velká - aktivní&lt;div&gt;&lt;b&gt;Web server:&lt;/b&gt; dvojblik pauza&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;b&gt;Scheduler:&lt;/b&gt; pravidelné blikání&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="YLlyExkRsRjMsZgOGMGI-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Velká - aktivní&lt;div&gt;&lt;b&gt;Web server:&lt;/b&gt; dvojblik a pauza&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;b&gt;Scheduler:&lt;/b&gt; pravidelné blikání&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="50" width="170" x="235" y="380" as="geometry" />
         </mxCell>
         <mxCell id="YLlyExkRsRjMsZgOGMGI-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=default;" value="&lt;b&gt;GND&lt;/b&gt;" vertex="1">
@@ -66,10 +66,10 @@
         <mxCell id="YLlyExkRsRjMsZgOGMGI-18" edge="1" parent="1" source="YLlyExkRsRjMsZgOGMGI-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.57;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=none;endFill=0;" target="YLlyExkRsRjMsZgOGMGI-13">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="YLlyExkRsRjMsZgOGMGI-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Velká: běží ventilátor" vertex="1">
+        <mxCell id="YLlyExkRsRjMsZgOGMGI-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Velká svítí: běží ventilátor" vertex="1">
           <mxGeometry height="30" width="100" x="420" y="230" as="geometry" />
         </mxCell>
-        <mxCell id="YLlyExkRsRjMsZgOGMGI-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="15 Ohm" vertex="1">
+        <mxCell id="YLlyExkRsRjMsZgOGMGI-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="500 Ohm" vertex="1">
           <mxGeometry height="30" width="60" x="480" y="120" as="geometry" />
         </mxCell>
         <mxCell id="YLlyExkRsRjMsZgOGMGI-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
@@ -177,7 +177,7 @@
         <mxCell id="YLlyExkRsRjMsZgOGMGI-55" parent="1" style="pointerEvents=1;verticalLabelPosition=bottom;shadow=0;dashed=0;align=center;html=1;verticalAlign=top;shape=mxgraph.electrical.resistors.resistor_2;direction=south;" value="" vertex="1">
           <mxGeometry height="100" width="20" x="875" y="344" as="geometry" />
         </mxCell>
-        <mxCell id="YLlyExkRsRjMsZgOGMGI-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;direction=west;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=ltr;" value="520 Ohm" vertex="1">
+        <mxCell id="YLlyExkRsRjMsZgOGMGI-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;direction=west;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=ltr;" value="10 kOhm" vertex="1">
           <mxGeometry height="30" width="60" x="895" y="385" as="geometry" />
         </mxCell>
         <mxCell id="YLlyExkRsRjMsZgOGMGI-60" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=1;entryY=0.57;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;startArrow=oval;startFill=1;" target="YLlyExkRsRjMsZgOGMGI-13" value="">
@@ -300,9 +300,6 @@
         <mxCell id="YLlyExkRsRjMsZgOGMGI-90" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontStyle=1" value="Ventilátor s microcontrollerem" vertex="1">
           <mxGeometry height="30" width="300" x="25" as="geometry" />
         </mxCell>
-        <mxCell id="WGLWmH8ngPDB9VFYvuEO-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=default;align=center;verticalAlign=middle;rounded=0;flipV=0;legacyAnchorPoints=0;flipH=0;direction=west;rotation=270;" value="35" vertex="1">
-          <mxGeometry height="30" width="20" x="165" y="135" as="geometry" />
-        </mxCell>
         <mxCell id="WGLWmH8ngPDB9VFYvuEO-13" edge="1" parent="1" source="WGLWmH8ngPDB9VFYvuEO-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=block;startFill=1;endArrow=none;endFill=0;">
           <mxGeometry relative="1" x="0.6984" as="geometry">
             <Array as="points">
@@ -313,14 +310,16 @@
         </mxCell>
         <mxCell id="WGLWmH8ngPDB9VFYvuEO-14" edge="1" parent="1" source="WGLWmH8ngPDB9VFYvuEO-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.4;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="170" y="129.99999999999994" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="100" y="72" />
+              <mxPoint x="100" y="250" />
+              <mxPoint x="230" y="250" />
+            </Array>
+            <mxPoint x="230" y="230" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WGLWmH8ngPDB9VFYvuEO-3" parent="1" style="pointerEvents=1;verticalLabelPosition=bottom;shadow=0;dashed=0;align=center;html=1;verticalAlign=top;shape=mxgraph.electrical.electro-mechanical.dpst2;elSwitchState=off;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="30" width="50" x="130" y="60" as="geometry" />
-        </mxCell>
-        <mxCell id="WGLWmH8ngPDB9VFYvuEO-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Pouze vstup" vertex="1">
-          <mxGeometry height="30" width="40" x="120" y="110" as="geometry" />
         </mxCell>
         <mxCell id="rf6IUz1DhWw1_p_K0M7b-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=default;align=center;verticalAlign=middle;rounded=0;flipV=0;legacyAnchorPoints=0;flipH=0;direction=west;rotation=270;" value="3J3" vertex="1">
           <mxGeometry height="30" width="20" x="345" y="135" as="geometry" />
@@ -339,6 +338,9 @@
         </mxCell>
         <mxCell id="rf6IUz1DhWw1_p_K0M7b-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Velká: aktivní Web server" vertex="1">
           <mxGeometry height="30" width="100" x="270" y="511" as="geometry" />
+        </mxCell>
+        <mxCell id="uwfBGGwCwgYKTClWukXr-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="InputPullDown" vertex="1">
+          <mxGeometry height="30" width="100" x="135" y="250" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
